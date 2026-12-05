@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075c43"><meta name="description" content="Galeri foto lingkungan dan aktivitas MI Muhammadiyah Redisari, Rowokele, Kebumen.">
+<title>Galeri Madrasah | MI Muhammadiyah Redisari</title><style>
+:root{--green:#075c43;--dark:#043d2d;--soft:#edf5ef;--gold:#d6ad48;--ink:#18352b;--muted:#65756d;--paper:#fbfcf8;--line:#e5ede6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.top{background:var(--dark);color:#e8f3ec;font-size:12px;padding:8px 0}.top .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:68px;height:68px;object-fit:contain}
+.brand strong{display:block;color:var(--green);font-size:16px;font-weight:900;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+nav{display:flex;align-items:center;gap:19px;font-size:12px;font-weight:750;color:#40584d}nav a{position:relative;padding:10px 2px;transition:.2s}nav a:hover,nav a.active{color:var(--green)}
+nav a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--gold);transform:scaleX(0);transition:.2s}nav a:hover:after,nav a.active:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:800}
+.hero{background:linear-gradient(100deg,rgba(4,35,25,.91),rgba(4,35,25,.5)),url("assets/gerbang-madrasah.jpg") center 48%/cover;min-height:310px;display:flex;align-items:center;color:white}
+.hero .container{padding:62px 0}.kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#f0d88f;font-weight:850}
+h1{font-size:clamp(35px,5vw,54px);line-height:1.1;letter-spacing:-.04em;max-width:780px;margin:12px 0}.hero p{max-width:680px;color:#e3eee7;margin:0;font-size:14px}
+main{padding:58px 0 82px}.intro{max-width:760px;margin-bottom:30px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#a47b20;font-weight:850}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.03em;color:var(--dark);margin:8px 0 12px}.lead{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 10px 30px rgba(13,55,39,.035);overflow:hidden}
+.card h3{color:var(--green);font-size:16px;margin:0 0 7px}.card p{font-size:12px;color:var(--muted);margin:0}
+.card img{width:calc(100% + 42px);max-width:none;height:190px;object-fit:cover;margin:-21px -21px 17px}
+.iconbox{width:43px;height:43px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:21px;margin-bottom:14px}
+.callout{background:linear-gradient(120deg,#075c43,#0a7453);color:white;border-radius:21px;padding:28px;margin-top:25px}.callout h2{color:white;margin-top:5px}.callout p{font-size:13px;color:#e0eee5;max-width:700px}
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:220px;gap:14px}.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:17px;background:#e9eee9}.gallery figure:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.gallery figure:hover img{transform:scale(1.045)}.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:32px 15px 13px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:white;font-size:12px;font-weight:750}
+.note{margin-top:20px;padding:14px 16px;background:#fff8e6;border:1px solid #f0dfb2;border-radius:13px;color:#695522;font-size:11px}
+footer{background:#032f22;color:rgba(255,255,255,.78);padding:27px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:850px){.nav{flex-wrap:wrap;padding:8px 0}.nav nav{order:3;width:100%;justify-content:space-between}.nav>.btn{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.container{width:calc(100% - 30px)}.top .container{justify-content:center;text-align:center}.brand img{width:52px;height:52px}.brand strong{font-size:12px}.brand small{font-size:9px}.nav nav{gap:9px;font-size:10px;overflow-x:auto}.hero{min-height:280px}.hero .container{padding:48px 0}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:155px}.gallery figure:first-child{grid-row:auto;grid-column:span 2}.card img{height:210px}}
+</style></head>
+<body><div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
+<header><div class="container nav"><a class="brand" href="index.html"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<nav><a class="" href="index.html">Beranda</a><a class="" href="profil.html">Profil</a><a class="" href="fasilitas.html">Fasilitas</a><a class="" href="kegiatan.html">Kegiatan</a><a class="active" href="galeri.html">Galeri</a><a href="inspirasi.html">Inspirasi</a></nav><a class="btn" href="index.html#kontak">Kontak Madrasah ↗</a></div></header>
+<section class="hero"><div class="container"><div class="kicker">Dokumentasi madrasah</div><h1>Cerita madrasah dalam setiap momen.</h1><p>Galeri foto lingkungan dan aktivitas MI Muhammadiyah Redisari, Rowokele, Kebumen.</p></div></section>
+<main class="container">
+<div class="intro"><div class="label">Dokumentasi visual</div><h2>Potret kehidupan MI Muhammadiyah Redisari.</h2><p class="lead">Galeri awal menampilkan dokumentasi asli yang telah diberikan: gerbang, lingkungan, papan identitas, fasilitas, dan aktivitas peserta didik.</p></div>
+<div class="gallery">
+<figure><img src="assets/halaman-madrasah.jpg" alt="Suasana aktivitas siswa di halaman madrasah"><figcaption>Aktivitas peserta didik di halaman madrasah</figcaption></figure>
+<figure><img src="assets/gerbang-madrasah.jpg" alt="Gerbang MI Muhammadiyah Redisari"><figcaption>Gerbang MI Muhammadiyah Redisari</figcaption></figure>
+<figure><img src="assets/identitas-madrasah.jpg" alt="Papan identitas madrasah"><figcaption>Identitas madrasah</figcaption></figure>
+<figure><img src="assets/fasilitas-madrasah.jpg" alt="Papan fasilitas madrasah"><figcaption>Fasilitas dan kegiatan pendukung</figcaption></figure>
+<figure><img src="assets/logo-mim-redisari.png" alt="Logo resmi MI Muhammadiyah Redisari" style="object-fit:contain;background:white;padding:25px"><figcaption>Logo resmi madrasah</figcaption></figure>
+</div>
+<div class="callout"><div class="kicker">Galeri akan terus bertambah</div><h2>Setiap kegiatan punya cerita.</h2><p>Dokumentasi kegiatan belajar, tahfidz, pramuka, olahraga, prestasi, dan peringatan hari besar dapat ditambahkan secara berkala. Pada versi dashboard admin nanti, pengelola madrasah dapat mengunggah foto dan menulis keterangannya sendiri.</p></div>
+<div class="note">Untuk menjaga privasi dan keamanan peserta didik, foto anak yang dipublikasikan sebaiknya telah mendapat persetujuan pihak madrasah/orang tua sesuai kebijakan dokumentasi madrasah.</div>
+</main>
+<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<div id="buKamadWidget" class="bk-widget">
+ <button id="bkLauncher" class="bk-launcher" aria-label="Buka Bu Kamad AI">
+  <img src="assets/bu-kamad-ai.png" alt=""><span><b>Bu Kamad AI</b><small>Tanya seputar madrasah</small></span><i>✦</i>
+ </button>
+ <section id="bkPanel" class="bk-panel" hidden aria-label="Percakapan Bu Kamad AI">
+  <header class="bk-head"><img src="assets/bu-kamad-ai.png" alt=""><div><b>Bu Kamad AI</b><small>Asisten virtual MI Muhammadiyah Redisari</small></div><button id="bkClose" aria-label="Tutup">×</button></header>
+  <div class="bk-disclaimer">Saya asisten virtual berbasis AI, bukan Kepala Madrasah yang sebenarnya. Silakan tanyakan informasi umum madrasah.</div>
+  <div id="bkMessages" class="bk-messages"><div class="bk-bubble bk-bot">Assalamu’alaikum! Ada yang bisa saya bantu terkait MI Muhammadiyah Redisari?</div></div>
+  <form id="bkForm" class="bk-form"><input id="bkInput" maxlength="1200" placeholder="Tulis pertanyaan..." required><button type="submit">Kirim</button></form>
+ </section>
+</div>
+<style>
+.bk-widget{position:fixed;right:22px;bottom:22px;z-index:99990;font-family:inherit}
+.bk-launcher{display:flex;align-items:center;gap:10px;background:#075c43;color:white;border:0;border-radius:50px;padding:8px 16px 8px 8px;box-shadow:0 8px 28px #001d1640;cursor:pointer;text-align:left}
+.bk-launcher img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid white}
+.bk-launcher span{display:grid;gap:3px}.bk-launcher small{font-size:11px;opacity:.85}.bk-launcher i{font-style:normal;font-size:20px;margin-left:8px}
+.bk-panel{position:absolute;right:0;bottom:68px;width:min(370px,calc(100vw - 28px));height:520px;max-height:72vh;background:#fff;border-radius:18px;box-shadow:0 16px 55px #001d1640;overflow:hidden;display:flex;flex-direction:column;color:#21352b}
+.bk-panel[hidden]{display:none}.bk-head{display:flex;align-items:center;gap:10px;background:#075c43;color:white;padding:13px}
+.bk-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid white}
+.bk-head div{display:grid;gap:4px;flex:1}.bk-head small{font-size:11px;opacity:.85}.bk-head button{background:none;border:0;color:white;font-size:27px;cursor:pointer}
+.bk-disclaimer{font-size:11px;line-height:1.45;background:#f1f6f2;padding:9px 12px;color:#52665a}
+.bk-messages{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:#fbfdfb}
+.bk-bubble{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bk-bot{background:#edf4ef;align-self:flex-start}.bk-user{background:#075c43;color:white;align-self:flex-end}
+.bk-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e5ece7}.bk-form input{min-width:0;flex:1;border:1px solid #d5e0d8;border-radius:9px;padding:11px}.bk-form button{border:0;border-radius:9px;background:#075c43;color:white;padding:0 14px;cursor:pointer}
+@media(max-width:480px){.bk-widget{right:12px;bottom:12px}.bk-panel{right:-2px}}
+</style>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const cfg=window.MIM_SUPABASE_CONFIG;
+const launcher=document.getElementById("bkLauncher"), panel=document.getElementById("bkPanel");
+const msgs=document.getElementById("bkMessages"), form=document.getElementById("bkForm"), input=document.getElementById("bkInput");
+const history=[];
+launcher?.addEventListener("click",()=>{panel.hidden=!panel.hidden});
+document.getElementById("bkClose")?.addEventListener("click",()=>panel.hidden=true);
+function bubble(text,who){const d=document.createElement("div");d.className="bk-bubble "+(who==="user"?"bk-user":"bk-bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+form?.addEventListener("submit",async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";bubble(q,"user");history.push({role:"user",content:q});
+ const wait=bubble("Sebentar ya, saya bantu cari jawabannya…","assistant");
+ try{
+  if(!cfg?.url||!cfg?.publishableKey||cfg.publishableKey.includes("TEMPELKAN"))throw Error("Layanan AI belum dikonfigurasi.");
+  const sb=createClient(cfg.url,cfg.publishableKey);
+  const {data,error}=await sb.functions.invoke("bu-kamad-ai",{body:{messages:history}});
+  if(error)throw error;
+  const answer=data?.reply||data?.error||"Maaf, saya belum dapat menjawab.";
+  wait.textContent=answer;history.push({role:"assistant",content:answer});
+ }catch(err){wait.textContent="Maaf, Bu Kamad AI belum siap digunakan. Silakan hubungi pihak madrasah melalui kontak resmi website."}
+});
+</script>
+
+</body></html>

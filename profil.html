@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075c43">
+<meta name="description" content="Profil, visi, misi, program unggulan, pendidik, dan fasilitas MI Muhammadiyah Redisari, Rowokele, Kebumen.">
+<title>Profil Madrasah | MI Muhammadiyah Redisari</title>
+<style>
+:root{--green:#075c43;--dark:#043d2d;--soft:#edf5ef;--gold:#d6ad48;--ink:#18352b;--muted:#65756d;--paper:#fbfcf8;--line:#e5ede6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.top{background:var(--dark);color:#e8f3ec;font-size:12px;padding:8px 0}.top .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:70px;height:70px;object-fit:contain}
+.brand strong{display:block;color:var(--green);font-size:16px;font-weight:900;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:750;color:#40584d}nav a{position:relative;padding:10px 2px;transition:.2s}nav a:hover,nav a.active{color:var(--green)}
+nav a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--gold);transform:scaleX(0);transition:.2s}nav a:hover:after,nav a.active:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800}
+.hero{background:linear-gradient(100deg,rgba(4,35,25,.91),rgba(4,35,25,.48)),url("assets/gerbang-madrasah.jpg") center 48%/cover;min-height:350px;display:flex;align-items:center;color:white}
+.hero .container{padding:70px 0}.kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#f0d88f;font-weight:850}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.04em;max-width:780px;margin:13px 0}.hero p{max-width:650px;color:#e3eee7;margin:0;font-size:15px}
+main{padding:66px 0 90px}.intro{max-width:790px;margin-bottom:35px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#a47b20;font-weight:850}
+h2{font-size:clamp(26px,3.5vw,38px);line-height:1.2;letter-spacing:-.03em;color:var(--dark);margin:9px 0 13px}.lead{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 48px}.stat{background:var(--soft);border:1px solid #e0ebe2;border-radius:16px;padding:18px}.stat strong{display:block;color:var(--green);font-size:25px;line-height:1.2}.stat span{font-size:11px;color:var(--muted)}
+.section{margin:54px 0}.section-head{max-width:720px;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 10px 30px rgba(13,55,39,.035)}
+.card h3{color:var(--green);font-size:17px;margin:0 0 9px}.card p{font-size:13px;color:var(--muted);margin:0}
+.identity{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px}.identity div{padding:9px 0;border-bottom:1px solid #edf1ed;font-size:12px}.identity div:nth-child(odd){color:var(--muted)}.identity div:nth-child(even){font-weight:750;text-align:right}
+.vision{background:linear-gradient(120deg,#075c43,#0a7453);color:white;border-radius:22px;padding:32px}.vision h2{color:white}.vision blockquote{font-size:clamp(23px,3vw,34px);font-weight:850;line-height:1.25;margin:12px 0 0;letter-spacing:-.025em}.vision p{font-size:13px;color:#e0eee5}
+.list{padding-left:19px;margin:10px 0 0;color:var(--muted);font-size:13px}.list li{margin:7px 0}.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.person{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.person strong{display:block;color:var(--green);font-size:13px}.person span{font-size:11px;color:var(--muted)}
+.facilities{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.facility{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12px;font-weight:750;color:var(--green)}
+.achievement{width:100%;border-collapse:collapse;font-size:12px;background:white;border-radius:14px;overflow:hidden}.achievement th,.achievement td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.achievement th{background:var(--soft);color:var(--green)}
+.photo-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:22px;background:var(--green);color:white;border-radius:22px;padding:18px}.photo-card img{width:100%;height:280px;object-fit:cover;border-radius:14px}.photo-card h3{font-size:23px;margin:0 0 9px}.photo-card p{color:#e0eee5;font-size:13px;margin:0}
+.notice{margin-top:14px;padding:14px 16px;background:#fff8e6;border:1px solid #f0dfb2;border-radius:13px;color:#695522;font-size:11px}
+footer{background:#032f22;color:rgba(255,255,255,.78);padding:28px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){.nav{min-height:72px}.brand img{width:55px;height:55px}.brand strong{font-size:13px}nav{gap:12px;font-size:11px}.nav>.btn{display:none}.stats{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.container{width:calc(100% - 30px)}.top .container{justify-content:center;text-align:center}.nav{flex-wrap:wrap;padding:8px 0}nav{width:100%;justify-content:space-between;order:2}.brand img{width:48px;height:48px}.brand strong{font-size:12px}.hero{min-height:310px}.hero .container{padding:55px 0}.grid,.photo-card{grid-template-columns:1fr}.facilities{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:1fr 1fr}.identity{grid-template-columns:1fr}.identity div:nth-child(even){text-align:left;padding-top:0;border-bottom:0}.achievement{font-size:10px}.achievement th,.achievement td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
+<header><div class="container nav">
+<a class="brand" href="index.html"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<nav><a href="index.html">Beranda</a><a class="active" href="profil.html">Profil</a><a href="index.html#fasilitas">Fasilitas</a><a href="index.html#kegiatan">Kegiatan</a><a href="index.html#galeri">Galeri</a><a href="inspirasi.html">Inspirasi</a></nav><a class="btn" href="index.html#kontak">Kontak Madrasah ↗</a>
+</div></header>
+<section class="hero"><div class="container"><div class="kicker">Berdiri sejak 1947 · Pendidikan Islam berkemajuan</div><h1>Mengenal MI Muhammadiyah Redisari</h1><p>Madrasah yang menumbuhkan akhlakul karimah, mengembangkan potensi peserta didik, dan mendorong prestasi dalam lingkungan belajar yang nyaman.</p></div></section>
+<main class="container">
+<div class="intro"><div class="label">Tentang madrasah</div><h2>Berakar pada nilai Islam, bertumbuh bersama masyarakat.</h2><p class="lead">MI Muhammadiyah Redisari adalah lembaga pendidikan tingkat Madrasah Ibtidaiyah berstatus swasta yang berlokasi di Desa Redisari, Kecamatan Rowokele, Kabupaten Kebumen, Jawa Tengah. Berdiri sejak tahun 1947, madrasah mengembangkan pendidikan yang memadukan pembelajaran, pembiasaan Islami, pendidikan karakter, dan pengembangan prestasi peserta didik.</p></div>
+<div class="stats">
+<div class="stat"><strong>1947</strong><span>Tahun berdiri</span></div><div class="stat"><strong>148</strong><span>Peserta didik · TP 2025/2026</span></div><div class="stat"><strong>11</strong><span>Pendidik & tenaga kependidikan</span></div><div class="stat"><strong>6</strong><span>Ruang kelas</span></div>
+</div>
+<section class="section grid">
+<article class="card"><h3>Identitas Madrasah</h3><div class="identity">
+<div>Nama</div><div>MI Muhammadiyah Redisari</div><div>Status</div><div>Swasta</div><div>Tahun berdiri</div><div>1947</div><div>Alamat</div><div>Jl. Perhutani Km. 01, Redisari</div><div>Kecamatan</div><div>Rowokele</div><div>Kabupaten</div><div>Kebumen</div><div>Provinsi</div><div>Jawa Tengah</div><div>Akreditasi (2018)</div><div>B · Nilai 87</div><div>NSM</div><div>111233050085</div><div>NPSN</div><div>60710970</div><div>Email</div><div>mimredisari@yahoo.co.id</div>
+</div></article>
+<article class="card"><h3>Kepemimpinan Madrasah</h3><p>Kepala Madrasah: <strong>Erna Yuliana, S.Pd.</strong></p><p style="margin-top:12px">Ketua Komite: <strong>Eko Sutarto, S.Pd.SD</strong></p><div class="notice">Data identitas dan akreditasi mengacu pada dokumen KOM Tahun Pelajaran 2025/2026. Status akreditasi perlu diperbarui jika sudah ada keputusan terbaru.</div></article>
+</section>
+<section class="section">
+<div class="vision"><div class="kicker">Visi madrasah</div><blockquote>“Berakhlaqul Karimah dan Unggul dalam Prestasi”</blockquote><p>Visi resmi MI Muhammadiyah Redisari sebagaimana tercantum dalam dokumen Kurikulum Operasional Madrasah.</p></div>
+</section>
+<section class="section">
+<div class="section-head"><div class="label">Arah pendidikan</div><h2>Misi Madrasah</h2><p class="lead">Lima misi yang menjadi landasan penyelenggaraan pendidikan dan pengembangan madrasah.</p></div>
+<div class="card"><ol class="list">
+<li>Membiasakan kegiatan-kegiatan Islami yang sesuai dengan Al-Qur’an dan hadits Rasulullah SAW.</li>
+<li>Menyelenggarakan pendidikan secara disiplin, kreatif, inovatif dan profesional.</li>
+<li>Menyelenggarakan manajemen pendidikan yang efektif, efisien, transparan dan akuntabel.</li>
+<li>Melaksanakan proses pembelajaran yang Aktif, Inovatif, Kreatif, Efektif, Menyenangkan dan Produktif (PAIKEMPROD).</li>
+<li>Meningkatkan pengetahuan dan profesionalisme tenaga pendidik dan kependidikan sesuai dengan perkembangan dunia pendidikan.</li>
+</ol></div>
+</section>
+<section class="section grid">
+<article class="card"><h3>Tujuan Pendidikan</h3><p>Meletakkan dasar spiritual, kepribadian akhlak mulia, kecerdasan atau pengetahuan, serta keterampilan sebagai bekal peserta didik untuk melanjutkan pendidikan. Madrasah juga berupaya mengembangkan potensi sesuai bakat dan minat agar peserta didik berkepribadian luhur, cakap, dan mandiri.</p></article>
+<article class="card"><h3>Program Unggulan</h3><ul class="list"><li>Tahfidz Juz 30 untuk kelas 1–6.</li><li>Pembiasaan keagamaan: Shalat Dhuha, Asmaul Husna, dan Muroja’ah.</li><li>Program Kantin Sehat.</li><li>Pengembangan siswa berprestasi bidang umum dan olahraga.</li><li>Pengembangan siswa berprestasi bidang Agama Islam.</li></ul></article>
+</section>
+<section class="section">
+<div class="section-head"><div class="label">Sumber daya manusia</div><h2>Pendidik dan Tenaga Kependidikan</h2><p class="lead">Daftar nama berdasarkan data tahun pelajaran 2025/2026.</p></div>
+<div class="team">
+<div class="person"><strong>Erna Yuliana, S.Pd.</strong><span>Kepala Madrasah</span></div>
+<div class="person"><strong>Makmuri</strong><span>Bendahara</span></div>
+<div class="person"><strong>Dwi Isnaeni, S.Pd.I., M.Pd.</strong><span>Guru Mapel</span></div>
+<div class="person"><strong>Siti Shoimah, A.Ma.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Yani Rohmawati, S.Pd.I.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Zain Arief Fikry, S.Pd.I.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Agustina Tri Wahyuni, S.Pd.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Wiwit Siti Rahayu, S.Pd.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Alfiyati Nur Syahidah, S.Pd.I.</strong><span>Guru Kelas</span></div>
+<div class="person"><strong>Syifa Nafi’ah</strong><span>OPM</span></div>
+<div class="person"><strong>Binti Yuliati</strong><span>Penjaga dan Kebersihan</span></div>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div class="label">Sarana dan prasarana</div><h2>Lingkungan Belajar</h2><p class="lead">Madrasah memiliki lahan seluas 3.726 m², dengan bangunan 927 m² dan halaman 588 m². Lahan berstatus wakaf.</p></div>
+<div class="facilities">
+<div class="facility">6 Ruang Kelas</div><div class="facility">Ruang Kepala Madrasah</div><div class="facility">Ruang Guru</div><div class="facility">Perpustakaan</div><div class="facility">Laboratorium</div><div class="facility">Ruang UKS</div><div class="facility">2 WC/Toilet</div><div class="facility">Gudang</div><div class="facility">Masjid</div>
+</div>
+<div class="photo-card"><img src="assets/halaman-madrasah.jpg" alt="Halaman MI Muhammadiyah Redisari"><div><div class="kicker">Ruang tumbuh dan belajar</div><h3>Lingkungan yang mendukung pembelajaran.</h3><p>Madrasah berada di lingkungan yang relatif tenang dan asri. Sarana yang tersedia mendukung pembelajaran, kegiatan keagamaan, kesehatan sekolah, dan pengembangan minat peserta didik.</p></div></div>
+</section>
+<section class="section grid">
+<article class="card"><h3>Perkembangan Peserta Didik</h3><p>Rekap jumlah peserta didik dalam dokumen KOM:</p><div class="identity"><div>2023/2024</div><div>162 siswa</div><div>2024/2025</div><div>163 siswa</div><div>2025/2026</div><div>148 siswa</div><div>2026/2027</div><div>137 siswa</div></div><div class="notice">Angka 2026/2027 juga tercantum dalam tabel rekap dokumen KOM, meskipun judul dokumennya Tahun Pelajaran 2025/2026.</div></article>
+<article class="card"><h3>Kemitraan dan Kolaborasi</h3><ul class="list"><li>Polsek Rowokele: sadar lalu lintas dan Polisi Ramah Anak.</li><li>Puskesmas Rowokele: hidup bersih dan sehat.</li><li>Koramil Rowokele: karakter, bela negara, kejujuran, kedisiplinan, dan tanggung jawab.</li><li>Pemerintah Desa Redisari: pengenalan pemerintahan desa.</li><li>RA Al Hikmah Redisari dan RA Al-Hidayah Kalisari: pendampingan pendidikan.</li><li>PT Selaras Citra Terabite: pendampingan program IT.</li></ul></article>
+</section>
+<section class="section">
+<div class="section-head"><div class="label">Capaian peserta didik</div><h2>Prestasi Madrasah</h2><p class="lead">Dokumen KOM mencatat berbagai capaian pada ajang AKSIOMA dan MIBS Kebumen, khususnya bidang seni dan olahraga.</p></div>
+<div class="card" style="overflow-x:auto"><table class="achievement"><thead><tr><th>Kompetisi</th><th>Kategori</th><th>Capaian</th><th>Tingkat</th></tr></thead><tbody>
+<tr><td>AKSIOMA</td><td>Lari 80 m</td><td>Juara 2</td><td>Kecamatan</td></tr>
+<tr><td>AKSIOMA</td><td>Lari 1.000 m</td><td>Juara 1</td><td>Kecamatan</td></tr>
+<tr><td>AKSIOMA</td><td>Lari estafet</td><td>Juara 3</td><td>Kabupaten</td></tr>
+<tr><td>AKSIOMA</td><td>Renang 50 m gaya bebas</td><td>Juara 2</td><td>Kecamatan</td></tr>
+<tr><td>AKSIOMA</td><td>Renang 50 m gaya kupu-kupu</td><td>Juara 2</td><td>Kecamatan</td></tr>
+<tr><td>AKSIOMA</td><td>Bola tangan</td><td>Juara 2</td><td>Kecamatan</td></tr>
+<tr><td>AKSIOMA</td><td>Kanga’s Escape</td><td>Juara 2</td><td>Kabupaten</td></tr>
+<tr><td>MIBS Kebumen</td><td>Senam kreasi</td><td>Juara 2</td><td>Kabupaten</td></tr>
+</tbody></table></div>
+<div class="notice">Tabel di atas merupakan pilihan capaian dari daftar prestasi dalam dokumen KOM, bukan daftar lengkap seluruh prestasi. Nama siswa dan tahun spesifik tiap capaian tidak dicantumkan pada tabel sumber.</div>
+</section>
+<div class="notice">Catatan pengelolaan konten: data di halaman ini bersumber dari dokumen Kurikulum Operasional Madrasah Tahun Pelajaran 2025/2026. Sebelum dipublikasikan, mohon konfirmasi kembali data yang mungkin berubah, khususnya kepala madrasah, akreditasi, jumlah siswa, daftar GTK, dan prestasi terbaru.</div>
+</main>
+<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<div id="buKamadWidget" class="bk-widget">
+ <button id="bkLauncher" class="bk-launcher" aria-label="Buka Bu Kamad AI">
+  <img src="assets/bu-kamad-ai.png" alt=""><span><b>Bu Kamad AI</b><small>Tanya seputar madrasah</small></span><i>✦</i>
+ </button>
+ <section id="bkPanel" class="bk-panel" hidden aria-label="Percakapan Bu Kamad AI">
+  <header class="bk-head"><img src="assets/bu-kamad-ai.png" alt=""><div><b>Bu Kamad AI</b><small>Asisten virtual MI Muhammadiyah Redisari</small></div><button id="bkClose" aria-label="Tutup">×</button></header>
+  <div class="bk-disclaimer">Saya asisten virtual berbasis AI, bukan Kepala Madrasah yang sebenarnya. Silakan tanyakan informasi umum madrasah.</div>
+  <div id="bkMessages" class="bk-messages"><div class="bk-bubble bk-bot">Assalamu’alaikum! Ada yang bisa saya bantu terkait MI Muhammadiyah Redisari?</div></div>
+  <form id="bkForm" class="bk-form"><input id="bkInput" maxlength="1200" placeholder="Tulis pertanyaan..." required><button type="submit">Kirim</button></form>
+ </section>
+</div>
+<style>
+.bk-widget{position:fixed;right:22px;bottom:22px;z-index:99990;font-family:inherit}
+.bk-launcher{display:flex;align-items:center;gap:10px;background:#075c43;color:white;border:0;border-radius:50px;padding:8px 16px 8px 8px;box-shadow:0 8px 28px #001d1640;cursor:pointer;text-align:left}
+.bk-launcher img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid white}
+.bk-launcher span{display:grid;gap:3px}.bk-launcher small{font-size:11px;opacity:.85}.bk-launcher i{font-style:normal;font-size:20px;margin-left:8px}
+.bk-panel{position:absolute;right:0;bottom:68px;width:min(370px,calc(100vw - 28px));height:520px;max-height:72vh;background:#fff;border-radius:18px;box-shadow:0 16px 55px #001d1640;overflow:hidden;display:flex;flex-direction:column;color:#21352b}
+.bk-panel[hidden]{display:none}.bk-head{display:flex;align-items:center;gap:10px;background:#075c43;color:white;padding:13px}
+.bk-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid white}
+.bk-head div{display:grid;gap:4px;flex:1}.bk-head small{font-size:11px;opacity:.85}.bk-head button{background:none;border:0;color:white;font-size:27px;cursor:pointer}
+.bk-disclaimer{font-size:11px;line-height:1.45;background:#f1f6f2;padding:9px 12px;color:#52665a}
+.bk-messages{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:#fbfdfb}
+.bk-bubble{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bk-bot{background:#edf4ef;align-self:flex-start}.bk-user{background:#075c43;color:white;align-self:flex-end}
+.bk-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e5ece7}.bk-form input{min-width:0;flex:1;border:1px solid #d5e0d8;border-radius:9px;padding:11px}.bk-form button{border:0;border-radius:9px;background:#075c43;color:white;padding:0 14px;cursor:pointer}
+@media(max-width:480px){.bk-widget{right:12px;bottom:12px}.bk-panel{right:-2px}}
+</style>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const cfg=window.MIM_SUPABASE_CONFIG;
+const launcher=document.getElementById("bkLauncher"), panel=document.getElementById("bkPanel");
+const msgs=document.getElementById("bkMessages"), form=document.getElementById("bkForm"), input=document.getElementById("bkInput");
+const history=[];
+launcher?.addEventListener("click",()=>{panel.hidden=!panel.hidden});
+document.getElementById("bkClose")?.addEventListener("click",()=>panel.hidden=true);
+function bubble(text,who){const d=document.createElement("div");d.className="bk-bubble "+(who==="user"?"bk-user":"bk-bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+form?.addEventListener("submit",async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";bubble(q,"user");history.push({role:"user",content:q});
+ const wait=bubble("Sebentar ya, saya bantu cari jawabannya…","assistant");
+ try{
+  if(!cfg?.url||!cfg?.publishableKey||cfg.publishableKey.includes("TEMPELKAN"))throw Error("Layanan AI belum dikonfigurasi.");
+  const sb=createClient(cfg.url,cfg.publishableKey);
+  const {data,error}=await sb.functions.invoke("bu-kamad-ai",{body:{messages:history}});
+  if(error)throw error;
+  const answer=data?.reply||data?.error||"Maaf, saya belum dapat menjawab.";
+  wait.textContent=answer;history.push({role:"assistant",content:answer});
+ }catch(err){wait.textContent="Maaf, Bu Kamad AI belum siap digunakan. Silakan hubungi pihak madrasah melalui kontak resmi website."}
+});
+</script>
+
+</body></html>

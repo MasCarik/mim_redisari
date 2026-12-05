@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073f30">
+<title>Dashboard Pengelola | MI Muhammadiyah Redisari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="auth" class="auth">
+  <div class="auth-visual">
+    <div class="auth-brand">
+      <img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari">
+      <div><strong>MI MUHAMMADIYAH REDISARI</strong><small>MADRASAH HEBAT · BERKEMAJUAN</small></div>
+    </div>
+    <div class="auth-message">
+      <span class="eyebrow">PORTAL PENGELOLA MADRASAH</span>
+      <h1>Mengelola dengan Amanah,<br>Melayani dengan Hati.</h1>
+      <p>Ruang kerja digital untuk mengelola informasi, kegiatan, prestasi, dan layanan MI Muhammadiyah Redisari.</p>
+    </div>
+    <div class="auth-foot"><span></span> REDISARI · ROWOKELE · KEBUMEN</div>
+  </div>
+  <div class="auth-content">
+    <div class="auth-card">
+      <span class="auth-kicker">AREA TERBATAS · PENGELOLA</span>
+      <h2>Selamat datang<br>kembali.</h2>
+      <p class="auth-intro">Masuk menggunakan akun Administrator atau Operator yang telah terdaftar.</p>
+      <div id="authMsg" class="auth-messagebox">Silakan masuk untuk melanjutkan.</div>
+      <form id="login">
+        <label>Email<input id="email" type="email" placeholder="nama@madrasah.sch.id" required autocomplete="username"></label>
+        <label>Password<input id="password" type="password" placeholder="Masukkan password" required autocomplete="current-password"></label>
+        <button class="login-btn" type="submit">Masuk ke Dashboard <span>→</span></button>
+        <button type="button" id="forgotPassword" class="forgot-btn">Lupa password? Kirim tautan pemulihan</button>
+      </form>
+      <div class="auth-note"><span>✓</span> Akses dilindungi autentikasi madrasah.</div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" target="_blank">
+      <img src="assets/logo-mim-redisari.png" alt="">
+      <span><b>MI MUHAMMADIYAH</b><small>REDISARI · PORTAL ADMIN</small></span>
+    </a>
+    <div class="side-label">MENU UTAMA</div>
+    <nav class="nav" id="nav">
+      <button data-tab="overview" class="side-link active"><span>⌂</span> Ringkasan</button>
+      <button data-tab="news" class="side-link"><span>▤</span> Berita</button>
+      <button data-tab="inspirations" class="side-link"><span>✎</span> Inspirasi</button>
+      <button data-tab="events" class="side-link"><span>▦</span> Kegiatan</button>
+      <button data-tab="gallery" class="side-link"><span>▧</span> Galeri</button>
+      <button data-tab="staff" class="side-link"><span>♙</span> GTK</button>
+      <button data-tab="achievements" class="side-link"><span>✧</span> Prestasi</button>
+      <button data-tab="ppdb" class="side-link"><span>▣</span> PPDB</button>
+      <button data-tab="settings" id="settingsTab" class="side-link"><span>⚙</span> Pengaturan</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-logo">M</div>
+      <div class="side-user"><b>Portal Madrasah</b><small id="sideRole">Pengelola Website</small></div>
+      <button id="logout" title="Keluar" class="logout-btn">↗</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Buka menu">☰</button>
+        <div><div class="breadcrumb">MI MUHAMMADIYAH REDISARI <span>/</span> <b>PORTAL PENGELOLA</b></div><h1>Dashboard Website</h1></div>
+      </div>
+      <div class="top-actions"><a class="view-site" href="index.html" target="_blank" rel="noopener">Lihat website ↗</a><div class="top-avatar">M</div></div>
+    </header>
+
+    <section id="overview" class="tab active">
+      <div class="welcome">
+        <div><div class="eyebrow">PUSAT KENDALI WEBSITE</div><h2>Selamat bekerja!</h2><p>Kelola informasi dan aktivitas digital madrasah dari satu tempat.</p><div id="identity" class="identity-line"></div></div>
+        <div class="date-chip">✦ &nbsp; Portal Digital Madrasah</div>
+      </div>
+      <div class="notice"><b>Informasi:</b> Pastikan setiap informasi yang diterbitkan telah diperiksa dan mendapat persetujuan pihak madrasah.</div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-top">Berita <i>▤</i></div><strong id="m-news">0</strong><small>Konten berita madrasah</small></div>
+        <div class="stat-card"><div class="stat-top">Kegiatan <i>▦</i></div><strong id="m-events">0</strong><small>Agenda dan dokumentasi</small></div>
+        <div class="stat-card"><div class="stat-top">GTK <i>♙</i></div><strong id="m-staff">0</strong><small>Data pendidik dan tenaga kependidikan</small></div>
+        <div class="stat-card"><div class="stat-top">PPDB <i>▣</i></div><strong id="m-ppdb">0</strong><small>Data pendaftar tersimpan</small></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel"><div class="panel-head"><div><h3>Status database</h3><p>Sinkronisasi data website madrasah</p></div><span id="connectionStatus" role="status">Belum diperiksa</span></div><p class="panel-copy">Perubahan konten tersimpan di Supabase jika operasi berhasil. Hak akses setiap pengelola dibatasi sesuai peran masing-masing.</p></div>
+        <div class="panel"><div class="panel-head"><div><h3>Akses cepat</h3><p>Pilih bagian yang ingin dikelola</p></div></div>
+          <button class="quick-link" data-jump="news"><span>▤</span><div><b>Kelola berita</b><small>Tambah dan perbarui informasi</small></div><strong>→</strong></button>
+          <button class="quick-link" data-jump="ppdb"><span>▣</span><div><b>Kelola PPDB</b><small>Periksa data pendaftar</small></div><strong>→</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="tab hidden"></section>
+    <section id="inspirations" class="tab hidden"></section>
+    <section id="events" class="tab hidden"></section>
+    <section id="gallery" class="tab hidden"></section>
+    <section id="staff" class="tab hidden"></section>
+    <section id="achievements" class="tab hidden"></section>
+    <section id="ppdb" class="tab hidden"></section>
+    <section id="settings" class="tab hidden">
+      <div class="section-toolbar"><div><h2>Pengaturan</h2><p>Konfigurasi layanan website madrasah.</p></div></div>
+      <div class="panel setting-card"><h3>Pengaturan PPDB</h3><p>Formulir PPDB publik dinonaktifkan sampai madrasah menyetujui kebijakan privasi dan alur pengumpulan data.</p><label><input type="checkbox" id="ppdbToggle"> Aktifkan formulir PPDB publik</label><button class="primary-btn" id="saveSettings">Simpan pengaturan</button><p id="settingsMsg" class="muted"></p></div>
+    </section>
+    <footer>MI Muhammadiyah Redisari · Portal Pengelola Website</footer>
+  </main>
+</div>
+<script src="supabase-config.js"></script>
+<script type="module" src="admin-live.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const menu=document.getElementById('mobileMenu'), side=document.querySelector('.sidebar');
+ menu?.addEventListener('click',()=>side.classList.toggle('open'));
+ document.querySelectorAll('.quick-link').forEach(b=>b.addEventListener('click',()=>{
+   document.querySelector(`#nav [data-tab="${b.dataset.jump}"]`)?.click();
+ }));
+ document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>side.classList.remove('open')));
+});
+</script>
+</body>
+</html>

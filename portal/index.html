@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073c35"><meta name="robots" content="noindex,nofollow">
+<title>Ruang Masa Depan · Portal MIM Redisari</title>
+<link rel="stylesheet" href="portal.css"><script src="config.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati navigasi</a>
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../assets/logo-mim-redisari.png" alt="Logo madrasah"><span>MIM REDISARI<small>CONNECTED CAMPUS</small></span></a>
+<p class="nav-label">EKOSISTEM MADRASAH</p>
+<nav aria-label="Layanan portal"><a href="#overview">◈ &nbsp; Ruang utama</a><a class="selected" href="#ppdb">↗ &nbsp; PPDB digital</a><a href="#roadmap">▤ &nbsp; Edu Hub <small>Berikutnya</small></a><a href="#roadmap">◎ &nbsp; Ruang komunikasi</a><a href="#roadmap">▦ &nbsp; Administrasi guru</a></nav>
+<div class="sidebar-foot"><span class="dot"></span> Lingkungan uji terisolasi<p>Belajar. Terhubung. Bertumbuh.</p><a href="../index.html">← Website madrasah</a></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span>PORTAL LAYANAN <b>/ PPDB</b></span><span class="pill">STAGING · DATA SINTETIS</span><button id="logout" hidden>Keluar</button></header>
+<main id="main">
+<section class="hero" id="overview"><div><p class="eyebrow">SATU MADRASAH. BANYAK KEMUNGKINAN.</p><h1>Masa depan dimulai<br>dari <em>langkah pertama.</em></h1><p>Penerimaan siswa yang lebih terarah. Ruang belajar yang lebih terhubung. Layanan madrasah dalam satu ekosistem.</p><a class="button gold" href="#ppdb">Mulai perjalanan &nbsp; ↗</a></div><div class="orbit" aria-hidden="true"><div class="orbit-core">M<span>REDISARI</span></div><span class="satellite one">✦ Ilmu</span><span class="satellite two">◎ Akhlak</span><span class="satellite three">↗ Kemajuan</span></div></section>
+<div id="connection" class="notice" role="status">Pratinjau aman. Memeriksa konfigurasi lingkungan uji…</div>
+<section class="service-grid" aria-label="Peta layanan"><article><span>01 / ADMISSIONS</span><h2>PPDB digital</h2><p>Dari draft hingga keputusan, setiap langkah dapat ditelusuri.</p><b>Tahap pertama</b></article><article><span>02 / LEARNING</span><h2>Edu Hub</h2><p>Materi, tugas, dan umpan balik dalam ruang kelas terarah.</p><b class="muted">Direncanakan</b></article><article><span>03 / CONNECTION</span><h2>Guru × wali</h2><p>Percakapan privat untuk mendampingi tumbuh kembang anak.</p><b class="muted">Direncanakan</b></article><article><span>04 / WORKSPACE</span><h2>Ruang guru</h2><p>Jurnal, presensi, dan dokumen dalam satu alur kerja.</p><b class="muted">Direncanakan</b></article></section>
+<section id="ppdb" class="section"><div class="section-head"><div><p class="eyebrow">ADMISSIONS / LANGKAH PERTAMA</p><h2>Perjalanan PPDB Anda</h2></div><button id="refresh" disabled>Muat ulang</button></div>
+<div class="steps"><span>01 · Akun wali</span><span>02 · Isi data</span><span>03 · Verifikasi</span><span>04 · Keputusan</span></div>
+<div class="two-column">
+<article class="card" id="auth-card"><p class="eyebrow">IDENTITAS TERLINDUNGI</p><h3>Masuk ke ruang wali</h3><p>Gunakan akun uji dengan email terverifikasi. Tidak ada akun demo dengan akses tersembunyi.</p>
+<form id="auth-form"><label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>Kata sandi<input name="password" type="password" autocomplete="current-password" minlength="12" required></label><button class="button" type="submit" disabled>Masuk</button><div class="inline"><button type="button" id="signup" disabled>Daftar akun uji</button><button type="button" id="forgot" disabled>Lupa kata sandi</button></div></form></article>
+<article class="card"><p class="eyebrow">INFORMASI PENERIMAAN</p><h3>Periode pendaftaran</h3><div id="periods" class="empty">Belum ada periode yang terverifikasi. Jadwal dan kuota tidak ditampilkan sebagai informasi rekaan.</div><div class="privacy-note"><strong>Privasi sejak awal.</strong><p>Hanya data sintetis untuk pengujian. Unggahan dokumen dinonaktifkan sampai pemindaian berkas dan kebijakan retensi siap.</p><a href="privasi.html">Baca kebijakan pengujian →</a></div></article>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+<article id="recovery" class="card" hidden><h3>Atur kata sandi baru</h3><form id="recovery-form"><label>Kata sandi baru (minimal 12 karakter)<input name="password" type="password" minlength="12" autocomplete="new-password" required></label><button class="button">Simpan kata sandi</button></form></article>
+<article id="application-card" class="card" hidden><div class="section-head"><div><p class="eyebrow">FORMULIR DATA SINTETIS</p><h3 id="form-title">Buat draft pendaftaran</h3></div><button id="new-application" type="button">Draft baru</button></div><form id="application-form">
+<div class="form-grid"><label>Periode<select name="period_id" required></select></label><label>Nama calon siswa<input name="applicant_name" minlength="2" maxlength="120" required></label><label>Tanggal lahir<input name="birth_date" type="date" min="2000-01-01" required></label><label>Nama wali<input name="parent_name" minlength="2" maxlength="120" required></label><label>Telepon wali<input name="phone" type="tel" pattern="\+?[0-9]{8,15}" maxlength="16" required></label><label>Asal sekolah (opsional)<input name="previous_school" maxlength="160"></label><label class="wide">Alamat<textarea name="address" minlength="5" maxlength="600" required></textarea></label></div>
+<label class="checkbox"><input type="checkbox" name="consent" required> Saya memahami kebijakan pengujian staging-1 dan hanya memasukkan data sintetis, bukan data anak nyata.</label><button class="button" type="submit">Simpan draft</button><p class="muted">Draft tersimpan hanya jika backend mengonfirmasi keberhasilan. Pengajuan dilakukan dari daftar di bawah.</p></form></article>
+<article id="applications-card" class="card" hidden><div class="section-head"><h3 id="list-title">Pendaftaran saya</h3><label>Cari nama atau nomor<input id="search" type="search" placeholder="Cari pendaftaran…"></label></div><div id="applications"></div></article>
+</section>
+<section class="roadmap card" id="roadmap"><p class="eyebrow">DIBANGUN BERTAHAP, BUKAN SEKADAR JANJI</p><h2>Ekosistem yang tumbuh bersama madrasah.</h2><p>Edu Hub, komunikasi privat, dan administrasi guru belum diaktifkan. Pengembangan dilanjutkan setelah pengujian keamanan dan penerimaan PPDB selesai.</p></section>
+<footer>MIM Redisari · Portal uji <span>Tidak terhubung otomatis ke produksi.</span></footer>
+</main></div>
+<dialog id="receipt"><div id="receipt-content"></div><div class="inline"><button id="print-receipt">Cetak bukti</button><button id="close-receipt">Tutup</button></div></dialog>
+</body></html>
