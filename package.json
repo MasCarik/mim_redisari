@@ -7,5 +7,10 @@
     "build": "node scripts/build.mjs",
     "check": "node --check admin-live.js && node --check portal/app.js && npm test && npm run build"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
 }
