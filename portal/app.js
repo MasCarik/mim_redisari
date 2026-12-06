@@ -229,14 +229,14 @@
     if (closed) throw Error('Pembuatan akun wali belum dibuka.');
     const form = $('#auth-form');
     if (!form.reportValidity()) return;
-    const result = await db.auth.signUp({email:form.elements.email.value.trim(),password:form.elements.password.value,options:{emailRedirectTo:location.origin + location.pathname}});
+    const result = await db.auth.signUp({email:form.elements.email.value.trim(),password:form.elements.password.value,options:{emailRedirectTo:location.origin + '/portal/'}});
     if (result.error) throw result.error;
     form.reset(); message('Jika pendaftaran diizinkan, periksa email untuk verifikasi akun uji.');
   });
   $('#forgot').onclick = e => action(e.target,async () => {
     const email = $('#auth-form').elements.email;
     if (!email.reportValidity() || !email.value) return;
-    const result = await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin + location.pathname});
+    const result = await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin + '/portal/'});
     if (result.error) throw result.error;
     message('Jika akun terdaftar, tautan pemulihan akan dikirim. Periksa email.');
   });

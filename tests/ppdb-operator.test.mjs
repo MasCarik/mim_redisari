@@ -10,7 +10,7 @@ test('antrean dapat memuat halaman berikutnya dengan urutan deterministik',async
  assert.doesNotMatch(js,/\.limit\(100\)/);
 });
 test('petugas mendapat detail aman, formulir wali disembunyikan, koreksi memakai dialog',async () => {
- const js=await readFile('portal/app.js','utf8'); const html=await readFile('portal/index.html','utf8');
+ const js=await readFile('portal/app.js','utf8'); const html=await readFile('portal/ppdb.html','utf8');
  assert.match(js,/application-card'\)\.hidden = closed \|\| !!role \|\| recovery/);
  for(const field of ['phone','address','birth_date','previous_school']) assert.ok(js.includes('esc(a.'+field));
  assert.doesNotMatch(js,/\bprompt\(/);
@@ -19,7 +19,7 @@ test('petugas mendapat detail aman, formulir wali disembunyikan, koreksi memakai
 });
 test('periode admin dibatasi, konflik dideteksi, pemulihan menutup dashboard',async () => {
  const js=await readFile('portal/app.js','utf8');
- const html=await readFile('portal/index.html','utf8');
+ const html=await readFile('portal/ppdb.html','utf8');
  assert.match(js,/role !== 'admin'/);
  assert.ok(js.includes(".eq('enabled',editingPeriod.enabled)"));
  assert.match(html,/name="enabled" type="checkbox"/);

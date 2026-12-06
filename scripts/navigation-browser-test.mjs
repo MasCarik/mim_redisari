@@ -21,7 +21,7 @@ try{
    if(width<=980){await nav.locator('a').first().focus();await page.keyboard.press('Escape');if(await nav.isVisible())throw Error('Escape gagal');await page.locator('#menuBtn').click();}
    if(file==='index.html'||file==='inspirasi.html')await page.screenshot({path:`.vercel/screenshots/nav-${file}-${width}.png`,fullPage:false});
    await nav.locator('a[href="portal/"]').click();await page.waitForURL('**/portal/');
-   if(!(await page.locator('#info-title').isVisible()))throw Error('Portal Layanan salah tujuan');
+   if(!(await page.locator('.service-chooser').isVisible()))throw Error('Portal Layanan salah tujuan');
    page.off('pageerror',handler);
    console.log('PASS navigasi '+width+' '+file+': tujuh menu, aktif, keyboard/mobile, tujuan portal, tanpa overflow/error.');
   }

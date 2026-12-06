@@ -14,7 +14,7 @@ try{
   const u=await admin('users','POST',{email,password,email_confirm:true,user_metadata:{ppdb_synthetic_run:run}});users.push(u.id);
   if(role!=='guardian')await sql(`insert into public.admission_roles(user_id,role) values('${u.id}','${role}')`);
   const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(process.env.PPDB_BROWSER_URL || 'http://127.0.0.1:8787/portal/',{waitUntil:'networkidle'});
+  await page.goto(process.env.PPDB_BROWSER_URL || 'http://127.0.0.1:8787/portal/ppdb.html',{waitUntil:'networkidle'});
   await page.locator('#auth-form input[name=email]').fill(email);
   await page.locator('#auth-form input[name=password]').fill(password);
   await page.locator('#auth-form button[type=submit]').click();

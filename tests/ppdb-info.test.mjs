@@ -30,7 +30,7 @@ test('simulasi PPDB menjelaskan seluruh status tanpa penyimpanan atau jaringan',
 });
 
 test('pusat informasi menyatakan batas pengujian dan menyediakan panduan yang dapat diakses', async () => {
-  const html = await read('portal/index.html');
+  const html = await read('portal/panduan.html');
   assert.match(html, /src="ppdb-info.js" defer/);
   assert.match(html, /href="ppdb-info.css"/);
   assert.match(html, /id="panduan"/);

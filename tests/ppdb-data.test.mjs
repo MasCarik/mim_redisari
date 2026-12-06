@@ -40,7 +40,7 @@ test('pencarian dan status digabung; ringkasan menghitung data yang dimuat saja'
 });
 
 test('helper dimuat sebelum aplikasi dan filter memiliki label serta batas ringkasan', async () => {
-  const html = await readFile('portal/index.html','utf8');
+  const html = await readFile('portal/ppdb.html','utf8');
   assert.ok(html.indexOf('src="ppdb-data.js"') < html.indexOf('src="app.js"'));
   assert.match(html,/id="status-filter" aria-controls="applications"/);
   const app = await readFile('portal/app.js','utf8');

@@ -17,7 +17,7 @@ try{
  for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){
   const page=await browser.newPage({viewport:{width,height}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(process.env.PPDB_BROWSER_URL || 'http://127.0.0.1:8787/portal/',{waitUntil:'networkidle'});
+  await page.goto(process.env.PPDB_BROWSER_URL || 'http://127.0.0.1:8787/portal/ppdb.html',{waitUntil:'networkidle'});
   const state=await page.evaluate(()=>({
    text:document.querySelector('#connection').textContent,
    authDisabled:[...document.querySelectorAll('#auth-form button')].every(b=>b.disabled),
@@ -28,6 +28,7 @@ try{
   }));
   const closed=await page.evaluate(()=>window.MIM_PORTAL_CONFIG.environment==='production-closed');
   if(!(closed ? state.text.includes('Layanan produksi tertutup') && await page.locator('#signup').isHidden() : state.text.includes('Mode pratinjau') && state.authDisabled)||!state.formHidden||!state.adminHidden||state.overflow||state.stored||errors.length)throw Error(name+': smoke gagal '+JSON.stringify({state,errors}));
+  await page.goto(new URL('panduan.html', page.url()).href,{waitUntil:'networkidle'});
   await page.selectOption('#demo-status','revision');
   if(!(await page.locator('#demo-title').textContent()).includes('perbaikan'))throw Error('Simulasi tidak diperbarui');
   await page.screenshot({path:'.vercel/screenshots/ppdb-'+name+'.png',fullPage:true});
