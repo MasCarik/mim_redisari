@@ -1,3 +1,6 @@
+# Metadata lokal Supabase; bukan konfigurasi publik atau migrasi.
+supabase/.temp/
+supabase/.branches/
 node_modules/
 dist/
 .wrangler/
@@ -11,3 +14,9 @@ playwright-report/
 *.log
 .vercel
 .env*
+
+# Dokumen kerja privat di root; lisensi font dalam assets tetap dilacak.
+/*.txt
+/*.docx
+/*.pdf
+/{

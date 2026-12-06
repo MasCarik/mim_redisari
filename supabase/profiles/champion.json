@@ -1,0 +1,8 @@
+{
+  "name": "tka-champion-johan-digital-lab",
+  "api_url": "https://api.supabase.com",
+  "dashboard_url": "https://supabase.com/dashboard",
+  "docs_url": "https://supabase.com/docs",
+  "project_host": "supabase.co",
+  "pooler_host": "supabase.com"
+}

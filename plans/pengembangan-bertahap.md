@@ -1,5 +1,11 @@
 # Rencana pengembangan bertahap MIM Redisari
 
+## Status terbaru — 6 Desember 2026
+
+PPDB telah dipublikasikan sebagai **layanan produksi tertutup**, bukan penerimaan aktif. Backend existing/Auth bersama, administrator/kontak jrjoehero@gmail.com, serta retensi telah disetujui. Undangan administrator dikirim melalui API dan masih pending konfirmasi inbox; tidak ada kata sandi ditentukan/reset. Pengunci server menolak publikasi periode dan pendaftaran; periode serta data nyata tetap kosong. 30 tes lokal, 22 pemeriksaan HTTP Auth/RLS + cleanup, smoke desktop/mobile lokal dan publik, serta login browser peran sintetis lulus. Jadwal resmi menunggu pemilik; recovery inbox nyata dan penerimaan operator tetap gerbang pembukaan.
+
+Bukti dan rollback: [laporan produksi tertutup](../docs/PPDB-PRODUKSI-TERTUTUP-2026-12-06.md). [Prosedur retensi manual](../docs/PPDB-RETENSI.md) belum otomatis. Audit PPDB tahap layanan tertutup selesai; audit/penerimaan pembukaan masih berjalan. Bagian rencana dan temuan awal di bawah adalah histori, termasuk pernyataan lama belum ada repositori/akses backend/izin deployment; bukan kondisi terkini.
+
 ## Kesepakatan
 
 Pengembangan dilakukan di lingkungan uji. Prioritas pertama keamanan dan PPDB, disusul Edu Hub, komunikasi guru–wali, dan administrasi guru. Repositori GitHub belum tersedia. Tidak ada izin untuk mengubah deployment atau data produksi secara otomatis.

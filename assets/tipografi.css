@@ -1,0 +1,64 @@
+/* Tipografi bersama: aset WOFF2 Latin lokal, tanpa permintaan Google Fonts.
+   Sumber: @fontsource-variable/plus-jakarta-sans 5.2.8 dan space-grotesk 5.2.10.
+   Lisensi SIL Open Font License tersedia di folder fonts. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Prioritas diperlukan untuk menyatukan gaya inline dan widget lama. */
+body, button, input, select, textarea, #mimResetOverlay, .bk-widget {
+  font-family: var(--font-body) !important;
+}
+body { font-size: 15px; line-height: 1.7; }
+h1, h2, h3, h4, h5, h6, .brand-name strong, .brand strong, .brand b,
+.auth-brand strong, .orbit-core {
+  font-family: var(--font-heading) !important;
+  font-weight: 700;
+}
+h1, h2, h3 { letter-spacing: -.025em; overflow-wrap: break-word; }
+h1 { line-height: 1.15; }
+h2, h3 { line-height: 1.3; }
+input, select, textarea { font-size: 16px; line-height: 1.5; }
+button, .btn, .button, .nav-cta { font-weight: 650; }
+.brand-name strong, .brand strong, .brand b { letter-spacing: .015em; }
+.hero em { font-style: normal; }
+.hero p, .section-head p, .about-copy p, .facility p,
+.activity-list li, .activities-grid > div > p, .facility-photo p,
+.closing p, .info-intro, .preparation, .admission-flow span,
+.status-demo p, .admission-faq details p, .auth-intro, .auth-message p,
+.application p, .privacy-note p { font-size: 14px; line-height: 1.8; }
+@media (max-width: 650px) {
+  body { font-size: 15px; }
+  h1 { font-size: clamp(30px, 8vw, 42px); line-height: 1.18; }
+  h2 { font-size: clamp(25px, 6.5vw, 32px); }
+  .auth-message h1 { font-size: clamp(30px, 8vw, 40px); }
+  .auth-card h2 { font-size: 30px; }
+  .hero p, .section-head p, .about-copy p, .facility p,
+  .activity-list li, .activities-grid > div > p, .facility-photo p,
+  .closing p, .info-intro, .preparation, .admission-flow span,
+  .status-demo p, .admission-faq details p, .auth-intro,
+  .application p, .privacy-note p { font-size: 15px; }
+  .fact strong, .value, .fact span, .photo-note,
+  .facility .symbol + h3, .admission-faq summary { font-size: 13px; }
+  .eyebrow, .kicker, .info-number, .demo-label,
+  .auth-kicker, .nav-label { font-size: 11px; letter-spacing: .08em; }
+  .btn, .button, .nav-cta, button { min-height: 44px; }
+  .brand-name, .brand > span { min-width: 0; }
+  .brand-name strong, .brand strong, .brand b { overflow-wrap: anywhere; }
+  .auth-card label, .status-demo label { font-size: 13px; }
+}

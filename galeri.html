@@ -27,10 +27,22 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.03em;color:
 footer{background:#032f22;color:rgba(255,255,255,.78);padding:27px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 @media(max-width:850px){.nav{flex-wrap:wrap;padding:8px 0}.nav nav{order:3;width:100%;justify-content:space-between}.nav>.btn{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.container{width:calc(100% - 30px)}.top .container{justify-content:center;text-align:center}.brand img{width:52px;height:52px}.brand strong{font-size:12px}.brand small{font-size:9px}.nav nav{gap:9px;font-size:10px;overflow-x:auto}.hero{min-height:280px}.hero .container{padding:48px 0}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:155px}.gallery figure:first-child{grid-row:auto;grid-column:span 2}.card img{height:210px}}
-</style></head>
-<body><div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
-<header><div class="container nav"><a class="brand" href="index.html"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
-<nav><a class="" href="index.html">Beranda</a><a class="" href="profil.html">Profil</a><a class="" href="fasilitas.html">Fasilitas</a><a class="" href="kegiatan.html">Kegiatan</a><a class="active" href="galeri.html">Galeri</a><a href="inspirasi.html">Inspirasi</a></nav><a class="btn" href="index.html#kontak">Kontak Madrasah ↗</a></div></header>
+</style><link rel="stylesheet" href="assets/tipografi.css">
+<link rel="stylesheet" href="assets/navigasi.css"><script src="assets/navigasi.js" defer></script>
+</head>
+<body data-site-page="galeri.html"><div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
+<header class="site-header"><div class="container site-nav-wrap">
+<a class="brand" href="index.html" aria-label="MI Muhammadiyah Redisari — Beranda"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span class="brand-name"><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<button class="site-menu-toggle menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="site-main-nav" id="mainNav" aria-label="Navigasi utama"><a href="index.html">Beranda</a>
+<a href="profil.html">Profil</a>
+<a href="fasilitas.html">Fasilitas</a>
+<a href="kegiatan.html">Kegiatan</a>
+<a href="galeri.html" class="active" aria-current="page">Galeri</a>
+<a href="inspirasi.html">Inspirasi</a>
+<a href="portal/" class="service-link">Portal Layanan</a></nav>
+<a class="site-contact" href="index.html#kontak">Kontak Madrasah ↗</a>
+</div></header>
 <section class="hero"><div class="container"><div class="kicker">Dokumentasi madrasah</div><h1>Cerita madrasah dalam setiap momen.</h1><p>Galeri foto lingkungan dan aktivitas MI Muhammadiyah Redisari, Rowokele, Kebumen.</p></div></section>
 <main class="container">
 <div class="intro"><div class="label">Dokumentasi visual</div><h2>Potret kehidupan MI Muhammadiyah Redisari.</h2><p class="lead">Galeri awal menampilkan dokumentasi asli yang telah diberikan: gerbang, lingkungan, papan identitas, fasilitas, dan aktivitas peserta didik.</p></div>
@@ -39,12 +51,12 @@ footer{background:#032f22;color:rgba(255,255,255,.78);padding:27px 0;font-size:1
 <figure><img src="assets/gerbang-madrasah.jpg" alt="Gerbang MI Muhammadiyah Redisari"><figcaption>Gerbang MI Muhammadiyah Redisari</figcaption></figure>
 <figure><img src="assets/identitas-madrasah.jpg" alt="Papan identitas madrasah"><figcaption>Identitas madrasah</figcaption></figure>
 <figure><img src="assets/fasilitas-madrasah.jpg" alt="Papan fasilitas madrasah"><figcaption>Fasilitas dan kegiatan pendukung</figcaption></figure>
-<figure><img src="assets/logo-mim-redisari.png" alt="Logo resmi MI Muhammadiyah Redisari" style="object-fit:contain;background:white;padding:25px"><figcaption>Logo resmi madrasah</figcaption></figure>
+<figure><img src="assets/logo-mim-redisari.png" alt="Logo resmi MI Muhammadiyah Redisari" style="object-fit:contain;background:transparent;padding:25px"><figcaption>Logo resmi madrasah</figcaption></figure>
 </div>
 <div class="callout"><div class="kicker">Galeri akan terus bertambah</div><h2>Setiap kegiatan punya cerita.</h2><p>Dokumentasi kegiatan belajar, tahfidz, pramuka, olahraga, prestasi, dan peringatan hari besar dapat ditambahkan secara berkala. Pada versi dashboard admin nanti, pengelola madrasah dapat mengunggah foto dan menulis keterangannya sendiri.</p></div>
 <div class="note">Untuk menjaga privasi dan keamanan peserta didik, foto anak yang dipublikasikan sebaiknya telah mendapat persetujuan pihak madrasah/orang tua sesuai kebijakan dokumentasi madrasah.</div>
 </main>
-<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer>
+<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer><div class="site-admin-access" aria-label="Akses pengelola"><a href="admin.html">Pengelola Website</a><span>Khusus petugas konten · bukan Portal Layanan PPDB</span></div>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <div id="buKamadWidget" class="bk-widget">
  <button id="bkLauncher" class="bk-launcher" aria-label="Buka Bu Kamad AI">

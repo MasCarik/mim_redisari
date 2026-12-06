@@ -34,8 +34,10 @@ test('pratinjau berjalan tanpa SDK jaringan dan tidak mengaktifkan penyimpanan',
     if (!elements.has(selector)) elements.set(selector,{textContent:'',addEventListener(){}});
     return elements.get(selector);
   };
-  const context = {window:{MIM_PORTAL_CONFIG:{environment:'staging',supabaseUrl:'',publishableKey:''}},document:{querySelector:element}};
-  vm.runInNewContext(await read('portal/app.js'),context);
+  const context = {URLSearchParams,location:{hash:''},window:{MIM_PORTAL_CONFIG:{environment:'staging',supabaseUrl:'',publishableKey:''}},document:{querySelector:element}};
+  vm.createContext(context);
+  vm.runInContext(await read('portal/ppdb-data.js'),context);
+  vm.runInContext(await read('portal/app.js'),context);
   await new Promise(resolve => setImmediate(resolve));
   assert.match(element('#connection').textContent,/Mode pratinjau/);
   assert.match(element('#connection').textContent,/Tidak ada data yang disimpan/);

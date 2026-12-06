@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075c43">
+  <meta name="theme-color" content="#071a18">
   <meta name="description" content="Website resmi MI Muhammadiyah Redisari, Rowokele, Kebumen. Madrasah tempat tumbuhnya generasi berilmu, berakhlak, dan berkemajuan.">
   <title>MI Muhammadiyah Redisari | Berilmu, Berakhlak, Berkemajuan</title>
   <!-- Website MI Muhammadiyah Redisari v0.3 -->
@@ -123,7 +123,7 @@
     footer { background: #032f22; color: rgba(255,255,255,.78); padding: 32px 0; font-size: 11px; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 42px; height: 42px; object-fit: contain; background: white; border-radius: 50%; padding: 3px; }
+    .footer-brand img { width: 42px; height: 42px; object-fit: contain; background: transparent; border-radius: 50%; padding: 3px; }
     .footer-brand strong { display: block; color: white; font-size: 12px; }
     .footer-brand span { display: block; opacity: .7; }
     @media (max-width: 850px) {
@@ -167,8 +167,12 @@
 <style id="mim-reset-style">
 #mimResetOverlay{position:fixed;inset:0;z-index:99999;background:rgba(4,35,25,.72);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;font-family:Inter,system-ui,sans-serif}#mimResetOverlay.show{display:grid}#mimResetCard{width:min(460px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 25px 80px #001b14aa;color:#18352b}#mimResetCard .eyebrow{color:#a47b20}#mimResetCard h2{margin:12px 0;color:#075c43;font-size:27px}#mimResetCard p{color:#65756d;font-size:14px}#mimResetCard label{display:block;font-weight:650;font-size:13px;margin:14px 0}#mimResetCard input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 14px;border:1px solid #ccd8d1;border-radius:10px;font:inherit}#mimResetCard button{width:100%;padding:13px;border:0;border-radius:999px;background:#075c43;color:#fff;font-weight:750;font-size:14px;cursor:pointer;margin-top:12px}#mimResetMsg{min-height:22px;font-size:13px;color:#075c43;margin-top:12px}#mimResetCard .reset-logo{width:58px;height:58px;object-fit:contain;margin-bottom:8px}
 </style>
+  <link rel="stylesheet" href="assets/beranda-futuristik.css">
+<link rel="stylesheet" href="assets/tipografi.css">
+<link rel="stylesheet" href="assets/navigasi.css"><script src="assets/navigasi.js" defer></script>
 </head>
-<body>
+<body data-site-page="index.html">
+  <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
   <div class="topline">
     <div class="container">
       <span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span>
@@ -176,38 +180,40 @@
     </div>
   </div>
 
-  <header>
-    <div class="container nav-wrap">
-      <a class="brand" href="#beranda" aria-label="MI Muhammadiyah Redisari">
-        <img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari">
-        <span class="brand-name">
-          <strong>MI MUHAMMADIYAH REDISARI</strong>
-          <span>Berilmu · Berakhlak · Berkemajuan</span>
-        </span>
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-      <nav id="mainNav">
-        <a href="#beranda">Beranda</a>
-        <a href="profil.html">Profil</a>
-        <a href="fasilitas.html">Fasilitas</a>
-        <a href="kegiatan.html">Kegiatan</a>
-        <a href="galeri.html">Galeri</a>
-        <a href="inspirasi.html">Inspirasi</a>
-      </nav>
-      <a class="nav-cta" href="#kontak">Kenali Madrasah <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+  <header class="site-header"><div class="container site-nav-wrap">
+<a class="brand" href="index.html" aria-label="MI Muhammadiyah Redisari — Beranda"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span class="brand-name"><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<button class="site-menu-toggle menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="site-main-nav" id="mainNav" aria-label="Navigasi utama"><a href="index.html" class="active" aria-current="page">Beranda</a>
+<a href="profil.html">Profil</a>
+<a href="fasilitas.html">Fasilitas</a>
+<a href="kegiatan.html">Kegiatan</a>
+<a href="galeri.html">Galeri</a>
+<a href="inspirasi.html">Inspirasi</a>
+<a href="portal/" class="service-link">Portal Layanan</a></nav>
+<a class="site-contact" href="index.html#kontak">Kontak Madrasah ↗</a>
+</div></header>
 
-  <main>
-    <section class="hero" id="beranda">
-      <div class="container">
+  <main id="konten-utama" tabindex="-1">
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="container hero-layout">
         <div class="hero-content">
           <div class="eyebrow">Pendidikan dasar Islam berkemajuan</div>
-          <h1>Tempat Tumbuhnya Generasi <span>Berilmu & Berakhlak.</span></h1>
+          <h1 id="hero-title">Berakar pada akhlak.<br>Melangkah ke <span>masa depan.</span></h1>
           <p>Selamat datang di MI Muhammadiyah Redisari. Ruang belajar dan bertumbuh untuk menyiapkan anak-anak menjadi generasi yang berkarakter, percaya diri, dan siap menghadapi masa depan.</p>
           <div class="hero-actions">
             <a class="btn gold" href="profil.html">Jelajahi Madrasah <span aria-hidden="true">&nbsp;→</span></a>
-            <a class="btn ghost" href="#galeri">Lihat Galeri</a>
+            <a class="btn ghost" href="#galeri">Lihat Galeri <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-tags" aria-label="Nilai madrasah">
+            <span>Berilmu</span><span>Berakhlak</span><span>Berkemajuan</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/halaman-madrasah.jpg" alt="Peserta didik beraktivitas di halaman MI Muhammadiyah Redisari" width="600" height="450" fetchpriority="high">
+          <span class="visual-label">RUANG TUMBUH GENERASI MASA DEPAN</span>
+          <div class="visual-caption">
+            <small>Semangat Muhammadiyah</small>
+            <strong>Ilmu untuk bertumbuh.<br>Akhlak untuk melangkah.</strong>
           </div>
         </div>
       </div>
@@ -290,7 +296,7 @@
           <img src="assets/gerbang-madrasah.jpg" alt="Gerbang madrasah">
           <img src="assets/identitas-madrasah.jpg" alt="Papan identitas madrasah">
           <img src="assets/fasilitas-madrasah.jpg" alt="Papan fasilitas madrasah">
-          <img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari" style="object-fit:contain;background:#fff;padding:18px">
+          <img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari" style="object-fit:contain;background:transparent;padding:18px">
         </div>
       </div>
     </section>
@@ -313,7 +319,7 @@
       </div>
       <span>© <span id="year"></span> MI Muhammadiyah Redisari. Dibangun untuk madrasah.</span>
     </div>
-  </footer>
+  </footer><div class="site-admin-access" aria-label="Akses pengelola"><a href="admin.html">Pengelola Website</a><span>Khusus petugas konten · bukan Portal Layanan PPDB</span></div>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
@@ -322,13 +328,24 @@
       const isOpen = mainNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(isOpen));
       menuBtn.textContent = isOpen ? '×' : '☰';
+      menuBtn.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
     });
     const navLinks = [...mainNav.querySelectorAll('a')];
     navLinks.forEach(link => link.addEventListener('click', () => {
       mainNav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.textContent = '☰';
+      menuBtn.setAttribute('aria-label', 'Buka menu');
     }));
+    mainNav.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        mainNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Buka menu');
+        menuBtn.textContent = '☰';
+        menuBtn.focus();
+      }
+    });
 
     // Tandai menu yang sesuai dengan bagian halaman yang sedang terlihat.
     const observedSections = navLinks

@@ -27,10 +27,22 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.03em;color:
 footer{background:#032f22;color:rgba(255,255,255,.78);padding:27px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 @media(max-width:850px){.nav{flex-wrap:wrap;padding:8px 0}.nav nav{order:3;width:100%;justify-content:space-between}.nav>.btn{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.container{width:calc(100% - 30px)}.top .container{justify-content:center;text-align:center}.brand img{width:52px;height:52px}.brand strong{font-size:12px}.brand small{font-size:9px}.nav nav{gap:9px;font-size:10px;overflow-x:auto}.hero{min-height:280px}.hero .container{padding:48px 0}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:155px}.gallery figure:first-child{grid-row:auto;grid-column:span 2}.card img{height:210px}}
-</style></head>
-<body><div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
-<header><div class="container nav"><a class="brand" href="index.html"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
-<nav><a class="" href="index.html">Beranda</a><a class="" href="profil.html">Profil</a><a class="active" href="fasilitas.html">Fasilitas</a><a class="" href="kegiatan.html">Kegiatan</a><a class="" href="galeri.html">Galeri</a></nav><a class="btn" href="index.html#kontak">Kontak Madrasah ↗</a></div></header>
+</style><link rel="stylesheet" href="assets/tipografi.css">
+<link rel="stylesheet" href="assets/navigasi.css"><script src="assets/navigasi.js" defer></script>
+</head>
+<body data-site-page="fasilitas.html"><div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
+<header class="site-header"><div class="container site-nav-wrap">
+<a class="brand" href="index.html" aria-label="MI Muhammadiyah Redisari — Beranda"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span class="brand-name"><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<button class="site-menu-toggle menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="site-main-nav" id="mainNav" aria-label="Navigasi utama"><a href="index.html">Beranda</a>
+<a href="profil.html">Profil</a>
+<a href="fasilitas.html" class="active" aria-current="page">Fasilitas</a>
+<a href="kegiatan.html">Kegiatan</a>
+<a href="galeri.html">Galeri</a>
+<a href="inspirasi.html">Inspirasi</a>
+<a href="portal/" class="service-link">Portal Layanan</a></nav>
+<a class="site-contact" href="index.html#kontak">Kontak Madrasah ↗</a>
+</div></header>
 <section class="hero"><div class="container"><div class="kicker">Sarana dan prasarana</div><h1>Lingkungan belajar yang mendukung tumbuh kembang.</h1><p>Kenali fasilitas MI Muhammadiyah Redisari yang mendukung kegiatan pembelajaran, kesehatan, literasi, dan pembiasaan keagamaan.</p></div></section>
 <main class="container">
 <div class="intro"><div class="label">Sarana dan prasarana</div><h2>Ruang yang mendukung belajar dan tumbuh.</h2><p class="lead">KOM MI Muhammadiyah Redisari Tahun Pelajaran 2025/2026 mencatat sarana pembelajaran dan fasilitas pendukung berikut. Foto-foto menampilkan lingkungan madrasah yang telah didokumentasikan.</p></div>
@@ -48,7 +60,7 @@ footer{background:#032f22;color:rgba(255,255,255,.78);padding:27px 0;font-size:1
 <div class="callout"><div class="kicker">Lingkungan madrasah</div><h2>Fasilitas adalah penunjang, pengalaman belajar adalah inti.</h2><p>Madrasah terus mengembangkan lingkungan yang mendukung proses pendidikan, kesehatan, pembiasaan Islami, literasi, dan pembentukan karakter peserta didik.</p></div>
 <div class="note">Catatan: daftar fasilitas mengacu pada dokumen KOM 2025/2026. Foto khusus untuk setiap ruang belum tersedia, sehingga beberapa kartu menggunakan ikon ilustratif dan bukan foto ruang aktual.</div>
 </main>
-<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer>
+<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer><div class="site-admin-access" aria-label="Akses pengelola"><a href="admin.html">Pengelola Website</a><span>Khusus petugas konten · bukan Portal Layanan PPDB</span></div>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <div id="buKamadWidget" class="bk-widget">
  <button id="bkLauncher" class="bk-launcher" aria-label="Buka Bu Kamad AI">

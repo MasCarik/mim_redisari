@@ -35,12 +35,22 @@ footer{background:#032f22;color:rgba(255,255,255,.78);padding:28px 0;font-size:1
 @media(max-width:760px){.nav{min-height:72px}.brand img{width:55px;height:55px}.brand strong{font-size:13px}nav{gap:12px;font-size:11px}.nav>.btn{display:none}.stats{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.container{width:calc(100% - 30px)}.top .container{justify-content:center;text-align:center}.nav{flex-wrap:wrap;padding:8px 0}nav{width:100%;justify-content:space-between;order:2}.brand img{width:48px;height:48px}.brand strong{font-size:12px}.hero{min-height:310px}.hero .container{padding:55px 0}.grid,.photo-card{grid-template-columns:1fr}.facilities{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:1fr 1fr}.identity{grid-template-columns:1fr}.identity div:nth-child(even){text-align:left;padding-top:0;border-bottom:0}.achievement{font-size:10px}.achievement th,.achievement td{padding:8px}}
 </style>
+<link rel="stylesheet" href="assets/tipografi.css">
+<link rel="stylesheet" href="assets/navigasi.css"><script src="assets/navigasi.js" defer></script>
 </head>
-<body>
+<body data-site-page="profil.html">
 <div class="top"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
-<header><div class="container nav">
-<a class="brand" href="index.html"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
-<nav><a href="index.html">Beranda</a><a class="active" href="profil.html">Profil</a><a href="index.html#fasilitas">Fasilitas</a><a href="index.html#kegiatan">Kegiatan</a><a href="index.html#galeri">Galeri</a><a href="inspirasi.html">Inspirasi</a></nav><a class="btn" href="index.html#kontak">Kontak Madrasah ↗</a>
+<header class="site-header"><div class="container site-nav-wrap">
+<a class="brand" href="index.html" aria-label="MI Muhammadiyah Redisari — Beranda"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span class="brand-name"><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
+<button class="site-menu-toggle menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="site-main-nav" id="mainNav" aria-label="Navigasi utama"><a href="index.html">Beranda</a>
+<a href="profil.html" class="active" aria-current="page">Profil</a>
+<a href="fasilitas.html">Fasilitas</a>
+<a href="kegiatan.html">Kegiatan</a>
+<a href="galeri.html">Galeri</a>
+<a href="inspirasi.html">Inspirasi</a>
+<a href="portal/" class="service-link">Portal Layanan</a></nav>
+<a class="site-contact" href="index.html#kontak">Kontak Madrasah ↗</a>
 </div></header>
 <section class="hero"><div class="container"><div class="kicker">Berdiri sejak 1947 · Pendidikan Islam berkemajuan</div><h1>Mengenal MI Muhammadiyah Redisari</h1><p>Madrasah yang menumbuhkan akhlakul karimah, mengembangkan potensi peserta didik, dan mendorong prestasi dalam lingkungan belajar yang nyaman.</p></div></section>
 <main class="container">
@@ -114,7 +124,7 @@ footer{background:#032f22;color:rgba(255,255,255,.78);padding:28px 0;font-size:1
 </section>
 <div class="notice">Catatan pengelolaan konten: data di halaman ini bersumber dari dokumen Kurikulum Operasional Madrasah Tahun Pelajaran 2025/2026. Sebelum dipublikasikan, mohon konfirmasi kembali data yang mungkin berubah, khususnya kepala madrasah, akreditasi, jumlah siswa, daftar GTK, dan prestasi terbaru.</div>
 </main>
-<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer>
+<footer><div class="container foot"><span><strong>MI Muhammadiyah Redisari</strong><br>Jl. Perhutani Km. 01, Redisari, Rowokele, Kebumen</span><span>© <span id="year"></span> MI Muhammadiyah Redisari</span></div></footer><div class="site-admin-access" aria-label="Akses pengelola"><a href="admin.html">Pengelola Website</a><span>Khusus petugas konten · bukan Portal Layanan PPDB</span></div>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 
 <div id="buKamadWidget" class="bk-widget">

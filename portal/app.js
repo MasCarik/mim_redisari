@@ -3,8 +3,30 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => String.fromCharCode(38) + '#' + c.charCodeAt(0) + ';');
-  const labels = {draft:'Draft',submitted:'Diajukan',verification:'Dalam verifikasi',revision:'Perlu perbaikan',accepted:'Diterima',waitlist:'Cadangan',rejected:'Ditolak'};
+  const helpers = globalThis.MIM_PPDB_DATA;
+  const labels = helpers.statuses;
   let db, user, role, periods = [], applications = [], editing = null, recovery = false;
+  const closed = window.MIM_PORTAL_CONFIG?.environment === 'production-closed';
+  const callbackType = new URLSearchParams(location.hash.slice(1)).get('type');
+  if (['invite','recovery'].includes(callbackType)) recovery = true;
+  let hasMore = false, pendingRevision = null;
+  const pageSize = 100;
+  async function fetchApplications(append = false) {
+    const offset = append ? applications.length : 0;
+    let query = db.from('admission_applications').select('*').order('created_at',{ascending:false}).order('id').range(offset, offset + pageSize);
+    if (!role) query = query.eq('owner_id',user.id);
+    else query = query.neq('status','draft');
+    const rows = await query;
+    if (rows.error) throw rows.error;
+    hasMore = rows.data.length > pageSize;
+    applications = (append ? applications : []).concat(rows.data.slice(0,pageSize));
+    render();
+  }
+  async function transition(row, next, note = '') {
+    const result = await db.rpc('admission_transition',{p_id:row.id,p_next:next,p_note:note,p_version:row.version});
+    if (result.error) throw result.error;
+    await load(); message('Status berhasil diperbarui oleh backend.');
+  }
   const message = text => { $('#message').textContent = text; };
   const formatDate = value => value ? new Date(value).toLocaleString('id-ID') : '—';
   async function action(button, work) {
@@ -15,17 +37,27 @@
   function resetEditor() {
     editing = null;
     $('#application-form').reset();
+    for (const field of $('#application-form').elements) field.setCustomValidity?.('');
     $('#application-form').elements.period_id.disabled = false;
     $('#form-title').textContent = 'Buat draft pendaftaran';
   }
   function clearPrivateState() {
     applications = []; user = null; role = null; editing = null;
     $('#applications').replaceChildren();
+    $('#queue-summary').replaceChildren();
+    $('#search').value = ''; $('#status-filter').value = '';
+    $('#result-count').textContent = '';
     $('#application-form').reset();
     $('#auth-form').reset();
     $('#receipt-content').replaceChildren();
     $('#receipt').close();
-    for (const id of ['application-card','applications-card','logout']) $('#' + id).hidden = true;
+    $('#revision-dialog').close(); pendingRevision = null; hasMore = false;
+    $('#load-more').hidden = true;
+    for (const id of ['application-card','applications-card','period-admin','logout']) $('#' + id).hidden = true;
+    $('#period-admin-list').replaceChildren();
+    $('#period-form').reset();
+    adminPeriods = []; editingPeriod = null;
+    recovery = false; $('#recovery').hidden = true;
     $('#auth-card').hidden = false;
   }
   async function load() {
@@ -38,27 +70,79 @@
     $('#periods').innerHTML = periods.map(p => `<p><strong>${esc(p.title)}</strong><br>${esc(formatDate(p.opens_at))} — ${esc(formatDate(p.closes_at))}</p>`).join('');
     if (!periods.length) $('#periods').textContent = 'Belum ada periode penerimaan yang dipublikasikan.';
     $('#application-form').elements.period_id.innerHTML = periods.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
-    $('#connection').textContent = 'Backend lingkungan uji merespons. Gunakan data sintetis saja.';
+    $('#connection').textContent = closed ? 'Layanan produksi tertutup · Pendaftaran belum dibuka. Jadwal resmi menunggu pengumuman madrasah. Akses administrator tersedia.' : 'Backend lingkungan uji merespons. Gunakan data sintetis saja.';
     $('#auth-card').hidden = !!user;
     $('#logout').hidden = !user;
-    $('#application-card').hidden = !user || recovery;
-    $('#applications-card').hidden = !user || recovery;
+    $('#application-card').hidden = true;
+    $('#applications-card').hidden = true;
     if (!user) { clearPrivateState(); return; }
+    if (recovery) { $('#recovery').hidden = false; $('#period-admin').hidden = true; return; }
+    if (closed) {
+      const claim = await db.rpc('admission_claim_admin');
+      if (claim.error) throw claim.error;
+    }
     const access = await db.from('admission_roles').select('role').eq('user_id',user.id).maybeSingle();
     if (access.error) throw access.error;
     role = access.data?.role || null;
     $('#list-title').textContent = role ? 'Antrean penerimaan · ' + (role === 'admin' ? 'Administrator' : 'Operator') : 'Pendaftaran saya';
-    let query = db.from('admission_applications').select('*').order('created_at',{ascending:false}).limit(100);
-    // Staff queue excludes other users' drafts in RLS. Guardians explicitly scope to self.
-    if (!role) query = query.eq('owner_id',user.id);
-    const rows = await query;
-    if (rows.error) throw rows.error;
-    applications = rows.data;
-    render();
+    $('#application-card').hidden = closed || !!role || recovery || !periods.some(p => Date.now() >= Date.parse(p.opens_at) && Date.now() <= Date.parse(p.closes_at));
+    $('#period-admin').hidden = role !== 'admin' || recovery;
+    if (role === 'admin' && !recovery) await loadAdminPeriods();
+    await fetchApplications();
+    $('#applications-card').hidden = false;
   }
+  let adminPeriods = [], editingPeriod = null;
+  const localInputDate = value => {
+    const date = new Date(value);
+    return new Date(date.getTime() - date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  };
+  async function loadAdminPeriods() {
+    const result = await db.from('admission_periods').select('*').order('opens_at',{ascending:false});
+    if (result.error) throw result.error;
+    adminPeriods = result.data;
+    $('#period-admin-list').innerHTML = adminPeriods.map(p => `<article class="application"><h4>${esc(p.title)}</h4><p>${esc(formatDate(p.opens_at))} — ${esc(formatDate(p.closes_at))}<br>${p.enabled ? 'Dipublikasikan; pengajuan hanya dibuka sesuai jadwal.' : 'Tidak dipublikasikan.'}</p><button type="button" data-period-edit="${esc(p.id)}">Ubah periode</button></article>`).join('') || '<p>Belum ada periode. Simpan sebagai draft dahulu sebelum dipublikasikan.</p>';
+  }
+  $('#period-new').onclick = () => { editingPeriod = null; $('#period-form').reset(); $('#period-editor-title').textContent = 'Tambah periode'; };
+  $('#period-admin-list').onclick = e => {
+    const button = e.target.closest('[data-period-edit]');
+    if (!button) return;
+    const period = adminPeriods.find(p => p.id === button.dataset.periodEdit);
+    if (!period) return;
+    editingPeriod = period;
+    const form = $('#period-form');
+    form.elements.title.value = period.title;
+    form.elements.opens_at.value = localInputDate(period.opens_at);
+    form.elements.closes_at.value = localInputDate(period.closes_at);
+    form.elements.enabled.checked = period.enabled;
+    $('#period-editor-title').textContent = 'Ubah periode · ' + period.title;
+    form.scrollIntoView();
+  };
+  $('#period-form').onsubmit = e => {
+    e.preventDefault();
+    action(e.submitter, async () => {
+      if (role !== 'admin') throw Error('Hanya administrator dapat mengelola periode.');
+      if (closed) throw Error('Pengelolaan jadwal terkunci sampai jadwal resmi dan aktivasi disahkan.');
+      const form = e.target;
+      const payload = {title:form.elements.title.value.trim(),opens_at:new Date(form.elements.opens_at.value).toISOString(),closes_at:new Date(form.elements.closes_at.value).toISOString(),enabled:form.elements.enabled.checked};
+      if (payload.title.length < 3 || payload.closes_at <= payload.opens_at) throw Error('Judul minimal 3 karakter dan waktu tutup harus setelah waktu buka.');
+      if (payload.enabled && !confirm('Publikasikan periode sesuai jadwal ini? Pastikan jadwal telah disetujui madrasah.')) return;
+      let query;
+      if (editingPeriod) {
+        query = db.from('admission_periods').update(payload).eq('id',editingPeriod.id).eq('title',editingPeriod.title).eq('opens_at',editingPeriod.opens_at).eq('closes_at',editingPeriod.closes_at).eq('enabled',editingPeriod.enabled);
+      } else query = db.from('admission_periods').insert(payload);
+      const result = await query.select('id');
+      if (result.error) throw result.error;
+      if (!result.data.length) throw Error('Periode telah berubah atau akses ditolak. Muat ulang sebelum mengedit kembali.');
+      editingPeriod = null; form.reset(); $('#period-editor-title').textContent = 'Tambah periode';
+      await load(); message('Periode berhasil disimpan. Periksa kembali status publikasi dan jadwal.');
+    });
+  };
   function render() {
-    const q = $('#search').value.trim().toLocaleLowerCase('id');
-    const rows = applications.filter(a => `${a.applicant_name} ${a.registration_number || ''}`.toLocaleLowerCase('id').includes(q));
+    const rows = helpers.filter(applications, $('#search').value, $('#status-filter').value);
+    const counts = helpers.summary(applications);
+    $('#queue-summary').innerHTML = Object.entries(labels).map(([status,label]) => `<div><strong>${counts[status]}</strong><span>${esc(label)}</span></div>`).join('');
+    $('#result-count').textContent = `${rows.length} dari ${applications.length} pendaftaran yang dimuat.${hasMore ? ' Masih ada data berikutnya; gunakan Muat lebih banyak. Filter dan ringkasan hanya berlaku pada data yang sudah dimuat, bukan total penerimaan madrasah.' : ' Semua data yang dapat Anda akses sudah dimuat; bukan total penerimaan madrasah.'}`;
+    $('#load-more').hidden = !hasMore;
     $('#applications').innerHTML = rows.length ? rows.map(a => {
       const own = a.owner_id === user.id;
       const edit = own && ['draft','revision'].includes(a.status);
@@ -67,10 +151,24 @@
       if (role && a.status === 'verification') controls += `<button data-next="revision" data-id="${esc(a.id)}">Minta perbaikan</button>`;
       if (role === 'admin' && a.status === 'verification') controls += ['accepted','waitlist','rejected'].map(next => `<button data-next="${next}" data-id="${esc(a.id)}">${labels[next]}</button>`).join('');
       if (a.registration_number) controls += `<button data-receipt="${esc(a.id)}">Bukti pendaftaran</button>`;
-      return `<article class="application"><span class="badge">${esc(labels[a.status] || a.status)}</span><h4>${esc(a.applicant_name)}</h4><p>${esc(a.registration_number || 'Nomor diterbitkan setelah pengajuan')}<br>Wali: ${esc(a.parent_name)} · Diperbarui ${esc(formatDate(a.updated_at))}</p>${a.guardian_note ? `<p class="note">Catatan untuk wali: ${esc(a.guardian_note)}</p>` : ''}<div class="inline">${controls}</div></article>`;
-    }).join('') : '<div class="empty">Tidak ada pendaftaran pada daftar ini. Maksimal 100 data terbaru dimuat.</div>';
+      return `<article class="application"><span class="badge">${esc(labels[a.status] || a.status)}</span><h4>${esc(a.applicant_name)}</h4><p>${esc(a.registration_number || 'Nomor diterbitkan setelah pengajuan')}<br>Wali: ${esc(a.parent_name)} · Diperbarui ${esc(formatDate(a.updated_at))}</p><details class="applicant-detail"><summary>Lihat data lengkap</summary><dl><dt>Periode</dt><dd>${esc(periods.find(p => p.id === a.period_id)?.title || a.period_id)}</dd><dt>Tanggal lahir</dt><dd>${esc(a.birth_date)}</dd><dt>Telepon wali</dt><dd>${esc(a.phone)}</dd><dt>Alamat</dt><dd class="preserve-lines">${esc(a.address)}</dd><dt>Asal sekolah</dt><dd>${esc(a.previous_school || 'Tidak diisi')}</dd><dt>Persetujuan privasi</dt><dd>${esc(a.privacy_version)} · ${esc(formatDate(a.consent_at))}</dd><dt>Diajukan</dt><dd>${esc(formatDate(a.submitted_at))}</dd><dt>Keputusan</dt><dd>${esc(formatDate(a.decided_at))}</dd></dl></details>${a.guardian_note ? `<p class="note preserve-lines">Catatan untuk wali: ${esc(a.guardian_note)}</p>` : ''}<div class="inline">${controls}</div></article>`;
+    }).join('') : '<div class="empty">Tidak ada pendaftaran yang sesuai. Ubah pencarian atau filter; muat data berikutnya jika tersedia.</div>';
   }
+  $('#load-more').onclick = e => action(e.target,() => fetchApplications(true));
+  $('#cancel-revision').onclick = () => { $('#revision-dialog').close(); pendingRevision = null; };
+  $('#revision-form').onsubmit = e => {
+    e.preventDefault();
+    const note = e.target.elements.note.value.trim();
+    if (note.length < 5 || note.length > 1000) { message('Catatan perbaikan harus 5–1000 karakter.'); return; }
+    if (!pendingRevision) return;
+    action(e.submitter,async () => {
+      await transition(pendingRevision,'revision',note);
+      $('#revision-dialog').close(); pendingRevision = null;
+    });
+  };
   $('#search').addEventListener('input',render);
+  $('#status-filter').addEventListener('change',render);
+  $('#application-form').addEventListener('input', e => e.target.setCustomValidity?.(''));
   $('#new-application').onclick = resetEditor;
   $('#close-receipt').onclick = () => $('#receipt').close();
   $('#print-receipt').onclick = () => window.print();
@@ -92,27 +190,29 @@
       $('#receipt').showModal();
     } else if (button.dataset.next) {
       const next = button.dataset.next;
-      let note = '';
-      if (next === 'revision') { note = prompt('Catatan perbaikan untuk wali (5–1000 karakter):'); if (!note || note.trim().length < 5 || note.length > 1000) return; }
+      if (next === 'revision') {
+        pendingRevision = row; $('#revision-form').reset();
+        $('#revision-name').textContent = row.applicant_name;
+        $('#revision-dialog').showModal(); return;
+      }
       if (!confirm(`Lanjutkan status menjadi ${labels[next]}? Pastikan data telah diperiksa.`)) return;
-      action(button,async () => {
-        const result = await db.rpc('admission_transition',{p_id:row.id,p_next:next,p_note:note,p_version:row.version});
-        if (result.error) throw result.error;
-        await load(); message('Status berhasil diperbarui oleh backend.');
-      });
+      action(button,() => transition(row,next));
     }
   };
   $('#application-form').onsubmit = e => {
     e.preventDefault();
     action(e.submitter,async () => {
       const form = e.target;
+      if (closed) throw Error('Pendaftaran belum dibuka.');
       if (!periods.length) throw Error('Belum ada periode yang dapat dipilih.');
       const payload = Object.fromEntries(new FormData(form));
       const period = editing?.period_id || payload.period_id;
       delete payload.period_id;
       payload.consent = form.elements.consent.checked;
-      payload.privacy_version = 'staging-1';
-      const result = await db.rpc('admission_save',{p_id:editing?.id || null,p_period:period,p_payload:payload,p_version:editing?.version || 0});
+      const checked = helpers.validate(payload);
+      for (const [field, text] of Object.entries(checked.errors)) form.elements[field].setCustomValidity(text);
+      if (!form.reportValidity()) { message('Periksa isian yang ditandai sebelum menyimpan draft.'); return; }
+      const result = await db.rpc('admission_save',{p_id:editing?.id || null,p_period:period,p_payload:checked.data,p_version:editing?.version || 0});
       if (result.error) throw result.error;
       resetEditor(); await load(); message('Draft berhasil disimpan ke backend. Belum diajukan untuk verifikasi.');
     });
@@ -122,10 +222,11 @@
     action(e.submitter,async () => {
       const result = await db.auth.signInWithPassword({email:e.target.elements.email.value.trim(),password:e.target.elements.password.value});
       if (result.error) throw result.error;
-      e.target.reset(); await load(); message('Berhasil masuk ke lingkungan uji.');
+      e.target.reset(); await load(); message(closed ? 'Berhasil masuk. Pendaftaran tetap ditutup.' : 'Berhasil masuk ke lingkungan uji.');
     });
   };
   $('#signup').onclick = e => action(e.target,async () => {
+    if (closed) throw Error('Pembuatan akun wali belum dibuka.');
     const form = $('#auth-form');
     if (!form.reportValidity()) return;
     const result = await db.auth.signUp({email:form.elements.email.value.trim(),password:form.elements.password.value,options:{emailRedirectTo:location.origin + location.pathname}});
@@ -144,7 +245,10 @@
     action(e.submitter,async () => {
       const result = await db.auth.updateUser({password:e.target.elements.password.value});
       if (result.error) throw result.error;
-      e.target.reset(); await db.auth.signOut(); recovery = false;
+      e.target.reset();
+      const logout = await db.auth.signOut();
+      if (logout.error) throw logout.error;
+      recovery = false;
       $('#recovery').hidden = true; clearPrivateState(); message('Kata sandi diperbarui. Silakan masuk kembali.');
     });
   };
@@ -156,25 +260,35 @@
   $('#refresh').onclick = e => action(e.target,load);
   async function start() {
     const cfg = window.MIM_PORTAL_CONFIG;
-    if (cfg?.environment !== 'staging' || !cfg.supabaseUrl || !cfg.publishableKey) {
+    if (!['staging','production-closed'].includes(cfg?.environment) || !cfg.supabaseUrl || !cfg.publishableKey) {
       $('#connection').textContent = 'Mode pratinjau · Backend uji belum dikonfigurasi. Login, penyimpanan, dan pengajuan dinonaktifkan. Tidak ada data yang disimpan.';
       return;
     }
-    if (new URL(cfg.supabaseUrl).hostname === 'tlouagpcnbqatvliwhwb.supabase.co') throw Error('Konfigurasi produksi lama ditolak. Gunakan proyek uji terpisah.');
+    if (!closed && new URL(cfg.supabaseUrl).hostname === 'tlouagpcnbqatvliwhwb.supabase.co') throw Error('Konfigurasi produksi lama ditolak dalam staging.');
+    if (closed && (new URL(cfg.supabaseUrl).hostname !== 'tlouagpcnbqatvliwhwb.supabase.co' || cfg.privacyVersion !== 'ppdb-2026-12-06')) throw Error('Konfigurasi produksi tertutup tidak cocok.');
     if (!cfg.supabaseUrl.startsWith('https://') || !cfg.publishableKey.startsWith('sb_publishable_')) throw Error('Gunakan URL HTTPS dan publishable key proyek uji.');
     const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.49.8');
+    if (closed) {
+      $('#signup').hidden = true;
+      for (const el of $('#period-form').elements) el.disabled = true;
+      $('#period-new').disabled = true;
+      $('#period-editor-title').textContent = 'Terkunci sampai jadwal resmi disahkan';
+    }
     db = createClient(cfg.supabaseUrl,cfg.publishableKey,{auth:{persistSession:false}});
     db.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
+      if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && callbackType === 'invite')) {
         recovery = true; $('#recovery').hidden = false;
         $('#application-card').hidden = true; $('#applications-card').hidden = true;
+        $('#period-admin').hidden = true; $('#auth-card').hidden = true;
       }
       if (event === 'SIGNED_OUT') clearPrivateState();
     });
-    for (const el of document.querySelectorAll('#auth-form button,#refresh')) el.disabled = false;
     await load();
+    for (const el of document.querySelectorAll('#auth-form button,#refresh')) el.disabled = closed && el.id === 'signup';
+    if (location.hash.includes('access_token=') || location.hash.includes('error=')) history.replaceState(null,'',location.pathname);
   }
   start().catch(e => {
+    for (const el of document.querySelectorAll('#auth-form button,#refresh')) el.disabled = true;
     clearPrivateState();
     $('#connection').textContent = 'Backend uji belum dapat dimuat: ' + e.message;
     message('Belum ada penyimpanan yang dikonfirmasi. Periksa konfigurasi dan koneksi.');

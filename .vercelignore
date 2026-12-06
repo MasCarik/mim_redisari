@@ -27,8 +27,10 @@
 !/.github/**
 !/supabase
 !/supabase/migrations
-!/supabase/migrations/202612050001_ppdb_staging.sql
-# Migrasi di atas hanya dibaca tes, tidak dieksekusi atau disalin ke dist.
+!/supabase/migrations/*.sql
+!/supabase/profiles
+!/supabase/profiles/*.json
+# Migrasi/profil publik hanya dibaca tes, tidak dieksekusi atau disalin ke dist.
 **/.env
 **/.env.*
 **/node_modules/

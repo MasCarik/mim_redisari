@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Supabase MIM Redisari - Login SiBUMDes",
+      "type": "shell",
+      "command": "npm run supabase:mim:login",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true,
+        "echo": true
+      }
+    },
+    {
+      "label": "Supabase MIM Redisari - Verifikasi akses",
+      "type": "shell",
+      "command": "npm run supabase:mim:check",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

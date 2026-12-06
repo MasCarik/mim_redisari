@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "supabase:champion:login": "node scripts/supabase-session.mjs champion login",
+    "supabase:champion:check": "node scripts/supabase-session.mjs champion check",
+    "supabase:mim:login": "node scripts/supabase-session.mjs mim login",
+    "supabase:mim:check": "node scripts/supabase-session.mjs mim check",
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "check": "node --check admin-live.js && node --check portal/app.js && npm test && npm run build"
