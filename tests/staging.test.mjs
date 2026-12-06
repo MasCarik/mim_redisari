@@ -4,6 +4,20 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const read = path => readFile(path,'utf8');
 
+test('Vercel hanya menerbitkan hasil build dan mempertahankan header keamanan', async () => {
+  const cfg = JSON.parse(await read('vercel.json'));
+  assert.equal(cfg.framework, null);
+  assert.equal(cfg.outputDirectory, 'dist');
+  assert.equal(cfg.buildCommand, 'npm run check');
+  assert.equal(cfg.cleanUrls, false);
+  assert.equal(cfg.rewrites, undefined);
+  const global = cfg.headers.find(rule => rule.source === '/(.*)').headers;
+  assert.ok(global.some(header => header.key === 'X-Content-Type-Options' && header.value === 'nosniff'));
+  assert.ok(global.some(header => header.key === 'Content-Security-Policy' && header.value.includes("frame-ancestors 'none'")));
+  const portal = cfg.headers.find(rule => rule.source === '/portal/:path*').headers;
+  assert.ok(portal.some(header => header.key === 'Cache-Control' && header.value === 'no-store'));
+});
+
 test('beranda hanya mengamati anchor lokal, bukan selector nama halaman',async () => {
   const source = await read('index.html');
   assert.match(source,/filter\(link => link.getAttribute\('href'\)\?\.startsWith\('#'\)/);

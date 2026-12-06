@@ -1,0 +1,35 @@
+# Allowlist sumber build; dokumen internal dan kredensial tidak diunggah.
+/*
+!/.vercelignore
+!/vercel.json
+!/package.json
+!/package-lock.json
+!/index.html
+!/profil.html
+!/fasilitas.html
+!/kegiatan.html
+!/galeri.html
+!/inspirasi.html
+!/admin.html
+!/admin.css
+!/admin-live.js
+!/supabase-config.js
+!/_headers
+!/assets
+!/assets/**
+!/portal
+!/portal/**
+!/scripts
+!/scripts/**
+!/tests
+!/tests/**
+!/.github
+!/.github/**
+!/supabase
+!/supabase/migrations
+!/supabase/migrations/202612050001_ppdb_staging.sql
+# Migrasi di atas hanya dibaca tes, tidak dieksekusi atau disalin ke dist.
+**/.env
+**/.env.*
+**/node_modules/
+**/*.log
