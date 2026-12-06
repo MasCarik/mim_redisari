@@ -28,7 +28,7 @@ const aliases=await api('/v2/deployments/'+deployment.id+'/aliases?slug='+team);
 assert.ok(aliases.aliases.some(a=>a.alias==='mim-redisari.vercel.app'),'Production alias not assigned');
 const base='https://mim-redisari.vercel.app';
 const normalize=text=>text.replaceAll('\r\n','\n');
-for(const file of ['edu/curriculum.js','edu/references.js','edu/reference-page.js','edu/referensi.html','edu/index.html','edu/detail.html','edu/public.js','edu/core.js','edu/api.js','edu/edu.css','portal/edu/index.html','portal/edu/workspace.js','inspirasi.html','portal/index.html','portal/ppdb.html','portal/panduan.html','portal/pages.css','portal/legacy-route.js']){
+for(const file of ['edu/sumber.html','edu/curriculum.js','edu/references.js','edu/reference-page.js','edu/referensi.html','edu/index.html','edu/detail.html','edu/public.js','edu/core.js','edu/api.js','edu/edu.css','portal/edu/index.html','portal/edu/workspace.js','inspirasi.html','portal/index.html','portal/ppdb.html','portal/panduan.html','portal/pages.css','portal/legacy-route.js']){
  const response=await fetch(base+'/'+file,{cache:'no-store'}); assert.equal(response.status,200,file);
  if(file.startsWith('portal/'))assert.match(response.headers.get('x-robots-tag')||'',/noindex/);
  else assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/);

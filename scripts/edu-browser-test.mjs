@@ -43,6 +43,10 @@ try {
       }
       throw Error('Unexpected route '+path);
     });
+    await page.goto(base+'/edu/sumber.html');
+    assert.equal(await page.locator('a[rel="external noreferrer"]').count(),4);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await page.screenshot({path:'.vercel/screenshots/edu-sumber-'+width+'.png',fullPage:true});
     await page.goto(base+'/edu/');
     await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Belum ada materi terbit'));
     mode='error'; await page.getByRole('button',{name:'Muat ulang',exact:true}).click();
@@ -73,6 +77,22 @@ try {
     await page.waitForFunction(()=>!location.hash); assert.ok((await page.locator('#message').textContent()).includes('portal autentikasi asal'));
     await page.fill('[name=email]','test@example.invalid'); await page.fill('[name=password]','synthetic-password'); await page.getByRole('button',{name:'Masuk Edu',exact:true}).click();
     await page.locator('#workspace:visible').waitFor();
+    await page.getByRole('button',{name:'Pratinjau / cetak paket privat',exact:true}).click();
+    await page.locator('#private-preview:visible').waitFor();
+    assert.equal(await page.locator('#private-preview section').count(),13);
+    assert.match(await page.locator('#private-preview').textContent(),/PRIVAT.*draft.*versi 1/);
+    await page.evaluate(()=>{window.print=()=>{window.__privatePrint=document.body.classList.contains('printing-private');};});
+    await page.getByRole('button',{name:'Cetak paket privat',exact:true}).click();
+    assert.equal(await page.evaluate(()=>window.__privatePrint),true);
+    await page.emulateMedia({media:'print'});
+    await page.evaluate(()=>document.body.classList.add('printing-private'));
+    assert.equal(await page.locator('#workspace').isVisible(),false);
+    assert.equal(await page.locator('#private-preview').isVisible(),true);
+    await page.pdf({path:'.vercel/screenshots/edu-private-synthetic-'+width+'.pdf'});
+    await page.evaluate(()=>document.body.classList.remove('printing-private'));
+    await page.emulateMedia({media:'screen'});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await page.getByRole('button',{name:'Tutup pratinjau',exact:true}).click();
     await page.getByRole('button',{name:'Edit draft',exact:true}).click();
     await page.getByText('2 · Kurikulum, KBC dan pemeriksaan editorial',{exact:true}).click();
     await page.selectOption('[name=curriculum_phase]','C');

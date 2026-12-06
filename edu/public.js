@@ -15,7 +15,7 @@ function render() {
     card.append(textNode(document,'span',`Kelas ${row.payload.grade} · ${row.payload.kind}`,'tag'),heading,textNode(document,'p',row.payload.objectives.slice(0,220),'plain'),textNode(document,'p',`${row.payload.author} · ${row.payload.theme}`));
     $('items').append(card);
   }
-  $('message').textContent = items.length ? `${rows.length} dari ${items.length} materi terbit sesuai filter.` : 'Belum ada materi terbit. Sumber ajar menunggu review dan publikasi; katalog tidak menampilkan draft.';
+  $('message').textContent = items.length ? `${rows.length} dari ${items.length} materi terbit sesuai filter.${rows.length ? '' : ' Ubah filter atau jelajahi sumber resmi eksternal.'}` : 'Belum ada materi terbit. Paket ajar MIM menunggu telaah; draft tetap privat. Gunakan sumber resmi eksternal melalui tautan di bawah.';
 }
 if (!detail) {
   for (const key of ['grade','theme','kind']) for (const value of choices[key]) { const option = textNode(document,'option',value); option.value = value; $(key).append(option); }

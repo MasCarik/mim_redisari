@@ -16,7 +16,7 @@ const backend='https://tlouagpcnbqatvliwhwb.supabase.co';
 const browser=await chromium.launch({headless:true,channel:'chrome'});
 await mkdir('.vercel/screenshots',{recursive:true});
 try{
- for(const width of [1440,390]){
+ for(const width of [1440,768,390]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
   const page=await context.newPage(); const errors=[],calls=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -32,6 +32,9 @@ try{
   assert.deepEqual(config,{url:backend,mode:'production-closed',keyReady:true});
   assert.equal(await page.locator('meta[name=robots]').count(),0);
   await page.screenshot({path:'.vercel/screenshots/edu-live-catalog-'+width+'.png',fullPage:true});
+  await page.getByRole('link',{name:'Jelajahi sumber resmi eksternal',exact:true}).click();
+  assert.equal(await page.locator('a[rel="external noreferrer"]').count(),4);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.goto(base+'/edu/detail.html?id=11111111-1111-4111-8111-111111111111');
   await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('tidak ditemukan'));
   assert.equal(await page.locator('#material').isHidden(),true);

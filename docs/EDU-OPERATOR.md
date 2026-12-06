@@ -4,11 +4,15 @@
 
 Pada 6 Desember 2026 identitas pemilik jrjoehero@gmail.com **sudah email-confirmed**, bukan pending. Pemilik memperoleh tiga peran Edu eksplisit; peran admission/PPDB legacy tidak diubah. Tidak ada password diubah, akun kedua dibuat, atau undangan baru dikirim. Rincian bukti dan batas uji: [audit backend](EDU-BACKEND-2026-12-06.md).
 
-Tersedia tiga kerangka draft privat, bukan materi resmi: literasi-numerasi, akhlak, pembelajaran aktif. Semua belum lengkap, belum disetujui dan belum diterbitkan. Katalog kosong adalah keadaan yang disengaja. PPDB tetap produksi tertutup. Jangan menyalin kerangka, file internal atau bukti izin privat ke aset publik.
+Tiga kerangka telah dilengkapi menjadi **draft privat versi 2**, original berbantuan AI, bukan materi resmi atau hasil uji lapangan: Kebun Baca (kelas 2/fase A), Jeda, Dengarkan, Perbaiki (kelas 3/fase B), dan Detektif Kemasan (kelas 5/fase C). Masing-masing memuat kegiatan, LKPD, kunci/rubrik, formatif, diferensiasi, akses dan keamanan dalam 12 kolom existing. Belum disetujui; **0 terbit**. Identitas penyusun manusia dan lisensi belum dikonfirmasi; pemeriksaan sumber/hak tetap unverified. Tidak dipetakan ke CP dengan alasan eksplisit. PPDB tetap produksi tertutup. Jangan menyalin isi draft, file internal atau bukti izin privat ke aset publik.
+
+Halaman [sumber resmi eksternal](../edu/sumber.html) dapat dipakai sekarang: SIBI dan BUDI, termasuk dua tautan langsung bacaan. Itu kurasi tautan pihak ketiga, bukan paket sekolah approved, izin unggah ulang, atau validasi regulasi.
 
 ## Akses dan pemisahan tanggung jawab
 
 Buka [ruang kerja](../portal/edu/index.html), masuk dengan password existing. Sesi hanya di memori tab; reload memerlukan login ulang. Edu tidak menyediakan signup/reset password. Jangan menaruh token atau password dalam dokumen, tangkapan layar, tiket atau Git. Halaman noindex bukan pengganti otorisasi backend.
+
+Gunakan **Pratinjau / cetak paket privat** untuk membaca semua kolom dan metadata, lalu **Cetak paket privat**. Hanya paket terpilih dicetak dengan status/versi/peringatan privat; simpan cetakan dengan aman. Tautan telaah pada kartu membuka paket setelah login, bukan bearer link dan bukan pemberian akses. Logout/muat ulang membersihkan pratinjau. Akun reviewer lain belum dapat membaca draft: author perlu menyelesaikan pemeriksaan sumber/hak/penulis/lisensi dan mengajukan terlebih dahulu. Pemilik dapat menelaah draft sekarang, tetapi tidak menyetujuinya sendiri.
 
 Penulis membuat dan menyunting milik sendiri; reviewer menilai pengajuan penulis lain; penerbit menerbitkan versi approved atau menarik publikasi. Peran PPDB/admin/metadata tidak memberi peran Edu. Pemberian/pencabutan peran harus disetujui eksplisit, memverifikasi identitas Auth confirmed, dilakukan melalui transaksi terpercaya dan disertai audit peran; bukan melalui browser.
 

@@ -5,8 +5,23 @@ const $ = id => document.getElementById(id);
 const api = createAPI(window.MIM_PORTAL_CONFIG);
 const actionLabels = {edit:'Edit draft',submit:'Ajukan review',approve:'Setujui hasil review',publish:'Terbitkan',withdraw:'Tarik materi'};
 let workspace = null, editing = null, busy = false;
+const preview = textNode(document,'article','','card private-preview');
+preview.id = 'private-preview'; preview.hidden = true;
+$('workspace').before(preview);
+function closePreview() { preview.hidden = true; preview.replaceChildren(); document.body.classList.remove('printing-private'); }
+function showPreview(row) {
+  closePreview();
+  const back = textNode(document,'button','Tutup pratinjau'); back.type='button'; back.onclick=closePreview;
+  const print = textNode(document,'button','Cetak paket privat'); print.type='button';
+  print.onclick=()=>{ document.body.classList.add('printing-private'); try { window.print(); } finally { document.body.classList.remove('printing-private'); } };
+  const controls=textNode(document,'div','','controls'); controls.append(back,print);
+  preview.append(controls,textNode(document,'p',`PRIVAT · ${row.state} · versi ${row.version} · Belum boleh dianggap materi resmi. Cetakan memuat isi privat; simpan dengan aman.`,'notice'),textNode(document,'h1',row.payload.title),textNode(document,'p','Tindak lanjut: periksa isi dan kunci; konfirmasi penyusun manusia serta hak/lisensi. Setelah pemeriksaan sumber/hak selesai, ajukan kepada reviewer independen. Penulis tidak dapat menyetujui sendiri.'),renderPayload(document,row.payload),renderCurriculum(document,row.curriculum),textNode(document,'p','Catatan editorial privat: '+(row.editorial_notes||'Belum diisi')));
+  preview.hidden=false; preview.scrollIntoView(); back.focus();
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-private'));
 function message(text) { $('message').textContent = text; }
 function clear() {
+  closePreview();
   workspace = null; editing = null;
   $('items').replaceChildren(); $('edit-form').reset(); $('login').reset(); $('roles').textContent = '';
   $('editor').hidden = true; $('workspace').hidden = true; $('logout').hidden = true; $('auth').hidden = false;
@@ -80,6 +95,9 @@ function render() {
     card.append(checklist);
     const detail = document.createElement('details'); detail.append(textNode(document,'summary','Periksa seluruh isi materi'),renderPayload(document,row.payload),renderCurriculum(document,row.curriculum),textNode(document,'p','Catatan privat: '+(row.editorial_notes||'Belum diisi'))); card.append(detail);
     const controls = textNode(document,'div','','controls');
+    const review=textNode(document,'button','Pratinjau / cetak paket privat'); review.type='button'; review.onclick=()=>showPreview(row); controls.append(review);
+    const link=textNode(document,'a','Tautan telaah (tetap perlu login)'); link.href='/portal/edu/?item='+encodeURIComponent(row.id); controls.append(link);
+    card.id='item-'+row.id;
     for (const action of actionsFor(row,workspace.roles,workspace.user_id)) {
       const button = textNode(document,'button',actionLabels[action]); button.type = 'button';
       button.onclick = () => {
@@ -109,15 +127,22 @@ function render() {
     }
     card.append(controls); $('items').append(card);
   }
+  const target = new URLSearchParams(location.search).get('item');
+  if (target && isUUID(target)) {
+    const row=workspace.items.find(row=>row.id===target);
+    if(row) showPreview(row);
+    else message('Paket tidak tersedia untuk akun ini atau tidak ditemukan. Tautan tidak memberikan akses tambahan.');
+  }
 }
 async function load() {
   // Do not retain a stale editor/version after refresh or an access failure.
+  closePreview();
   workspace = null; editing = null; $('editor').hidden = true; $('edit-form').reset(); $('items').replaceChildren();
   $('items').setAttribute('aria-busy','true'); message('Memuat ruang kerja Edu…');
   try {
     workspace = parseWorkspace(await api.rpc('edu_workspace'));
-    $('auth').hidden = true; $('workspace').hidden = false; $('logout').hidden = false; render();
-    message('Ruang kerja dimuat. Draft tetap privat sampai publikasi dikonfirmasi.');
+    $('auth').hidden = true; $('workspace').hidden = false; $('logout').hidden = false;
+    message('Ruang kerja dimuat. Draft tetap privat sampai publikasi dikonfirmasi.'); render();
   } catch (error) { clear(); $('logout').hidden = !api.authenticated; throw error; }
   finally { $('items').setAttribute('aria-busy','false'); }
 }
