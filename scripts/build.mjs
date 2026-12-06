@@ -8,6 +8,7 @@ await mkdir('dist', { recursive: true });
 for (const file of files) await copyFile(file, `dist/${file}`);
 await cp('assets', 'dist/assets', { recursive: true });
 await cp('portal', 'dist/portal', { recursive: true });
+await cp('edu', 'dist/edu', { recursive: true });
 await writeFile('dist/portal/config.js', serializePortalConfig(config));
 console.log(config.environment === 'production-closed' ? 'PPDB: produksi tertutup; login tersedia, pendaftaran terkunci.' : config.supabaseUrl ? 'PPDB: konfigurasi publik backend uji terpasang; koneksi belum diverifikasi.' : 'PPDB: mode pratinjau tanpa backend.');
 console.log('Aset publik dibuat di dist. Tidak ada deployment yang dijalankan oleh build.');

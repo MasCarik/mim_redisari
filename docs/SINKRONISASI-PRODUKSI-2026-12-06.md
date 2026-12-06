@@ -20,6 +20,6 @@ GitHub CLI tidak tersedia dan API hooks/installations dengan kredensial Git loka
 - 31 tes otomatis dan build lulus; pemeriksaan profil MIM memverifikasi proyek serta organisasi SiBUMDes kwvtdopejvrweqexgbhj.
 - Build produksi tertutup lulus dengan publishable key diambil ke memori saja.
 - Browser portal desktop/mobile dan 24 kombinasi navigasi (enam halaman, empat lebar layar) lulus di preview lokal; tanpa overflow, error JavaScript atau penyimpanan privat.
-- Readiness baca-saja: callback HTTPS exact tersedia, SMTP dikonfigurasi, server terkunci, versi privasi benar, nol periode dan nol aplikasi. Admin masih undangan pending, bukan email yang sudah confirmed.
+- Readiness baca-saja pada sinkronisasi PPDB awal: callback HTTPS exact tersedia, SMTP dikonfigurasi, server terkunci, versi privasi benar, nol periode dan nol aplikasi. Saat pemeriksaan awal itu identitas masih pending. **Pembaruan integrasi Edu:** pemilik kini sudah email-confirmed, diverifikasi ulang pada 6 Desember 2026; tiga peran Edu diberikan eksplisit. Ini tidak mengubah peran admission legacy dan tidak membuktikan peran admin PPDB saat ini. Tidak ada password diubah. Lihat [bukti backend Edu](EDU-BACKEND-2026-12-06.md) dan [panduan operator](EDU-OPERATOR.md).
 
 Push/deployment dan verifikasi live dilaporkan bersama hash commit serta URL immutable setelah operasi berhasil. Layanan tetap tertutup; jadwal resmi, verifikasi inbox/recovery nyata dan kalender retensi manual masih menjadi gerbang pembukaan PPDB, bukan alasan membuka pendaftaran dalam deployment ini.

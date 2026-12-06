@@ -17,6 +17,8 @@
 !/_headers
 !/assets
 !/assets/**
+!/edu
+!/edu/**
 !/portal
 !/portal/**
 !/scripts
