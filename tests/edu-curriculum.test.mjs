@@ -25,6 +25,6 @@ test('metadata strict shape types and choices',()=>{
 test('curriculum filters and source registry honest boundaries',()=>{
  const rows=[{payload:{grade:'1'},curriculum:{phase:'A',subject:'Literasi'}}];
  assert.equal(filterItems(rows,{phase:'A',subject:'Literasi'}).length,1); assert.equal(filterItems(rows,{phase:'B'}).length,0);
- assert.equal(references.length,12); assert.ok(references.every(r=>r.checked==='2026-12-06'&&r.evidence&&r.scope&&new URL(r.url).protocol==='https:'));
+ assert.equal(references.length,13); assert.ok(references.every(r=>r.checked==='2026-12-06'&&r.evidence&&r.scope&&new URL(r.url).protocol==='https:'));
  assert.match(limitations,/belum dibaca lengkap/);
 });

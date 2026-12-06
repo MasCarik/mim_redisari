@@ -44,7 +44,24 @@ try {
       throw Error('Unexpected route '+path);
     });
     await page.goto(base+'/edu/sumber.html');
-    assert.equal(await page.locator('a[rel="external noreferrer"]').count(),4);
+    assert.equal(await page.locator('a[rel="external noreferrer"]').count(),8);
+    assert.deepEqual(await page.locator('main>section[id]').evaluateAll(nodes=>nodes.map(n=>n.id)),['pedoman','mi','pendukung']);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).hash,'#main');
+    for(const id of ['pedoman','mi','pendukung','hak']) {
+      await page.locator('nav[aria-label="Kategori sumber"] a[href="#'+id+'"]').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(new URL(page.url()).hash,'#'+id);
+      assert.equal(await page.locator('#'+id).isVisible(),true);
+    }
+    await page.getByRole('link',{name:'Lihat registri regulasi, bukti yang dibaca dan batas verifikasi →',exact:true}).click();
+    await page.locator('#references details').first().waitFor();
+    await page.locator('#references summary').first().focus(); await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#references details').first().getAttribute('open'),'');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await page.getByRole('link',{name:'Pedoman, buku MI dan bacaan pendukung',exact:true}).click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await page.screenshot({path:'.vercel/screenshots/edu-sumber-'+width+'.png',fullPage:true});
     await page.goto(base+'/edu/');

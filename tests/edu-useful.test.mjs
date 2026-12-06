@@ -6,7 +6,7 @@ test('Sumber eksternal jelas terpisah, tautan resmi langsung, tanpa buku tertana
  assert.match(source,/bukan Paket ajar MIM yang telah ditelaah/);
  assert.match(source,/Akses gratis tidak otomatis/);
  assert.match(source,/permainan-pohon-besar/);assert.match(source,/loma-dan-pendekar-randai/);
- assert.doesNotMatch(source,/<iframe|<embed|\.pdf["']/i);
+ assert.doesNotMatch(source,/<iframe|<embed/i);
  assert.match(home,/href="\/edu\/sumber.html"/);
 });
 test('Pratinjau privat dibersihkan saat logout/load dan print hanya paket terpilih',async()=>{

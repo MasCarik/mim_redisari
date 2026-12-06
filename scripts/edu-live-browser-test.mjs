@@ -33,7 +33,10 @@ try{
   assert.equal(await page.locator('meta[name=robots]').count(),0);
   await page.screenshot({path:'.vercel/screenshots/edu-live-catalog-'+width+'.png',fullPage:true});
   await page.getByRole('link',{name:'Jelajahi sumber resmi eksternal',exact:true}).click();
-  assert.equal(await page.locator('a[rel="external noreferrer"]').count(),4);
+  assert.equal(await page.locator('a[rel="external noreferrer"]').count(),8);
+  assert.deepEqual(await page.locator('main>section[id]').evaluateAll(nodes=>nodes.map(n=>n.id)),['pedoman','mi','pendukung']);
+  assert.match(await page.locator('#mi').textContent(),/2020/);
+  assert.match(await page.locator('#pendukung').textContent(),/bukan dasar kurikulum MI\/KBC/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.goto(base+'/edu/detail.html?id=11111111-1111-4111-8111-111111111111');
   await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('tidak ditemukan'));
