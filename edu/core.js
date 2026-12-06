@@ -1,4 +1,4 @@
-export const fields = Object.freeze({title:'Judul',objectives:'Tujuan pembelajaran',grade:'Kelas',theme:'Tema',kind:'Jenis',tools:'Alat dan bahan',steps:'Langkah pembelajaran',assessment:'Asesmen',adaptation:'Adaptasi kebutuhan murid',sources:'Sumber dan bukti hak penggunaan',author:'Penulis',license:'Lisensi'});
+export const fields = Object.freeze({title:'Judul',objectives:'Tujuan pembelajaran',grade:'Kelas',theme:'Tema',kind:'Jenis',tools:'Alat dan bahan',steps:'Langkah pembelajaran',assessment:'Asesmen',adaptation:'Adaptasi kebutuhan murid',sources:'Sumber dan atribusi publik (bukan dokumen izin privat)',author:'Penulis',license:'Lisensi'});
 export const choices = Object.freeze({grade:['1','2','3','4','5','6'],theme:['literasi-numerasi','akhlak','pembelajaran-aktif'],kind:['sumber-ajar','praktik-baik'],license:['izin-tertulis','CC-BY-4.0','CC-BY-SA-4.0','CC0-1.0']});
 export const isUUID = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export function validatePayload(input, complete = false) {
@@ -17,9 +17,9 @@ export function validatePayload(input, complete = false) {
   if (!data.title) errors.title = 'Judul wajib diisi untuk menyimpan draft.';
   return {data,errors,valid:Object.keys(errors).length === 0};
 }
-export function filterItems(items, {search='',grade='',theme='',kind=''} = {}) {
+export function filterItems(items, {search='',grade='',theme='',kind='',phase='',subject=''} = {}) {
   const query = search.trim().toLocaleLowerCase('id-ID');
-  return items.filter(({payload:p}) => (!grade || p.grade === grade) && (!theme || p.theme === theme) && (!kind || p.kind === kind) && (!query || Object.values(p).join(' ').toLocaleLowerCase('id-ID').includes(query)));
+  return items.filter(({payload:p,curriculum:c}) => (!phase || c?.phase === phase) && (!subject || c?.subject === subject) && (!grade || p.grade === grade) && (!theme || p.theme === theme) && (!kind || p.kind === kind) && (!query || Object.values(p).join(' ').toLocaleLowerCase('id-ID').includes(query)));
 }
 export function detailURL(id, origin) {
   if (!isUUID(id)) throw Error('ID materi tidak valid.');
@@ -48,7 +48,7 @@ export function publicRecords(value) {
   if (!Array.isArray(value)) throw Error('Respons katalog tidak valid.');
   return value.map(row => {
     if (!isUUID(row?.id) || !Number.isInteger(row.version) || row.version < 1 || !row.published_at || !Number.isFinite(Date.parse(row.published_at)) || !validatePayload(row.payload,true).valid) throw Error('Materi publik belum memenuhi kontrak.');
-    return {id:row.id,version:row.version,payload:row.payload,published_at:row.published_at};
+    return {id:row.id,version:row.version,payload:row.payload,published_at:row.published_at,...(row.curriculum ? {curriculum:row.curriculum} : {})};
   });
 }
 export function textNode(doc, tag, text, className) {

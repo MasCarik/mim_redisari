@@ -1,6 +1,8 @@
 // Frontend-only synthetic browser checks. Import also runs the existing PPDB smoke test.
 import {chromium} from './ppdb-browser-test.mjs';
 import assert from 'node:assert/strict';
+import {defaultCurriculum} from '../edu/curriculum.js';
+const curriculum={...defaultCurriculum(),phase:'A',subject:'Literasi',context:'intrakurikuler',cp_status:'not-mapped',cp_reason:'Synthetic practice only',rights_status:'verified',source_status:'verified'};
 import {mkdir} from 'node:fs/promises';
 const base = process.env.EDU_BROWSER_URL || 'http://127.0.0.1:8787';
 const id = '11111111-1111-4111-8111-111111111111';
@@ -11,7 +13,7 @@ const config = {supabaseUrl:'https://abcdefghijklmnopqrst.supabase.co',publishab
 const browser = await chromium.launch({headless:true,channel:'chrome'});
 await mkdir('.vercel/screenshots',{recursive:true});
 try {
-  for (const width of [1440,390]) {
+  for (const width of [1440,768,390]) {
     const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
     const page = await context.newPage(); const errors = []; page.on('pageerror',error=>errors.push(error.message));
     let mode='empty',state='draft',version=1,currentPayload={...payload},userID=authorID,roles=['edu_author'];
@@ -24,14 +26,15 @@ try {
       if(path.endsWith('/edu_catalog')) {
         if(mode==='error') return route.fulfill({status:503,body:'Unavailable'});
         if(mode==='offline') return route.abort('internetdisconnected');
-        return json(mode==='empty'?[]:[{id,version,payload:currentPayload,published_at:'2026-12-01T00:00:00Z'}]);
+        return json(mode==='empty'?[]:[{id,version,payload:currentPayload,curriculum,published_at:'2026-12-01T00:00:00Z'}]);
       }
       if(path.endsWith('/token')) return json({access_token:'synthetic-access',refresh_token:'synthetic-refresh',expires_in:3600});
       if(path.endsWith('/user')) return json({id:userID});
       if(path.endsWith('/logout')) return route.fulfill({status:204});
-      if(path.endsWith('/edu_workspace')) return json({user_id:userID,roles,items:[{id,version,state,payload:currentPayload,author_id:authorID,reviewer_id:['approved','published'].includes(state)?reviewerID:null,reviewed_version:['approved','published'].includes(state)?version:null}]});
-      if(path.endsWith('/edu_save')) {
+      if(path.endsWith('/edu_workspace')) return json({user_id:userID,roles,items:[{id,version,state,payload:currentPayload,curriculum,author_id:authorID,reviewer_id:['approved','published'].includes(state)?reviewerID:null,reviewed_version:['approved','published'].includes(state)?version:null}]});
+      if(path.endsWith('/edu_save_curriculum')) {
         const body=request.postDataJSON(); assert.equal(body.p_version,version); assert.equal(body.p_id,id);
+        assert.equal(body.p_curriculum.phase,'A'); assert.equal(body.p_editorial_notes,'Bukti privat sintetis');
         currentPayload=body.p_payload; version++; return json(id);
       }
       if(path.endsWith('/edu_transition')) {
@@ -50,6 +53,8 @@ try {
     await page.getByRole('link',{name:payload.title,exact:true}).waitFor();
     await page.selectOption('#grade','6'); assert.equal(await page.locator('#items article').count(),0);
     await page.selectOption('#grade','1'); await page.fill('#search','sintetis');
+    await page.selectOption('#phase','B'); assert.equal(await page.locator('#items article').count(),0);
+    await page.selectOption('#phase','A'); await page.selectOption('#subject','Literasi');
     await page.selectOption('#theme','akhlak'); await page.selectOption('#kind','sumber-ajar');
     await page.getByRole('link',{name:payload.title,exact:true}).click();
     await page.locator('#material:visible').waitFor();
@@ -69,6 +74,13 @@ try {
     await page.fill('[name=email]','test@example.invalid'); await page.fill('[name=password]','synthetic-password'); await page.getByRole('button',{name:'Masuk Edu',exact:true}).click();
     await page.locator('#workspace:visible').waitFor();
     await page.getByRole('button',{name:'Edit draft',exact:true}).click();
+    await page.getByText('2 · Kurikulum, KBC dan pemeriksaan editorial',{exact:true}).click();
+    await page.selectOption('[name=curriculum_phase]','C');
+    await page.getByRole('button',{name:'Simpan draft',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Fase harus sesuai kelas'));
+    assert.equal(version,1);
+    await page.selectOption('[name=curriculum_phase]','A');
+    await page.fill('[name=editorial_notes]','Bukti privat sintetis');
     await page.fill('[name=title]','Judul baru sintetis'); await page.getByRole('button',{name:'Simpan draft',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Draft tersimpan'));
     assert.equal(version,2);

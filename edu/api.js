@@ -39,7 +39,7 @@ export function createAPI(config, fetcher = globalThis.fetch) {
     async callback(value) { session = null; await request('/auth/v1/user',undefined,value.access_token,'GET'); remember(value); },
     async logout() { const access = session?.access_token; session = null; if (access) await request('/auth/v1/logout',undefined,access); },
     async rpc(name,body = {}) {
-      if (!['edu_catalog','edu_workspace','edu_save','edu_transition'].includes(name)) throw Error('RPC tidak diizinkan.');
+      if (!['edu_catalog','edu_workspace','edu_save','edu_save_curriculum','edu_transition'].includes(name)) throw Error('RPC tidak diizinkan.');
       return request('/rest/v1/rpc/' + name,body,name === 'edu_catalog' ? undefined : await token());
     }
   };

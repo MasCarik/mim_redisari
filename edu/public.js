@@ -1,11 +1,12 @@
 import {choices,filterItems,detailURL,readDetailID,publicRecords,textNode,renderPayload} from './core.js';
 import {createAPI} from './api.js';
+import {renderCurriculum,validateCurriculum} from './curriculum.js';
 const $ = id => document.getElementById(id);
 const api = createAPI(window.MIM_PORTAL_CONFIG);
 const detail = !!$('material');
 let items = [];
 function render() {
-  const rows = filterItems(items,Object.fromEntries(['search','grade','theme','kind'].map(key => [key,$(key).value])));
+  const rows = filterItems(items,Object.fromEntries(['search','grade','theme','kind','phase','subject'].map(key => [key,$(key).value])));
   $('items').replaceChildren();
   for (const row of rows) {
     const card = textNode(document,'article','','card');
@@ -18,7 +19,7 @@ function render() {
 }
 if (!detail) {
   for (const key of ['grade','theme','kind']) for (const value of choices[key]) { const option = textNode(document,'option',value); option.value = value; $(key).append(option); }
-  for (const key of ['search','grade','theme','kind']) $(key).addEventListener(key === 'search' ? 'input' : 'change',render);
+  for (const key of ['search','grade','theme','kind','phase','subject']) $(key).addEventListener(key === 'search' ? 'input' : 'change',render);
 }
 async function load() {
   $('retry').disabled = true; $('message').textContent = 'Memuat materi terbit…';
@@ -29,12 +30,18 @@ async function load() {
     if (detail && !id) throw Error('ID materi tidak valid. Kembali ke katalog untuk memilih materi.');
     if (!api.configured) { $('message').textContent = 'Katalog belum terhubung ke backend. Belum ada materi yang dapat ditampilkan; menunggu review dan publikasi.'; return; }
     items = publicRecords(await api.rpc('edu_catalog'));
-    if (!detail) { render(); return; }
+    if (items.some(row=>!validateCurriculum(row.curriculum,row.payload.grade).valid)) throw Error('Metadata publik tidak valid.');
+    if (!detail) {
+      $('subject').replaceChildren(textNode(document,'option','Semua bidang'));
+      $('subject').firstChild.value='';
+      for(const subject of [...new Set(items.map(row=>row.curriculum?.subject).filter(Boolean))].sort()) {const option=textNode(document,'option',subject); option.value=subject; $('subject').append(option);}
+      render(); return;
+    }
     const row = items.find(item => item.id === id);
     if (!row) throw Error('Materi tidak ditemukan atau tidak lagi diterbitkan.');
     $('title').textContent = row.payload.title; document.title = row.payload.title + ' · Edu Hub';
     $('meta').textContent = `Versi ${row.version} telah direview · Terbit ${new Date(row.published_at).toLocaleDateString('id-ID')} · ${row.payload.author} · Identitas reviewer tersimpan dalam audit privat, tidak ditampilkan publik.`;
-    $('content').replaceChildren(renderPayload(document,row.payload));
+    $('content').replaceChildren(renderCurriculum(document,row.curriculum),renderPayload(document,row.payload));
     $('material').hidden = false; $('message').textContent = 'Materi terbit. Periksa kecocokan untuk kelas Anda.';
     $('print').onclick = () => window.print();
     $('share').onclick = async () => {
