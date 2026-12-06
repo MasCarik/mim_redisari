@@ -23,6 +23,8 @@ test('periode admin dibatasi, konflik dideteksi, pemulihan menutup dashboard',as
  assert.match(js,/role !== 'admin'/);
  assert.ok(js.includes(".eq('enabled',editingPeriod.enabled)"));
  assert.match(html,/name="enabled" type="checkbox"/);
- assert.ok(js.includes('if (logout.error) throw logout.error'));
+ assert.ok(js.includes("db.auth.signOut({scope:'local'})"));
+ assert.ok(js.includes('if (logoutError)'));
+ assert.ok(js.indexOf('recoveryComplete = true') > js.indexOf('if (result.error) throw result.error',js.indexOf("$('#recovery-form').onsubmit")));
  assert.ok(js.includes("if (recovery) { $('#recovery').hidden = false; $('#period-admin').hidden = true; return; }"));
 });

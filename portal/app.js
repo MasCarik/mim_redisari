@@ -9,6 +9,15 @@
   const closed = window.MIM_PORTAL_CONFIG?.environment === 'production-closed';
   const callbackType = new URLSearchParams(location.hash.slice(1)).get('type');
   if (['invite','recovery'].includes(callbackType)) recovery = true;
+  let recoveryPending = false, recoveryComplete = false;
+  const callbackError = new URLSearchParams(location.hash.slice(1)).has('error') || new URLSearchParams(location.search).has('error');
+  if (callbackError) recovery = true;
+  function recoveryMessage(text, complete = false) {
+    message(text);
+    $('#recovery-result').hidden = !complete;
+    $('#message').focus({preventScroll:true});
+    $('#message').scrollIntoView({block:'center',behavior:'instant'});
+  }
   let hasMore = false, pendingRevision = null;
   const pageSize = 100;
   async function fetchApplications(append = false) {
@@ -57,7 +66,7 @@
     $('#period-admin-list').replaceChildren();
     $('#period-form').reset();
     adminPeriods = []; editingPeriod = null;
-    recovery = false; $('#recovery').hidden = true;
+    $('#recovery').hidden = !recovery || recoveryComplete;
     $('#auth-card').hidden = false;
   }
   async function load() {
@@ -242,20 +251,42 @@
   });
   $('#recovery-form').onsubmit = e => {
     e.preventDefault();
+    if (recoveryPending || recoveryComplete) return;
     action(e.submitter,async () => {
-      const result = await db.auth.updateUser({password:e.target.elements.password.value});
-      if (result.error) throw result.error;
-      e.target.reset();
-      const logout = await db.auth.signOut();
-      if (logout.error) throw logout.error;
-      recovery = false;
-      $('#recovery').hidden = true; clearPrivateState(); message('Kata sandi diperbarui. Silakan masuk kembali.');
+      recoveryPending = true;
+      recoveryMessage('Memverifikasi sesi pemulihan. Belum ada perubahan kata sandi yang dikonfirmasi.');
+      try {
+        if (!recovery) throw Error('Buka tautan pemulihan yang valid dari email.');
+        const session = await db.auth.getSession();
+        if (session.error || !session.data.session) throw Error('Sesi pemulihan tidak tersedia atau kedaluwarsa. Minta tautan baru melalui Lupa kata sandi.');
+        const verified = await db.auth.getUser();
+        if (verified.error || !verified.data.user || verified.data.user.id !== session.data.session.user.id) throw Error('Sesi pemulihan tidak valid atau kedaluwarsa. Minta tautan baru melalui Lupa kata sandi.');
+        const result = await db.auth.updateUser({password:e.target.elements.password.value});
+        if (result.error) throw result.error;
+        if (!result.data?.user || result.data.user.id !== verified.data.user.id) throw Error('Backend belum mengonfirmasi pembaruan kata sandi.');
+        recoveryComplete = true;
+        e.target.reset();
+        let logoutError;
+        try { logoutError = (await db.auth.signOut({scope:'local'})).error; } catch (error) { logoutError = error; }
+        recovery = false;
+        clearPrivateState();
+        recoveryMessage(logoutError
+          ? 'Kata sandi diperbarui oleh backend, tetapi keluar belum berhasil. Klik Keluar atau tutup halaman ini sebelum masuk ke Edu dengan kata sandi baru.'
+          : 'Kata sandi diperbarui oleh backend. Anda telah keluar. Silakan masuk ke Edu dengan kata sandi baru.',true);
+        if (logoutError) $('#logout').hidden = false;
+      } catch (error) {
+        recovery = true;
+        $('#recovery').hidden = false;
+        recoveryMessage('Kata sandi belum dikonfirmasi tersimpan: ' + (error.message || 'Periksa koneksi dan coba lagi.'));
+      } finally { recoveryPending = false; }
     });
   };
   $('#logout').onclick = e => action(e.target,async () => {
     const result = await db.auth.signOut();
     if (result.error) throw result.error;
-    clearPrivateState(); message('Anda telah keluar.');
+    clearPrivateState();
+    if (recoveryComplete) recoveryMessage('Kata sandi diperbarui oleh backend. Anda telah keluar. Silakan masuk ke Edu dengan kata sandi baru.',true);
+    else message('Anda telah keluar.');
   });
   $('#refresh').onclick = e => action(e.target,load);
   async function start() {
@@ -276,14 +307,20 @@
     }
     db = createClient(cfg.supabaseUrl,cfg.publishableKey,{auth:{persistSession:false}});
     db.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && callbackType === 'invite')) {
+      // Synchronous only: awaiting Auth methods here can deadlock the SDK lock.
+      if (!recoveryComplete && (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && callbackType === 'invite'))) {
         recovery = true; $('#recovery').hidden = false;
         $('#application-card').hidden = true; $('#applications-card').hidden = true;
         $('#period-admin').hidden = true; $('#auth-card').hidden = true;
       }
-      if (event === 'SIGNED_OUT') clearPrivateState();
+      if (event === 'SIGNED_OUT') {
+        const interrupted = recovery && !recoveryComplete;
+        clearPrivateState();
+        if (interrupted && !recoveryPending) recoveryMessage('Sesi pemulihan berakhir atau kedaluwarsa. Kata sandi belum dikonfirmasi tersimpan. Minta tautan baru melalui Lupa kata sandi.');
+      }
     });
     await load();
+    if (callbackError) recoveryMessage('Tautan pemulihan tidak valid atau kedaluwarsa. Kata sandi belum diubah. Minta tautan baru melalui Lupa kata sandi.');
     for (const el of document.querySelectorAll('#auth-form button,#refresh')) el.disabled = closed && el.id === 'signup';
     if (location.hash.includes('access_token=') || location.hash.includes('error=')) history.replaceState(null,'',location.pathname);
   }
