@@ -11,8 +11,10 @@ const token=credentialFields.password;assert.ok(token,'Pinned GCM session requir
 async function api(route){const r=await fetch('https://api.github.com/repos/MasCarik/mim_redisari/'+route,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});assert.equal(r.status,200,'GitHub metadata HTTP '+r.status);return r.json();}
 let proof;
 for(let i=0;i<40;i++){
- const deployments=await api('deployments?sha='+sha+'&per_page=20');
- for(const d of deployments){const statuses=await api('deployments/'+d.id+'/statuses');const s=statuses[0];if(s?.state==='success'){proof={sha,id:d.id,environment:d.environment,state:s.state,url:s.environment_url,log:s.log_url};break;}if(s?.state==='failure'||s?.state==='error')throw Error('Git deployment failed');}
+ const combined=await api('commits/'+sha+'/status');
+ const status=combined.statuses.find(s=>s.context==='Vercel');
+ if(status?.state==='success')proof={sha,state:status.state,context:status.context,url:status.target_url,description:status.description};
+ if(['failure','error'].includes(status?.state))throw Error('Vercel Git commit deployment failed');
  if(proof)break;await new Promise(r=>setTimeout(r,15000));
 }
 assert.ok(proof,'Exact commit deployment success not observed');console.log('GITHUB_DEPLOYMENT',JSON.stringify(proof));
