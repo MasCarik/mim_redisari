@@ -7,6 +7,7 @@ import path from 'node:path';
 import {limits,isSensitive,validMessages,boundedHistory} from '../assets/bu-kamad-policy.js';
 let source=await readFile('supabase/functions/bu-kamad-ai/index.ts','utf8');
 for(const file of ['bu-kamad-policy.js','bu-kamad-knowledge.js'])source=source.replace('../../../assets/'+file,pathToFileURL(path.resolve('assets',file)).href);
+source=source.replace('./instructions.js',pathToFileURL(path.resolve('supabase/functions/bu-kamad-ai/instructions.js')).href);
 globalThis.Deno={serve(){},env:{get:()=> 'synthetic-provider-key'}};
 const {handle}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
 const user=content=>({role:'user',content});
