@@ -12,15 +12,13 @@ if(root&&!root.dataset.ready){
  const head=el('div',null,'bk-head'),heading=el('div'),title=el('b','Bu Kamad AI');title.id='bkTitle';heading.append(title,el('small','Asisten virtual MI Muhammadiyah Redisari'));
  const close=el('button','×');close.type='button';close.setAttribute('aria-label','Tutup bantuan');head.append(avatar.cloneNode(),heading,close);
  const mode=el('p','AI generatif · siap terhubung','bk-sr');mode.id='bkMode';mode.setAttribute('role','status');mode.setAttribute('aria-live','polite');
- const disclaimer=el('div',null,'bk-disclaimer');disclaimer.append(el('span','Saya asisten virtual berbasis AI, bukan Kepala Madrasah yang sebenarnya. Silakan tanyakan informasi umum madrasah.'));
- const warning=el('span',' Jangan kirim data pribadi atau rahasia. Pesan dikirim ke layanan AI; riwayat di memori tab, dihapus setelah 15 menit tidak aktif.');
  const messages=el('div',null,'bk-messages');messages.id='bkMessages';const scroll=messages;
  const greeting=()=>messages.append(el('div','Assalamu’alaikum! Ada yang bisa saya bantu terkait MI Muhammadiyah Redisari?','bk-bubble bk-bot'));
  const status=el('p',null,'bk-sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const reset=el('button','Hapus percakapan','bk-reset');reset.type='button';
  const form=el('form',null,'bk-form'),input=el('input');input.id='bkInput';input.maxLength=limits.input;input.placeholder='Tulis pertanyaan…';input.setAttribute('aria-label','Pesan tanpa data pribadi');input.autocomplete='off';input.setAttribute('autocapitalize','sentences');
  const send=el('button','Kirim');send.type='submit';form.append(input,send);
- disclaimer.append(warning,reset);greeting();panel.append(head,disclaimer,messages,form,mode,status);root.append(launcher,panel);
+ greeting();panel.append(head,messages,reset,form,mode,status);root.append(launcher,panel);
  let history=[],controller=null,generation=0,expiry;
  function touch(){clearTimeout(expiry);expiry=setTimeout(()=>clear('Percakapan kedaluwarsa dan dihapus.'),limits.expiry);}
  function bubble(text,cls='bk-bot'){const n=el('p',text,'bk-bubble '+cls);messages.append(n);while(messages.children.length>18)messages.firstElementChild.remove();scroll.scrollTop=scroll.scrollHeight;return n;}

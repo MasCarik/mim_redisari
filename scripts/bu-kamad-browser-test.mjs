@@ -18,6 +18,12 @@ try{for(const width of [320,390,768,1440])for(const file of ['index.html','profi
  assert.ok(await panel.isHidden());await page.screenshot({path:'.vercel/screenshots/bu-kamad-closed-'+file.replaceAll('/','-')+'-'+width+'.png'});
  await launcher.focus();await page.keyboard.press('Enter');assert.ok(await input.evaluate(e=>e===document.activeElement));assert.equal(await panel.locator('select,.bk-suggestions,.bk-class').count(),0);
  assert.ok(await launcher.isVisible());assert.equal(await launcher.getAttribute('aria-expanded'),'true');
+ assert.equal(await page.locator('#buKamadWidget').count(),1);assert.equal(await panel.locator('.bk-disclaimer').count(),0);
+ assert.doesNotMatch(await panel.textContent(),/Saya asisten virtual berbasis AI|bukan Kepala Madrasah yang sebenarnya|Silakan tanyakan informasi umum madrasah|Jangan kirim data pribadi atau rahasia|Pesan dikirim ke layanan AI|riwayat di memori tab/);
+ assert.equal(await panel.locator('#bkTitle').textContent(),'Bu Kamad AI');
+ assert.ok(await panel.evaluate(e=>['aria-labelledby','aria-describedby'].every(a=>(e.getAttribute(a)||'').split(/\s+/).filter(Boolean).every(id=>document.getElementById(id)))));
+ const layout=await panel.evaluate(e=>{const head=e.querySelector('.bk-head'),messages=e.querySelector('#bkMessages'),reset=e.querySelector('.bk-reset'),form=e.querySelector('.bk-form'),h=head.getBoundingClientRect(),m=messages.getBoundingClientRect(),r=reset.getBoundingClientRect(),f=form.getBoundingClientRect();return {adjacent:head.nextElementSibling===messages&&messages.nextElementSibling===reset&&reset.nextElementSibling===form,headGap:m.top-h.bottom,resetGap:r.top-m.bottom,formGap:f.top-r.bottom,messageHeight:m.height};});
+ assert.ok(layout.adjacent&&Math.abs(layout.headGap)<1&&Math.abs(layout.resetGap)<1&&Math.abs(layout.formGap)<1&&layout.messageHeight>300,JSON.stringify(layout));
  const original=await panel.boundingBox();assert.equal(original.width,width<=600?width-16:440);assert.equal(original.height,width<=600?702:720);
  assert.equal(await panel.locator('.bk-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(7, 92, 67)');assert.equal(await panel.locator('.bk-head img').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
  await page.screenshot({path:'.vercel/screenshots/bu-kamad-restored-a-'+file.replaceAll('/','-')+'-'+width+'.png'});
