@@ -18,7 +18,7 @@ for(let i=0;i<40;i++){
  if(proof)break;await new Promise(r=>setTimeout(r,15000));
 }
 assert.ok(proof,'Exact commit deployment success not observed');console.log('GITHUB_DEPLOYMENT',JSON.stringify(proof));
-const files=['index.html','profil.html','fasilitas.html','kegiatan.html','galeri.html','inspirasi.html','portal/index.html','assets/bu-kamad.js','assets/bu-kamad.css','assets/bu-kamad-engine.js','assets/bu-kamad-knowledge.js','assets/bu-kamad-policy.js','portal/edu/workspace.js','assets/navigasi.js','assets/navigasi.css','portal/app.js'];
+const files=['index.html','profil.html','fasilitas.html','kegiatan.html','galeri.html','inspirasi.html','portal/index.html','assets/bu-kamad.js','assets/bu-kamad.css','assets/bu-kamad-engine.js','assets/bu-kamad-knowledge.js','assets/bu-kamad-policy.js','assets/bu-kamad-word.js','portal/edu/workspace.js','assets/navigasi.js','assets/navigasi.css','portal/app.js'];
 const base='https://mim-redisari.vercel.app',normalize=x=>x.replaceAll('\r\n','\n');
 for(const file of files){const r=await fetch(base+'/'+file+'?verify='+sha,{cache:'no-store'});assert.equal(r.status,200,file);assert.equal(normalize(await r.text()),normalize(await readFile(file,'utf8')),'Production source differs '+file);console.log('SOURCE_MATCH',file);}
 const config=await(await fetch(base+'/portal/config.js',{cache:'no-store'})).text();assert.match(config,/production-closed/);assert.match(config,/tlouagpcnbqatvliwhwb/);
