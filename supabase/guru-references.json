@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-07",
+  "scope": "Riset primer Ruang Guru; registry dokumenter, tanpa integrasi backend/UI/BuKamad.",
+  "method": "Node HTTP fetch: body diunduh penuh ke temp OS, penanda PDF diperiksa, SHA-256 dihitung atas byte aktual. PyMuPDF untuk teks; Tesseract.js eng atas render 144 dpi untuk pindai. Nomor halaman adalah halaman PDF 1-based.",
+  "verificationLevels": {
+    "primary-pdf-text-partial": "PDF resmi diunduh penuh; hanya halaman/pasal yang disebut ditelaah dari lapisan teks.",
+    "primary-pdf-ocr-partial": "PDF resmi diunduh penuh; halaman terpilih dibaca melalui OCR, bukan verifikasi visual penuh.",
+    "primary-pdf-identity-conflict": "Isi terbaca tetapi identitas tahun OCR bertentangan dengan nama berkas; tahun normatif tidak dipastikan.",
+    "official-search-only": "Respons pencarian resmi terbaca, bukan dokumen instrumen."
+  },
+  "limits": [
+    "HTTP 200, domain resmi dan hash membuktikan respons/byte pada waktu akses, bukan autentikasi tanda tangan, kepatuhan, atau status hukum paling mutakhir.",
+    "Tidak ada pencarian pengganti/perubahan/konsolidasi menyeluruh sampai 7 Desember 2026. Jangan menyebut semua sumber ini regulasi terbaru yang pasti masih berlaku.",
+    "Format perangkat guru adalah adaptif. Komponen minimum dalam standar proses tidak membuktikan satu template platform universal wajib, maupun kewajiban semua lampiran pada setiap bahan ajar.",
+    "Akreditasi menilai kelayakan/mutu satuan pendidikan; PKKM berfokus pada kinerja kepala madrasah. Keduanya bukan instrumen yang sama; butir PKKM belum terverifikasi pada riset ini.",
+    "Tanggal pengundangan yang muncul sebagai glyph tak terbaca tidak diisi dari dugaan atau catatan riset lama."
+  ],
+  "sources": [
+    {
+      "sourceid": "kma1503",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-1503-2025_260409.pdf",
+      "publisher": "Kementerian Agama",
+      "title": "Perubahan atas KMA 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum pada RA, MI, MTs, MA, dan MAK",
+      "nomor": "1503 Tahun 2025",
+      "tanggal": {
+        "ditetapkan": "2025-09-22",
+        "evidence": "OCR halaman 1, 4, 5"
+      },
+      "verificationlevel": "primary-pdf-ocr-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 4668890,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "e944daf3879d85cd7264003e1c1d028e8c8bcef7916fe71d2bd0ba93e1675f71"
+      },
+      "time": "2026-12-07T08:48:33.943Z",
+      "pages": 72,
+      "readPages": {
+        "ocr": [
+          1,
+          3,
+          4,
+          5,
+          14,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "text": [
+          4,
+          72
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Diktum KESATU–KETIGA, halaman 3",
+          "summary": "Menetapkan kerangka dasar dalam Lampiran I; Lampiran I keputusan 450/2024 diubah menjadi materi Lampiran II keputusan ini. Kerangka mencakup pembelajaran mendalam dan kurikulum berbasis cinta."
+        },
+        {
+          "locator": "Diktum KETUJUH–KEDELAPAN, halaman 4",
+          "summary": "450/2024 tetap sah dan berlaku sepanjang tidak bertentangan dengan keputusan ini; keputusan mulai berlaku pada tanggal ditetapkan."
+        },
+        {
+          "locator": "Lampiran I bagian H, halaman 14",
+          "summary": "KBC menjadi jiwa intrakurikuler, kokurikuler, ekstrakurikuler dan budaya/iklim madrasah. Kerangka 5-5-5 menyebut tujuan, Panca Cinta dan lingkungan belajar."
+        },
+        {
+          "locator": "Lampiran II definisi dan struktur, halaman 18, 22–23",
+          "summary": "CP merupakan kompetensi akhir fase. Kokurikuler menguatkan, memperdalam dan/atau memperkaya intrakurikuler; bentuk kegiatan memperhatikan sumber daya dan karakteristik peserta didik. Tidak disimpulkan sebagai sekadar penggantian nama P5RA."
+        },
+        {
+          "locator": "Lampiran II BAB IX, halaman 72",
+          "summary": "Madrasah dapat mengembangkan kurikulum sesuai visi, misi, tujuan dan kondisi masing-masing dengan perbaikan berkelanjutan."
+        }
+      ],
+      "limits": [
+        "OCR bahasa Inggris dapat salah baca huruf/angka; tidak ada pemeriksaan visual penuh atau telaah seluruh 72 halaman.",
+        "Tidak menetapkan tabel jam, seluruh CP atau format perangkat guru dari sampel ini."
+      ],
+      "finalUrl": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-1503-2025_260409.pdf"
+    },
+    {
+      "sourceid": "kbc",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-512-2025_260608.pdf",
+      "publisher": "Kementerian Agama",
+      "title": "Pedoman Kurikulum Berbasis Cinta",
+      "nomor": null,
+      "tanggal": {
+        "ditetapkan": "2026-03-31",
+        "evidence": "Lapisan teks halaman 3; tanggal terbaca, identitas tahun keputusan tetap berkonflik."
+      },
+      "identityEvidence": {
+        "filenameClaim": "512-2025",
+        "ocrClaim": "NOMOR 512 TAHUN 2026",
+        "ocrPages": [
+          1,
+          4
+        ],
+        "resolution": "Belum dipastikan; jangan normalisasi menjadi KMA 512/2025 ataupun nomor/tahun final 512/2026 tanpa klarifikasi penerbit."
+      },
+      "verificationlevel": "primary-pdf-identity-conflict",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 5108571,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "e637aad39abca5315642b7f2bd77a454e89b91923247272babed2f857b9d10b4"
+      },
+      "time": "2026-12-07T08:48:37.390Z",
+      "pages": 24,
+      "readPages": {
+        "ocr": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "text": [
+          3,
+          24
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Diktum KESATU–KEEMPAT, OCR halaman 2",
+          "summary": "KBC merupakan pendidikan nilai terintegrasi melalui intrakurikuler, kokurikuler, ekstrakurikuler dan pembudayaan nilai; kebijakan, keteladanan, lingkungan aman/inklusif dan tradisi satuan pendidikan turut disebut."
+        },
+        {
+          "locator": "Diktum KELIMA–KEENAM, halaman 3",
+          "summary": "Implementasi mengikuti pedoman lampiran; mulai berlaku pada tanggal ditetapkan. Teks penetapan terbaca 31 Maret 2026."
+        },
+        {
+          "locator": "Lampiran BAB I B–D, OCR halaman 5–6",
+          "summary": "Tujuan mencakup karakter, empati sosial/ekologis, kebangsaan dan cinta ilmu; cakupan menyebut MI. KBC didefinisikan sebagai pendidikan nilai cinta yang diintegrasikan menyeluruh, bukan CP mapel tersendiri."
+        },
+        {
+          "locator": "Lampiran evaluasi dan BAB IV Penutup, halaman 24",
+          "summary": "Hasil pemantauan/evaluasi untuk perbaikan kebijakan, strategi, perangkat pendukung dan kapasitas pendidik; cinta menjadi dasar pembelajaran dan budaya satuan pendidikan."
+        }
+      ],
+      "limits": [
+        "Konflik tahun OCR versus nama berkas belum diselesaikan; nomor final sengaja null.",
+        "Tidak menelaah seluruh lampiran halaman 7–23; bukan bukti format modul wajib universal atau pengganti CP."
+      ],
+      "finalUrl": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-512-2025_260608.pdf"
+    },
+    {
+      "sourceid": "proses",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-1-tahun-2026.pdf",
+      "publisher": "Kemendikdasmen / Direktorat Jenderal Peraturan Perundang-undangan",
+      "title": "Standar Proses pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+      "nomor": "1 Tahun 2026",
+      "tanggal": {
+        "ditetapkan": "2026-01-02",
+        "diundangkan": null,
+        "evidence": "Halaman 1 dan 9; tanggal pengundangan tidak terbaca dari lapisan teks."
+      },
+      "verificationlevel": "primary-pdf-text-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 1443190,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "4438bf42fe4c5624cea5514284fb08a68fbd44b91860b82fff102ebbd452b857"
+      },
+      "time": "2026-12-07T08:48:30.269Z",
+      "pages": 9,
+      "readPages": {
+        "text": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Pasal 2–3, halaman 3",
+          "summary": "Standar mencakup perencanaan, pelaksanaan dan penilaian proses; prinsip berkesadaran, bermakna dan menggembirakan."
+        },
+        {
+          "locator": "Pasal 4–8, halaman 3–4",
+          "summary": "Dokumen perencanaan paling sedikit memuat tujuan, langkah, dan penilaian/asesmen; tujuan mempertimbangkan karakteristik murid dan sumber daya. Teknik/instrumen asesmen sesuai tujuan."
+        },
+        {
+          "locator": "Pasal 9–12, halaman 4–6",
+          "summary": "Lingkungan aman, nyaman dan inklusif; pengalaman memahami, mengaplikasi, merefleksi; kerangka meliputi praktik pedagogis, kemitraan, lingkungan dan pemanfaatan teknologi."
+        },
+        {
+          "locator": "Pasal 15–19, halaman 6–8",
+          "summary": "Penilaian proses mencakup refleksi pendidik; juga dapat oleh sesama pendidik, kepala satuan pendidikan dan/atau murid, dengan ketentuan frekuensi dan cara pada masing-masing pasal. Ini dibedakan dari asesmen hasil belajar murid."
+        },
+        {
+          "locator": "Pasal 20–21, halaman 8",
+          "summary": "Mencabut Permendiknas 3/2008 dan Permendikbudristek 16/2022; berlaku pada tanggal diundangkan."
+        }
+      ],
+      "limits": [
+        "Tidak mengisi tanggal pengundangan atau nomor Berita Negara karena ekstraksi menghasilkan glyph pengganti.",
+        "Komponen minimal bukan bukti satu template RPP/modul ajar/platform universal wajib."
+      ],
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-1-tahun-2026.pdf"
+    },
+    {
+      "sourceid": "skl",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-10-tahun-2025.pdf",
+      "publisher": "Kemendikdasmen / Direktorat Jenderal Peraturan Perundang-undangan",
+      "title": "Standar Kompetensi Lulusan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+      "nomor": "10 Tahun 2025",
+      "tanggal": {
+        "ditetapkan": "2025-06-10",
+        "diundangkan": null,
+        "evidence": "Halaman 1 dan 12; pengundangan berupa glyph tak terbaca."
+      },
+      "verificationlevel": "primary-pdf-text-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 828687,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "08a07d2facbdb41a134a054b033e7eb6890e81d59c90299cc00c1f04b949c1ad"
+      },
+      "time": "2026-12-07T08:48:29.787Z",
+      "pages": 12,
+      "readPages": {
+        "text": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          11,
+          12
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Pasal 4, halaman 3–4",
+          "summary": "Delapan dimensi: keimanan dan ketakwaan, kewargaan, penalaran kritis, kreativitas, kolaborasi, kemandirian, kesehatan dan komunikasi; capaian akhir jenjang, bukan tuntutan semua dimensi pada setiap lembar ajar."
+        },
+        {
+          "locator": "Pasal 6–7, halaman 6–7",
+          "summary": "Secara eksplisit mencakup SD/MI dan sederajat; deskripsi kompetensi meliputi karakter, literasi/numerasi, kolaborasi, pengaturan diri, kesehatan dan komunikasi."
+        },
+        {
+          "locator": "Pasal 12–13, halaman 11",
+          "summary": "Mencabut Permendikbudristek 5/2022; berlaku pada tanggal diundangkan."
+        }
+      ],
+      "limits": [
+        "Tidak memetakan SKL menjadi CP/tujuan semua kelas atau ketentuan format dokumen.",
+        "Tanggal pengundangan belum terbaca; status terbaru tidak diaudit menyeluruh."
+      ],
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-10-tahun-2025.pdf"
+    },
+    {
+      "sourceid": "isi",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-12-tahun-2025.pdf",
+      "publisher": "Kemendikdasmen / Direktorat Jenderal Peraturan Perundang-undangan",
+      "title": "Standar Isi pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+      "nomor": "12 Tahun 2025",
+      "tanggal": {
+        "ditetapkan": "2025-07-10",
+        "diundangkan": null,
+        "evidence": "Halaman 1 dan 5; tanggal pengundangan tidak terbaca."
+      },
+      "verificationlevel": "primary-pdf-text-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 1164449,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "bb83e2e74cf298381282487740fded308ce5560946ab9c8228284626122ff44e"
+      },
+      "time": "2026-12-07T08:48:30.082Z",
+      "pages": 50,
+      "readPages": {
+        "text": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Pasal 6–7, halaman 4",
+          "summary": "Lingkup pendidikan dasar di Lampiran II; muatan agama disusun berkoordinasi dengan menteri urusan agama, muatan lokal oleh pemerintah daerah sesuai kewenangan."
+        },
+        {
+          "locator": "Pasal 8–9, halaman 5",
+          "summary": "Mencabut Permendikbudristek 8/2024; berlaku pada tanggal diundangkan."
+        },
+        {
+          "locator": "Lampiran II A–B, halaman 10–16",
+          "summary": "Lingkup pendidikan dasar memberikan fleksibilitas dan diferensiasi. Bagian SD/MI memuat lingkup agama, Pancasila, kewarganegaraan, bahasa, matematika, IPA, IPS, seni/budaya, jasmani/olahraga dan muatan lokal. Matematika antara lain bilangan/operasi, pola, spasial, pengukuran dan data; bukan urutan CP per kelas."
+        }
+      ],
+      "limits": [
+        "Halaman 16 bagian kebutuhan khusus hanya awal; sisa Lampiran II dan Lampiran III tidak ditelaah penuh.",
+        "Tidak menetapkan jadwal, jam, atau urutan materi kelas dari standar isi.",
+        "Pengundangan tidak diisi dari dugaan."
+      ],
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-12-tahun-2025.pdf"
+    },
+    {
+      "sourceid": "penilaian",
+      "url": "https://peraturan.go.id/files/bn460-2022.pdf",
+      "publisher": "Kemendikbudristek / Direktorat Jenderal Peraturan Perundang-undangan",
+      "title": "Standar Penilaian Pendidikan pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+      "nomor": "21 Tahun 2022",
+      "tanggal": {
+        "ditetapkan": "2022-04-26",
+        "diundangkan": "2022-04-28",
+        "evidence": "Halaman 1 dan 9; Berita Negara 460 Tahun 2022."
+      },
+      "verificationlevel": "primary-pdf-text-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 121655,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "8b8a279bbdf323af0711f97c82f0ef51f313fbd82994ba575244e4a8a2427133"
+      },
+      "time": "2026-12-07T08:48:28.817Z",
+      "pages": 9,
+      "readPages": {
+        "text": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Pasal 9, halaman 5–6",
+          "summary": "Formatif untuk memantau/memperbaiki proses dan mengevaluasi tujuan; informasi menjadi umpan balik murid dan pendidik. Sumatif pendidikan dasar/menengah untuk hasil belajar sebagai dasar kenaikan kelas/kelulusan, dibanding kriteria ketercapaian tujuan."
+        },
+        {
+          "locator": "Pasal 10–12, halaman 6–7",
+          "summary": "Kenaikan/kelulusan mempertimbangkan laporan kemajuan belajar; mekanisme satuan pendidikan mengacu pedoman unit utama kurikulum/asesmen. Bukan perintah agar setiap bahan ajar selalu memuat dua asesmen sekaligus."
+        }
+      ],
+      "limits": [
+        "Belum membuktikan tidak ada pengganti sampai tanggal riset.",
+        "Tidak menyimpulkan satu format rapor, rubrik atau instrumen universal wajib."
+      ],
+      "finalUrl": "https://peraturan.go.id/files/bn460-2022.pdf"
+    },
+    {
+      "sourceid": "ban-instrument",
+      "url": "https://ban-pdm.id/documents/download/1720674890_81659f281e6bee599f2a.pdf",
+      "discoveredFrom": "https://ban-pdm.id/documents",
+      "publisher": "Kemendikbudristek; diunduh dari BAN-PDM",
+      "title": "Instrumen Akreditasi Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Menengah",
+      "nomor": "246/O/2024",
+      "tanggal": {
+        "ditetapkan": "2024-06-19",
+        "evidence": "Halaman 1–3."
+      },
+      "verificationlevel": "primary-pdf-text-partial",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 162170,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "bd08810dc18762ba168b48024f247e5eaa357c4a600b2960b1d7456a648d09b6"
+      },
+      "time": "2026-12-07T08:59:59.951Z",
+      "pages": 17,
+      "readPages": {
+        "text": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      "readSummary": [
+        {
+          "locator": "Diktum KESATU huruf b, halaman 2; Lampiran II, halaman 6–7",
+          "summary": "Lampiran II khusus SD/MI dan sederajat. Empat komponen: kinerja pendidik dalam pembelajaran berpusat peserta didik, kepemimpinan kepala satuan pendidikan, iklim lingkungan belajar, dan kompetensi hasil pembelajaran lulusan/peserta didik."
+        },
+        {
+          "locator": "Lampiran II butir 1–4, halaman 6",
+          "summary": "Dukungan sosial emosional, kelas aman/nyaman, pembelajaran efektif/bermakna, serta pengembangan keimanan, ketakwaan, kebangsaan, penalaran dan karakter."
+        },
+        {
+          "locator": "Lampiran II butir 5–14 dan komponen 4, halaman 6–7",
+          "summary": "Refleksi dan pengembangan profesional, kolaborasi, anggaran, sarana dan kurikulum; kebinekaan, inklusi, keamanan psikis, keselamatan dan kesehatan. Komponen hasil belajar diperhitungkan dari analisis asesmen nasional."
+        }
+      ],
+      "limits": [
+        "Instrumen institusi, bukan PKKM kepala madrasah, walaupun memuat kepemimpinan kepala.",
+        "Rubrik/panduan teknis penskoran dan perubahan setelah 2024 belum diverifikasi. Tidak membuktikan setiap butir wajib memiliki satu file unggahan tersendiri."
+      ],
+      "finalUrl": "https://ban-pdm.id/documents/download/1720674890_81659f281e6bee599f2a.pdf"
+    },
+    {
+      "sourceid": "pkkm-results",
+      "url": "https://jdih.kemenag.go.id/regulation?title=penilaian%20kinerja%20kepala%20madrasah",
+      "publisher": "JDIH Kementerian Agama",
+      "title": "Hasil pencarian judul penilaian kinerja kepala madrasah",
+      "nomor": null,
+      "tanggal": null,
+      "verificationlevel": "official-search-only",
+      "readSummary": [
+        {
+          "locator": "HTML hasil pencarian",
+          "summary": "Respons menampilkan Dokumen hukum tidak ditemukan. Ini hasil satu kueri, bukan bukti PKKM atau dasar hukumnya tidak ada."
+        }
+      ],
+      "limits": [
+        "Tidak memperoleh PDF instrumen PKKM resmi yang dapat dibaca; tidak mengklaim nomor, tanggal, komponen, bobot atau periode PKKM.",
+        "URL percobaan hasilpencarian sebelumnya 404; endpoint regulation ini mengikuti formulir resmi JDIH."
+      ],
+      "finalUrl": "https://jdih.kemenag.go.id/regulation?title=penilaian%20kinerja%20kepala%20madrasah",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 48578,
+      "hash": {
+        "algorithm": "SHA-256",
+        "value": "0b6e66f557ed0d6eddfc1980a9825b052320b677a0ee97c7622ab88cd96ceee8"
+      },
+      "time": "2026-12-07T08:52:34.736Z"
+    }
+  ],
+  "networkAttempts": [
+    {
+      "sourceid": "kma1503",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-1503-2025_260409.pdf",
+      "finalUrl": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-1503-2025_260409.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.090Z",
+      "downloadedAt": "2026-12-07T08:48:33.943Z",
+      "bytes": 4668890,
+      "sha256": "e944daf3879d85cd7264003e1c1d028e8c8bcef7916fe71d2bd0ba93e1675f71",
+      "pdf": true
+    },
+    {
+      "sourceid": "kbc",
+      "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-512-2025_260608.pdf",
+      "finalUrl": "https://jdih.kemenag.go.id/yzxkthpo/regulation/keputusan-menteri-agama-512-2025_260608.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.209Z",
+      "downloadedAt": "2026-12-07T08:48:37.390Z",
+      "bytes": 5108571,
+      "sha256": "e637aad39abca5315642b7f2bd77a454e89b91923247272babed2f857b9d10b4",
+      "pdf": true
+    },
+    {
+      "sourceid": "proses",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-1-tahun-2026.pdf",
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-1-tahun-2026.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.209Z",
+      "downloadedAt": "2026-12-07T08:48:30.269Z",
+      "bytes": 1443190,
+      "sha256": "4438bf42fe4c5624cea5514284fb08a68fbd44b91860b82fff102ebbd452b857",
+      "pdf": true
+    },
+    {
+      "sourceid": "skl",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-10-tahun-2025.pdf",
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-10-tahun-2025.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.210Z",
+      "downloadedAt": "2026-12-07T08:48:29.787Z",
+      "bytes": 828687,
+      "sha256": "08a07d2facbdb41a134a054b033e7eb6890e81d59c90299cc00c1f04b949c1ad",
+      "pdf": true
+    },
+    {
+      "sourceid": "isi",
+      "url": "https://peraturan.go.id/files/Permendikdasmen-no-12-tahun-2025.pdf",
+      "finalUrl": "https://peraturan.go.id/files/Permendikdasmen-no-12-tahun-2025.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.211Z",
+      "downloadedAt": "2026-12-07T08:48:30.082Z",
+      "bytes": 1164449,
+      "sha256": "bb83e2e74cf298381282487740fded308ce5560946ab9c8228284626122ff44e",
+      "pdf": true
+    },
+    {
+      "sourceid": "penilaian",
+      "url": "https://peraturan.go.id/files/bn460-2022.pdf",
+      "finalUrl": "https://peraturan.go.id/files/bn460-2022.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "startedAt": "2026-12-07T08:48:28.211Z",
+      "downloadedAt": "2026-12-07T08:48:28.817Z",
+      "bytes": 121655,
+      "sha256": "8b8a279bbdf323af0711f97c82f0ef51f313fbd82994ba575244e4a8a2427133",
+      "pdf": true
+    },
+    {
+      "sourceid": "banpdm",
+      "url": "https://ban-pdm.id/",
+      "finalUrl": "https://ban-pdm.id/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-12-07T08:48:28.211Z",
+      "downloadedAt": "2026-12-07T08:48:33.151Z",
+      "bytes": 117239,
+      "sha256": "770423301c6b0b1753555e3687c8bde954576a1937bd2f235e719939716d405b",
+      "pdf": false
+    },
+    {
+      "sourceid": "pkkm-search",
+      "url": "https://jdih.kemenag.go.id/",
+      "finalUrl": "https://jdih.kemenag.go.id/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "startedAt": "2026-12-07T08:48:28.212Z",
+      "downloadedAt": "2026-12-07T08:48:43.566Z",
+      "bytes": 105076,
+      "sha256": "3eeb7e46f5f67c5a886f9a9dbb3b40b86f2aa95c940a41a4f2c61c32e3f3eb11",
+      "pdf": false
+    },
+    {
+      "sourceid": "ban-documents",
+      "url": "https://ban-pdm.id/documents",
+      "finalUrl": "https://ban-pdm.id/documents",
+      "httpStatus": 200,
+      "downloadedAt": "2026-12-07T08:50:29.556Z",
+      "bytes": 58871,
+      "sha256": "1c9ac4f8add8ceb33a6df9b8c65e332c058c034765d32d7d51e1ec9f02efeb88",
+      "contentType": "text/html; charset=utf-8",
+      "pdf": false
+    },
+    {
+      "sourceid": "pkkm-query",
+      "url": "https://jdih.kemenag.go.id/hasilpencarian?kata=penilaian%20kinerja%20kepala%20madrasah",
+      "finalUrl": "https://jdih.kemenag.go.id/hasilpencarian?kata=penilaian%20kinerja%20kepala%20madrasah",
+      "httpStatus": 404,
+      "downloadedAt": "2026-12-07T08:50:29.779Z",
+      "bytes": 6603,
+      "sha256": "8cbc10ee9755ef972000f666711a5c4d0e025d3cedf53079ba3bfd8f2b19a968",
+      "contentType": "text/html; charset=UTF-8",
+      "pdf": false
+    },
+    {
+      "sourceid": "pkkm-results",
+      "url": "https://jdih.kemenag.go.id/regulation?title=penilaian%20kinerja%20kepala%20madrasah",
+      "finalUrl": "https://jdih.kemenag.go.id/regulation?title=penilaian%20kinerja%20kepala%20madrasah",
+      "httpStatus": 200,
+      "downloadedAt": "2026-12-07T08:52:34.736Z",
+      "bytes": 48578,
+      "sha256": "0b6e66f557ed0d6eddfc1980a9825b052320b677a0ee97c7622ab88cd96ceee8",
+      "contentType": "text/html; charset=UTF-8",
+      "pdf": false
+    },
+    {
+      "sourceid": "ban-data",
+      "url": "https://ban-pdm.id/documents/getData?draw=1&start=0&length=100&search%5Bvalue%5D=SD",
+      "finalUrl": "https://ban-pdm.id/documents/getData?draw=1&start=0&length=100&search%5Bvalue%5D=SD",
+      "httpStatus": 405,
+      "downloadedAt": "2026-12-07T08:54:15.675Z",
+      "bytes": 1011,
+      "sha256": "2155d18adec13fec19324318c2223075a2eddbfdf4908407a6314fa6808a79a5",
+      "contentType": "text/html; charset=utf-8",
+      "pdf": false
+    },
+    {
+      "sourceid": "ban-post",
+      "url": "https://ban-pdm.id/documents/getData",
+      "method": "POST",
+      "finalUrl": "https://ban-pdm.id/documents/getData",
+      "httpStatus": 200,
+      "downloadedAt": "2026-12-07T08:57:09.416Z",
+      "bytes": 30720,
+      "sha256": "f872d18d2e29f64a65da6684856f78a872638046b391e3fae3e526a11b3a2cc1",
+      "contentType": "application/json",
+      "pdf": false
+    },
+    {
+      "sourceid": "ban-instrumen",
+      "url": "https://ban-pdm.id/documents/getData",
+      "method": "POST",
+      "search": "instrumen",
+      "finalUrl": "https://ban-pdm.id/documents/getData",
+      "httpStatus": 200,
+      "downloadedAt": "2026-12-07T08:57:39.995Z",
+      "bytes": 1021,
+      "sha256": "7637ebc9bf72a8f4559cc05ec69140fb67dfb9caa92aa563a0511e5c21ef529c",
+      "contentType": "application/json",
+      "pdf": false
+    },
+    {
+      "sourceid": "ban-instrument",
+      "url": "https://ban-pdm.id/documents/download/1720674890_81659f281e6bee599f2a.pdf",
+      "finalUrl": "https://ban-pdm.id/documents/download/1720674890_81659f281e6bee599f2a.pdf",
+      "httpStatus": 200,
+      "downloadedAt": "2026-12-07T08:59:59.951Z",
+      "bytes": 162170,
+      "sha256": "bd08810dc18762ba168b48024f247e5eaa357c4a600b2960b1d7456a648d09b6",
+      "contentType": "application/pdf",
+      "pdf": true
+    }
+  ],
+  "temporaryArtifacts": {
+    "location": "OS temp/guru-primary-sW0b9s (di luar workspace/build)",
+    "retention": "Sementara; tidak menjadi dependensi aplikasi dan boleh dihapus setelah audit.",
+    "dependencies": "PyMuPDF via pip user; tesseract.js dan cache model OCR hanya di temp OS; tidak mengubah manifest proyek."
+  },
+  "generatedAt": "2026-12-07T09:02:54.586Z"
+}
