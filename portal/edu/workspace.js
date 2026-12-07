@@ -4,7 +4,10 @@ import {defaultCurriculum,curriculumChoices,curriculumLabels,validateCurriculum,
 import {grades,phaseFor,groupByGrade,identityFields,emptyIdentity,validateIdentity,renderIdentity} from '/edu/teacher-copy.js';
 import {validateMedia,renderMedia,renderStudentSheet} from '/edu/media.js';
 const $ = id => document.getElementById(id);
-let selectedGrade = '1';
+// Public class links choose only a filter; authorization remains entirely server-side.
+const requestedGrade = new URLSearchParams(location.search).get('kelas');
+const initialGrade = /^[1-6]$/.test(requestedGrade || '') ? requestedGrade : '1';
+let selectedGrade = initialGrade;
 const classNav = textNode(document,'nav','','controls class-nav');
 classNav.setAttribute('aria-label','Pilih kelas bahan ajar privat');
 $('items').before(textNode(document,'h2','Bahan ajar per kelas · privat'),textNode(document,'p','Paket awal per kelas, bukan perangkat seluruh mapel/semester. Fase A: kelas 1–2; B: 3–4; C: 5–6. Akses saat ini mengikuti ruang pengelola existing. Akun guru berizin perlu provision yang disetujui; belum ada peran baca guru tersendiri.'),classNav);
@@ -94,7 +97,7 @@ function message(text) { $('message').textContent = text; }
 function clear() {
   closePreview();
   workspace = null; editing = null;
-  selectedGrade='1'; classNav.replaceChildren();
+  selectedGrade=initialGrade; classNav.replaceChildren();
   $('items').replaceChildren(); $('edit-form').reset(); $('login').reset(); $('roles').textContent = '';
   $('editor').hidden = true; $('workspace').hidden = true; $('logout').hidden = true; $('auth').hidden = false;
 }

@@ -33,4 +33,7 @@ document.getElementById('filters').addEventListener('click',e=>{const b=e.target
 async function start(){const id=new URLSearchParams(location.search).get('id');if(id){document.getElementById('listing').hidden=true;const {data,error}=await db.from('inspirations').select('id,title,author_name,category,cover_url,body,published_at').eq('id',id).eq('status','published').maybeSingle();const el=document.getElementById('detail');el.hidden=false;if(error||!data){el.innerHTML='<div class="empty">Tulisan tidak ditemukan atau belum diterbitkan.</div>';return}el.innerHTML=`<article class="detail"><div class="detail-body"><a class="back" href="inspirasi.html">← Kembali ke Inspirasi</a><div><span class="tag">${esc(data.category)}</span></div><h1>${esc(data.title)}</h1><div class="meta">Oleh ${esc(data.author_name)} · ${date(data.published_at)}</div></div>${data.cover_url?`<img class="detail-cover" src="${esc(data.cover_url)}" alt="Sampul artikel">`:''}<div class="detail-body"><div class="article-text">${esc(data.body)}</div></div></article>`;return}
 const {data,error}=await db.from('inspirations').select('id,title,author_name,category,cover_url,body,published_at').eq('status','published').order('published_at',{ascending:false}).order('created_at',{ascending:false});if(error){grid.innerHTML='<div class="empty">Tulisan belum dapat dimuat. Silakan coba beberapa saat lagi.</div>';console.error(error);return}all=data||[];render()}
 start();
-</script></body></html>
+</script><div id="buKamadWidget" class="bk-widget"></div>
+<link rel="stylesheet" href="assets/bu-kamad.css">
+<script type="module" src="assets/bu-kamad.js"></script>
+</body></html>

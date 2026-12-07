@@ -18,9 +18,11 @@ try{for(const width of [390,768,1440]){
   if(p.endsWith('/logout'))return r.fulfill({status:204});
   throw Error('Unexpected synthetic endpoint');
  });
- await page.goto(base+'/portal/edu/');assert.equal(await page.locator('#workspace').isHidden(),true);
+ await page.goto(base+'/portal/edu/?kelas=6');assert.equal(await page.locator('#workspace').isHidden(),true);
  const login=async()=>{await page.fill('[name=email]','test@example.invalid');await page.fill('[name=password]','test');await page.getByRole('button',{name:'Masuk Edu',exact:true}).click();await page.locator('#workspace:visible').waitFor();};
  await login();
+ assert.equal(await page.locator('[data-grade="6"]').getAttribute('aria-pressed'),'true');
+ assert.match(await page.locator('#items').textContent(),/Paket sintetis 6/);
  for(const grade of ['1','2','3','4','5','6']){
   await page.locator('[data-grade="'+grade+'"]').click();assert.equal(await page.locator('#items article').count(),1);
   assert.match(await page.locator('#items').textContent(),new RegExp('Paket sintetis '+grade));

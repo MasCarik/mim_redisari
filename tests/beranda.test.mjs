@@ -23,7 +23,10 @@ test('beranda mempertahankan akses konten, menu, dan asisten virtual', async () 
   assert.match(html, /aria-controls="mainNav"/);
   assert.match(await read('assets/navigasi.js'), /e.key==='Escape'/);
   assert.match(html, /id="hero-title"/);
-  assert.match(html, /id="bkLauncher"/);
-  assert.match(html, /id="bkPanel"[^>]*hidden/);
-  assert.match(html, /functions.invoke\("bu-kamad-ai"/);
+  assert.match(html, /id="buKamadWidget"/);
+  assert.match(html, /src="assets\/bu-kamad\.js"/);
+  const widget = await read('assets/bu-kamad.js');
+  assert.match(widget, /panel.hidden=true/);
+  assert.match(widget, /aria-expanded/);
+  assert.doesNotMatch(widget, /functions.invoke|fetch\(/);
 });
