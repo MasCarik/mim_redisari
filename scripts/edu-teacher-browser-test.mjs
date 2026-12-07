@@ -39,7 +39,12 @@ try{for(const width of [390,768,1440]){
  await page.emulateMedia({media:'print'});await page.evaluate(()=>document.body.classList.add('printing-private'));
  assert.equal(await page.locator('.identity-form').isHidden(),true);assert.equal(await page.locator('.copy-identity').isVisible(),true);
  assert.match(await page.locator('#private-preview').textContent(),/PRIVAT.*draft.*versi 1/);assert.match(await page.locator('#private-preview').textContent(),/Atribusi sintetis tetap/);
- assert.equal(await page.locator('#private-preview section').count(),13);
+ assert.equal(await page.locator('.teacher-panel').count(),1);
+ assert.equal(await page.locator('.preview-navigation button').count(),1);
+ assert.match(await page.locator('.teacher-panel').textContent(),/Media interaktif belum tersedia/);
+ await page.locator('.teacher-panel summary').click();
+ assert.match(await page.locator('.teacher-panel').textContent(),/Kunci rubrik sintetis/);
+ assert.equal(await page.locator('[name=print_mode]').inputValue(),'teacher');
  await page.pdf({path:'.vercel/screenshots/teacher-copy-synthetic-'+width+'.pdf'});
  await page.evaluate(()=>document.body.classList.remove('printing-private'));await page.emulateMedia({media:'screen'});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

@@ -35,7 +35,7 @@ console.log('PASS_DEPLOYED_SOURCE','portal/app.js');
 const copyResponse=await fetch(base+'/edu/teacher-copy.js',{cache:'no-store'});
 assert.equal(copyResponse.status,200);
 assert.equal(normalize(await copyResponse.text()),normalize(await readFile('edu/teacher-copy.js','utf8')));
-for(const file of ['edu/sumber.html','edu/curriculum.js','edu/references.js','edu/reference-page.js','edu/referensi.html','edu/index.html','edu/detail.html','edu/public.js','edu/core.js','edu/api.js','edu/edu.css','portal/edu/index.html','portal/edu/workspace.js','inspirasi.html','portal/index.html','portal/ppdb.html','portal/panduan.html','portal/pages.css','portal/legacy-route.js']){
+for(const file of ['edu/media.js','edu/media.css','edu/sumber.html','edu/curriculum.js','edu/references.js','edu/reference-page.js','edu/referensi.html','edu/index.html','edu/detail.html','edu/public.js','edu/core.js','edu/api.js','edu/edu.css','portal/edu/index.html','portal/edu/workspace.js','inspirasi.html','portal/index.html','portal/ppdb.html','portal/panduan.html','portal/pages.css','portal/legacy-route.js']){
  const response=await fetch(base+'/'+file,{cache:'no-store'}); assert.equal(response.status,200,file);
  if(file.startsWith('portal/'))assert.match(response.headers.get('x-robots-tag')||'',/noindex/);
  else assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/);
@@ -48,7 +48,13 @@ assert.match(text,/production-closed/);assert.match(text,/https:\/\/tlouagpcnbqa
 const key=text.match(/sb_publishable_[A-Za-z0-9_-]+/)?.[0];assert.ok(key,'Public key missing');
 const catalog=await fetch('https://tlouagpcnbqatvliwhwb.supabase.co/rest/v1/rpc/edu_catalog',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}'});
 assert.equal(catalog.status,200);assert.deepEqual(await catalog.json(),[]);
-for(const file of ['docs/EDU-OPERATOR.md','scripts/edu-production.mjs','supabase/migrations/202612060002_edu_hub.sql','tests/edu.test.mjs']){
+// Anonymous permission checks only: no owner session, mutation or private response logging.
+for(const [rpc,body] of [['edu_workspace',{}],['edu_save_media',{p_id:'00000000-0000-0000-0000-000000000000',p_version:0,p_media:null}]]){
+ const response=await fetch('https://tlouagpcnbqatvliwhwb.supabase.co/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ assert.ok([401,403].includes(response.status),'Anonymous RPC not denied: '+rpc);
+ console.log('PASS_ANONYMOUS_DENIED',rpc,response.status);
+}
+for(const file of ['docs/EDU-OPERATOR.md','docs/EDU-MEDIA-2026-12-06.md','docs/EDU-MEDIA-BACKEND-2026-12-06.md','scripts/edu-production.mjs','scripts/edu-media-db.mjs','scripts/edu-media-auth-http-test.mjs','scripts/edu-media-browser-test.mjs','supabase/migrations/202612060002_edu_hub.sql','supabase/migrations/202612060004_edu_media.sql','tests/edu.test.mjs','tests/edu-media.test.mjs','tests/edu-media-backend.test.mjs','.vercel/private/edu-media-input.json','.vercel/edu-media-input.json']){
  const r=await fetch(base+'/'+file,{cache:'no-store'});assert.equal(r.status,404,'Nonpublic path exposed: '+file);
 }
 console.log('VERIFIED_PRODUCTION',JSON.stringify({sha,deployment:deployment.id,url:'https://'+deployment.url,target:deployment.target,state:deployment.readyState,alias:base,catalogPublished:0,mode:'production-closed'}));

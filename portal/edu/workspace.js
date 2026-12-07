@@ -2,6 +2,7 @@ import {fields,choices,isUUID,validatePayload,consumeAuthCallback,renderPayload,
 import {createAPI} from '/edu/api.js';
 import {defaultCurriculum,curriculumChoices,curriculumLabels,validateCurriculum,renderCurriculum,readiness} from '/edu/curriculum.js';
 import {grades,phaseFor,groupByGrade,identityFields,emptyIdentity,validateIdentity,renderIdentity} from '/edu/teacher-copy.js';
+import {validateMedia,renderMedia,renderStudentSheet} from '/edu/media.js';
 const $ = id => document.getElementById(id);
 let selectedGrade = '1';
 const classNav = textNode(document,'nav','','controls class-nav');
@@ -13,7 +14,17 @@ let workspace = null, editing = null, busy = false;
 const preview = textNode(document,'article','','card private-preview');
 preview.id = 'private-preview'; preview.hidden = true;
 $('workspace').before(preview);
-function closePreview() { preview.hidden = true; preview.replaceChildren(); $('workspace').hidden = !workspace; document.body.classList.remove('printing-private'); }
+let restorePrintDetails=()=>{};
+function finishPrint() { restorePrintDetails(); restorePrintDetails=()=>{}; document.body.classList.remove('printing-private'); }
+function preparePrint() {
+  if(preview.hidden)return;
+  finishPrint();
+  const details=[...preview.querySelectorAll('.teacher-panel details')].map(el=>[el,el.open]);
+  if(preview.dataset.printMode==='teacher')for(const [el] of details)el.open=true;
+  restorePrintDetails=()=>{for(const [el,open] of details)el.open=open;};
+  document.body.classList.add('printing-private');
+}
+function closePreview() { finishPrint(); preview.hidden = true; preview.replaceChildren(); $('workspace').hidden = !workspace; document.body.classList.remove('preview-fullwidth'); }
 function showPreview(row) {
   closePreview();
   const back = textNode(document,'button','Tutup pratinjau'); back.type='button'; back.onclick=closePreview;
@@ -42,14 +53,43 @@ function showPreview(row) {
   form.append(grid,apply,reset,feedback); form.onsubmit=e=>{e.preventDefault();update();};
   form.oninput=update;
   reset.onclick=()=>{identity=emptyIdentity();for(const k of Object.keys(identityFields))form.elements['copy_'+k].value=identity[k];update();};
-  print.onclick=()=>{update();if(!valid)return;document.body.classList.add('printing-private');try{window.print();}finally{document.body.classList.remove('printing-private');}};
-  preview.append(controls,textNode(document,'p',`PRIVAT · ${row.state} · versi ${row.version} · Belum boleh dianggap materi resmi. Cetakan memuat isi privat; simpan dengan aman.`,'notice'),textNode(document,'h1',row.payload.title),textNode(document,'p','Draft berbantuan AI tetap privat; keselarasan CP/KOM belum diverifikasi. Sumber resmi dari instansi asal bukan pengesahan untuk MI/KBC. Tindak lanjut: periksa isi dan kunci; konfirmasi penyusun manusia serta hak/lisensi. Setelah pemeriksaan sumber/hak selesai, ajukan kepada reviewer independen. Penulis tidak dapat menyetujui sendiri.'),renderPayload(document,row.payload),renderCurriculum(document,row.curriculum),textNode(document,'p','Catatan editorial privat: '+(row.editorial_notes||'Belum diisi')));
+  print.onclick=()=>{update();if(!valid)return;preparePrint();try{window.print();}finally{finishPrint();}};
+  const checked=validateMedia(row.media);
+  const teacher=textNode(document,'section','','preview-panel teacher-panel');
+  teacher.dataset.view='teacher';
+  teacher.append(textNode(document,'h2','Panduan guru'));
+  if(checked.valid)teacher.append(textNode(document,'p',row.media.guide,'teacher-guide'));
+  else teacher.append(textNode(document,'p',checked.missing?'Media interaktif belum tersedia. Panduan asli tetap tersedia.':'Media tidak valid / versi tidak didukung. Panduan asli tetap tersedia; hubungi pengelola.','notice'));
+  const full=document.createElement('details');full.append(textNode(document,'summary','Panduan lengkap, asesmen dan metadata editorial'),renderPayload(document,row.payload),renderCurriculum(document,row.curriculum),textNode(document,'p','Catatan editorial privat: '+(row.editorial_notes||'Belum diisi')));teacher.append(full);
+  const nav=textNode(document,'nav','','controls preview-navigation screen-only');nav.setAttribute('aria-label','Tampilan paket');
+  const panels={teacher};
+  if(checked.valid){
+    const media=textNode(document,'section','','preview-panel');media.dataset.view='media';media.append(renderMedia(document,row.media));
+    const worksheet=textNode(document,'section','','preview-panel');worksheet.dataset.view='worksheet';worksheet.append(renderStudentSheet(document,row.media));
+    panels.media=media;panels.worksheet=worksheet;
+  }
+  const labels={teacher:'Panduan guru',media:'Media murid',worksheet:'LKPD'};
+  for(const [key,panel] of Object.entries(panels)){
+    const b=textNode(document,'button',labels[key]);b.type='button';b.dataset.view=key;b.setAttribute('aria-pressed',String(key==='teacher'));
+    panel.hidden=key!=='teacher';b.onclick=()=>{for(const [k,p] of Object.entries(panels))p.hidden=k!==key;for(const n of nav.querySelectorAll('button'))n.setAttribute('aria-pressed',String(n===b));};nav.append(b);
+  }
+  const printLabel=textNode(document,'label','Mode cetak (terpisah dari tampilan)','print-mode-label');const printMode=document.createElement('select');printMode.name='print_mode';
+  for(const key of Object.keys(panels)){const o=textNode(document,'option',labels[key]);o.value=key;printMode.append(o);}
+  preview.dataset.printMode='teacher';printMode.onchange=()=>{preview.dataset.printMode=printMode.value;};printLabel.append(printMode);controls.append(printLabel);
+  const wide=textNode(document,'button','Presentasi lebar penuh');wide.type='button';wide.setAttribute('aria-pressed','false');wide.onclick=()=>{wide.setAttribute('aria-pressed',String(document.body.classList.toggle('preview-fullwidth')));};controls.append(wide);
+  preview.append(controls,textNode(document,'p',`PRIVAT · ${row.state} · versi ${row.version} · Belum boleh dianggap materi resmi. Cetakan memuat isi privat; simpan dengan aman.`,'notice'),textNode(document,'h1',row.payload.title),textNode(document,'p','Draft berbantuan AI tetap privat; keselarasan CP/KOM belum diverifikasi. Belum diuji di kelas. Sumber resmi bukan pengesahan MI/KBC. Periksa isi, kunci, penyusun manusia dan hak/lisensi sebelum digunakan. Penulis tidak dapat menyetujui sendiri.'),textNode(document,'p',`Penulis / atribusi: ${row.payload.author||'Belum diisi'}\nSumber: ${row.payload.sources||'Belum diisi'}\nLisensi: ${row.payload.license||'Belum ditentukan'} · Hak penggunaan belum diverifikasi. Ilustrasi geometris asli antarmuka; lisensi sumber tidak otomatis berlaku pada seluruh paket.`,'provenance'),nav,...Object.values(panels));
+  if(checked.valid){
+    for(const [mode,cls] of [['media','print-media'],['worksheet','print-worksheet']]){
+      const sheet=renderStudentSheet(document,row.media,mode);sheet.className+=' print-student '+cls;preview.append(sheet);
+    }
+  }
   preview.insertBefore(form,controls.nextSibling);
   form.after(identityBlock);
   $('workspace').hidden=true; $('editor').hidden=true;
   preview.hidden=false; preview.scrollIntoView(); back.focus();
 }
-window.addEventListener('afterprint',()=>document.body.classList.remove('printing-private'));
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',finishPrint);
 function message(text) { $('message').textContent = text; }
 function clear() {
   closePreview();
