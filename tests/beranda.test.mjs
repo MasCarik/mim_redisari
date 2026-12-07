@@ -21,7 +21,7 @@ test('beranda mempertahankan akses konten, menu, dan asisten virtual', async () 
   assert.match(html, /class="skip-link" href="#konten-utama"/);
   assert.match(html, /<main id="konten-utama" tabindex="-1">/);
   assert.match(html, /aria-controls="mainNav"/);
-  assert.match(html, /event.key === 'Escape'/);
+  assert.match(await read('assets/navigasi.js'), /e.key==='Escape'/);
   assert.match(html, /id="hero-title"/);
   assert.match(html, /id="bkLauncher"/);
   assert.match(html, /id="bkPanel"[^>]*hidden/);

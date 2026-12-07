@@ -173,12 +173,7 @@
 </head>
 <body data-site-page="index.html">
   <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
-  <div class="topline">
-    <div class="container">
-      <span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span>
-      <span>Madrasah Ibtidaiyah Muhammadiyah</span>
-    </div>
-  </div>
+  <div class="site-topline"><div class="container"><span>MI Muhammadiyah Redisari · Rowokele · Kebumen</span><span>Madrasah Ibtidaiyah Muhammadiyah</span></div></div>
 
   <header class="site-header"><div class="container site-nav-wrap">
 <a class="brand" href="index.html" aria-label="MI Muhammadiyah Redisari — Beranda"><img src="assets/logo-mim-redisari.png" alt="Logo MI Muhammadiyah Redisari"><span class="brand-name"><strong>MI MUHAMMADIYAH REDISARI</strong><small>Berilmu · Berakhlak · Berkemajuan</small></span></a>
@@ -322,30 +317,8 @@
   </footer><div class="site-admin-access" aria-label="Akses pengelola"><a href="admin.html">Pengelola Website</a><span>Khusus petugas konten · bukan Portal Layanan PPDB</span></div>
 
   <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const mainNav = document.getElementById('mainNav');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.textContent = isOpen ? '×' : '☰';
-      menuBtn.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
-    });
-    const navLinks = [...mainNav.querySelectorAll('a')];
-    navLinks.forEach(link => link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = '☰';
-      menuBtn.setAttribute('aria-label', 'Buka menu');
-    }));
-    mainNav.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        mainNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Buka menu');
-        menuBtn.textContent = '☰';
-        menuBtn.focus();
-      }
-    });
+    // Menu toggle, Escape and focus are owned by assets/navigasi.js.
+    const navLinks = [...document.getElementById('mainNav').querySelectorAll('a')];
 
     // Tandai menu yang sesuai dengan bagian halaman yang sedang terlihat.
     const observedSections = navLinks
