@@ -24,9 +24,11 @@ test('tautan allowlist tertutup dan kelas tervalidasi',()=>{
  for(let g=1;g<=6;g++)assert.equal(safeURL(classRoute(g)),'/portal/edu/?kelas='+g);
  assert.equal(classRoute('1&admin=true'),null);
 });
-test('public widget sans réseau, stockage, HTML injection ou backend AI',async()=>{
+test('widget generatif sans stockage ou HTML injection',async()=>{
  const widget=await readFile('assets/bu-kamad.js','utf8');
- assert.doesNotMatch(widget,/innerHTML|fetch\(|localStorage|sessionStorage|functions.invoke|createClient|sendBeacon/);
+ assert.doesNotMatch(widget,/innerHTML|localStorage|sessionStorage|sendBeacon|bk-suggestions|createElement\('select'/);
+ assert.match(widget,/functions\/v1\/bu-kamad-ai/);
+ assert.match(widget,/AbortController/);
  assert.match(widget,/textContent=text/);
  assert.equal(answer('<img src=x onerror=alert(1)>').id,'unknown');
  for(const f of ['index.html','profil.html','fasilitas.html','kegiatan.html','galeri.html','inspirasi.html','portal/index.html']){const html=await readFile(f,'utf8');assert.equal((html.match(/id="buKamadWidget"/g)||[]).length,1);assert.doesNotMatch(html,/functions.invoke\("bu-kamad-ai"|class="bk-panel"/);}

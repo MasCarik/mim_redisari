@@ -28,5 +28,6 @@ test('beranda mempertahankan akses konten, menu, dan asisten virtual', async () 
   const widget = await read('assets/bu-kamad.js');
   assert.match(widget, /panel.hidden=true/);
   assert.match(widget, /aria-expanded/);
-  assert.doesNotMatch(widget, /functions.invoke|fetch\(/);
+  assert.match(widget, /functions\/v1\/bu-kamad-ai/);
+  assert.doesNotMatch(widget, /innerHTML|localStorage|sessionStorage/);
 });

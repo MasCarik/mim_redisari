@@ -1,41 +1,32 @@
-// Real Chromium UI with a public-only configuration fixture; no private DB requests.
+// Actual Chromium, mocked generative service: no paid/provider calls in browser matrix.
 import assert from 'node:assert/strict';
 import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {knowledge} from '../assets/bu-kamad-knowledge.js';
 let modulePath;const cache=path.join(process.env.LOCALAPPDATA,'npm-cache','_npx');
 for(const dir of await readdir(cache)){const root=path.join(cache,dir,'node_modules/playwright');try{if(JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version==='1.57.0')modulePath=path.join(root,'index.mjs');}catch{}}
 assert.ok(modulePath);const {chromium}=await import(pathToFileURL(modulePath).href);
-const browser=await chromium.launch({headless:true,channel:'chrome'});
-const base=process.env.SITE_BROWSER_URL||'http://127.0.0.1:8787',report=[];
+const browser=await chromium.launch({headless:true,channel:'chrome'}),base=process.env.SITE_BROWSER_URL||'http://127.0.0.1:8787',report=[];
 await mkdir('.vercel/screenshots',{recursive:true});
-try{
- for(const width of [320,390,768,1440])for(const file of ['index.html','profil.html','fasilitas.html','kegiatan.html','galeri.html','inspirasi.html','portal/index.html']){
-  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[],chatRequests=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/portal/config.js',route=>route.fulfill({contentType:'text/javascript',body:'window.MIM_PORTAL_CONFIG=Object.freeze({environment:"production-closed",supabaseUrl:"",publishableKey:"",privacyVersion:"fixture"});'}));
-  await page.goto(base+'/'+file,{waitUntil:'networkidle'});
-  page.on('request',r=>{if(['fetch','xhr'].includes(r.resourceType()))chatRequests.push(r.url());});
-  const launcher=page.locator('#bkLauncher'),panel=page.locator('#bkPanel'),input=page.locator('#bkInput');
-  assert.ok(await panel.isHidden());await launcher.focus();await page.keyboard.press('Enter');assert.equal(await launcher.getAttribute('aria-expanded'),'true');assert.ok(await input.evaluate(e=>e===document.activeElement));
-  assert.match(await panel.textContent(),/bukan AI generatif/);
-  await input.fill('PPDB sudah dibuka?');await input.press('Enter');assert.match(await page.locator('#bkMessages').textContent(),/belum dibuka/);
-  await input.fill('lupa sandi');await input.press('Enter');assert.match(await page.locator('#bkMessages').textContent(),/minimal 12/);
-  await input.fill('guru kelas 6');await input.press('Enter');await page.locator('.bk-class select').selectOption('6');assert.equal(await page.locator('.bk-class a').getAttribute('href'),'/portal/edu/?kelas=6');
-  await input.fill('nama anak: Contoh Sintetis');await input.press('Enter');assert.ok(!(await page.locator('#bkMessages').textContent()).includes('Contoh Sintetis'));
-  await input.fill('<img src=x onerror=alert(1)>');await input.press('Enter');assert.equal(await page.locator('#bkMessages img').count(),0);
-  await input.fill('berapa suhu planet mars');await input.press('Enter');assert.match(await page.locator('#bkMessages').textContent(),/Belum ada jawaban terverifikasi/);
-  const geometry=await panel.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,sw:e.scrollWidth,cw:e.clientWidth};});assert.ok(geometry.x>=0&&geometry.y>=0&&geometry.right<=width&&geometry.bottom<=900&&geometry.sw<=geometry.cw,JSON.stringify(geometry));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.screenshot({path:'.vercel/screenshots/bu-kamad-'+file.replaceAll('/','-')+'-'+width+'.png'});
-  await page.locator('.bk-reset').click();assert.equal(await page.locator('#bkMessages').textContent(),'');
-  await page.keyboard.press('Escape');assert.ok(await panel.isHidden());assert.equal(await launcher.getAttribute('aria-expanded'),'false');assert.ok(await launcher.evaluate(e=>e===document.activeElement));
-  await launcher.click();await page.setViewportSize({width,height:480});await page.waitForFunction(()=>{const r=document.getElementById('bkInput').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;});assert.ok(await input.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),'Input must fit short/keyboard-like viewport');
-  await page.locator('.bk-head button').click();assert.equal(errors.length,0,errors.join('\n'));assert.equal(chatRequests.length,0,'Chat must not make requests');
-  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  report.push({width,file,errors:0,chatRequests:0,geometry});console.log('PASS assistant',width,file);await page.close();
- }
- const page=await browser.newPage();
- for(const url of new Set(knowledge.flatMap(k=>k.links.map(l=>l[1])))){const response=await page.request.get(base+url);assert.equal(response.status(),200,url);const hash=new URL(base+url).hash;if(hash){await page.goto(base+url);assert.equal(await page.locator(hash).count(),1,url);}}
- await writeFile('.vercel/bu-kamad-browser-report.json',JSON.stringify(report,null,2));
-}finally{await browser.close();}
+try{for(const width of [320,390,768,1440])for(const file of ['index.html','profil.html','fasilitas.html','kegiatan.html','galeri.html','inspirasi.html','portal/index.html']){
+ const page=await browser.newPage({viewport:{width,height:900}}),errors=[],requests=[];let behavior='normal',release;
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/portal/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.MIM_PORTAL_CONFIG=Object.freeze({environment:"production-closed",supabaseUrl:"",publishableKey:"",privacyVersion:"fixture"});'}));
+ await page.route('**/functions/v1/bu-kamad-ai',async r=>{requests.push(r.request().postDataJSON());if(behavior==='delay')await new Promise(resolve=>{release=resolve;});if(behavior==='error')return r.fulfill({status:503,json:{error:'unavailable'}});await r.fulfill({json:{reply:behavior==='xss'?'<img src=x onerror=alert(1)> [tautan](javascript:alert(1))':requests.length===1?'Satu per dua berarti satu dari dua bagian sama besar.':'Bagi satu apel menjadi dua bagian sama besar.',provider:'Groq',mode:'generative'}}).catch(()=>{});});
+ await page.goto(base+'/'+file,{waitUntil:'networkidle'});
+ const input=page.locator('#bkInput'),launcher=page.locator('#bkLauncher'),panel=page.locator('#bkPanel'),send=page.locator('.bk-form button'),messages=page.locator('#bkMessages');
+ await launcher.focus();await page.keyboard.press('Enter');assert.ok(await input.evaluate(e=>e===document.activeElement));assert.equal(await panel.locator('select,.bk-suggestions,.bk-class').count(),0);
+ const query=async text=>{await input.fill(text);await input.press('Enter');await page.waitForFunction(()=>!document.querySelector('.bk-form button').disabled);};
+ await query('Jelaskan pecahan satu per dua');assert.match(await messages.textContent(),/dua bagian/);await query('Beri contoh memakai buah');assert.equal(requests[1].messages.length,3);assert.match(requests[1].messages[1].content,/Satu per dua/);assert.ok(!requests[1].messages.some(m=>m.role==='system'));
+ const count=requests.length;await query('nama anak: Contoh Sintetis');assert.equal(requests.length,count);assert.ok(!(await messages.textContent()).includes('Contoh Sintetis'));
+ behavior='xss';await query('Contoh teks aman');assert.equal(await messages.locator('img,a').count(),0);assert.match(await messages.textContent(),/<img/);
+ behavior='error';await query('PPDB sudah dibuka?');assert.match(await messages.textContent(),/Referensi lokal.*AI belum terhubung/);assert.match(await messages.textContent(),/belum dibuka/);assert.match(await page.locator('#bkMode').textContent(),/Fallback lokal/);
+ await page.locator('.bk-reset').click();behavior='delay';await input.fill('Jelaskan gaya');await input.press('Enter');await page.waitForFunction(()=>document.querySelector('.bk-form button').disabled);await page.waitForTimeout(100);assert.ok(await send.isDisabled());await page.locator('.bk-reset').click();release?.();await page.waitForTimeout(100);assert.equal(await messages.textContent(),'');assert.ok(await send.isEnabled());
+ behavior='normal';await query('Jelaskan energi');assert.equal(requests.at(-1).messages.length,1);
+ const geometry=await panel.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,sw:e.scrollWidth,cw:e.clientWidth};});assert.ok(geometry.x>=0&&geometry.y>=0&&geometry.right<=width&&geometry.bottom<=900&&geometry.sw<=geometry.cw,JSON.stringify(geometry));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.screenshot({path:'.vercel/screenshots/bu-kamad-'+file.replaceAll('/','-')+'-'+width+'.png'});
+ await page.keyboard.press('Escape');assert.ok(await panel.isHidden());assert.ok(await launcher.evaluate(e=>e===document.activeElement));await launcher.click();await page.setViewportSize({width,height:480});await page.waitForFunction(()=>document.getElementById('bkInput').getBoundingClientRect().bottom<=innerHeight);assert.equal(errors.length,0,errors.join('\n'));assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ // Timeout and memory expiry use virtual clock: no 52-second wall-clock wait.
+ if(file==='index.html'){await page.clock.install();behavior='delay';await input.fill('Jelaskan cahaya');await input.press('Enter');await page.waitForTimeout(100);await page.clock.runFor(52500);await page.waitForFunction(()=>!document.querySelector('.bk-form button').disabled);assert.match(await page.locator('#bkMode').textContent(),/Fallback/);release?.();await page.clock.runFor(15*60*1000+100);assert.equal(await messages.textContent(),'');}
+ report.push({width,file,mock:true,history:true,resetAbort:true,xss:true,privacy:true,geometry});console.log('PASS generative UI',width,file);await page.close();
+}await writeFile('.vercel/bu-kamad-browser-report.json',JSON.stringify(report,null,2));}finally{await browser.close();}

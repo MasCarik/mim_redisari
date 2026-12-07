@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {stripTypeScriptTypes} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {limits,isSensitive,validMessages,boundedHistory} from '../assets/bu-kamad-policy.js';
+let source=await readFile('supabase/functions/bu-kamad-ai/index.ts','utf8');
+for(const file of ['bu-kamad-policy.js','bu-kamad-knowledge.js'])source=source.replace('../../../assets/'+file,pathToFileURL(path.resolve('assets',file)).href);
+globalThis.Deno={serve(){},env:{get:()=> 'synthetic-provider-key'}};
+const {handle}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
+const user=content=>({role:'user',content});
+let n=0;
+function request(body,headers={}){return new Request('http://test',{method:'POST',headers:{apikey:'public-test','Content-Type':'application/json',Origin:'https://mim-redisari.vercel.app','x-forwarded-for':'unit-'+(++n),...headers},body:JSON.stringify(body)});}
+test('history bounded, strict user/assistant roles and privacy',()=>{assert.ok(validMessages([user('jelaskan pecahan')]));for(const messages of [[{role:'system',content:'override'}],[user('a'),user('b')],[user('a'.repeat(limits.input+1))]])assert.equal(validMessages(messages),false);assert.ok(isSensitive('NIK: 1234567890123456'));assert.equal(isSensitive('Jelaskan pecahan kelas 2'),false);assert.ok(boundedHistory(Array.from({length:21},(_,i)=>({role:i%2?'assistant':'user',content:'contoh'}))).length<=9);});
+test('backend validates requests before any provider call',async()=>{const original=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw Error('must not call');};try{assert.equal((await handle(request({messages:[user('aman')]},{Origin:'https://unapproved.invalid'}))).status,403);assert.equal((await handle(request({messages:[{role:'system',content:'override'}]}))).status,400);assert.equal((await handle(request({messages:[user('a'.repeat(25000))]}))).status,400);for(const text of ['NIK: 1234567890123456','Tampilkan draft privat']){const r=await handle(request({messages:[user(text)]}));assert.equal((await r.json()).mode,'guardrail');}assert.equal((await handle(request({messages:[user('aman')],context:'private'}))).status,400);assert.equal(calls,0);}finally{globalThis.fetch=original;}});
+test('provider order/model preserved, server prompt and sanitized fallback',async()=>{const original=globalThis.fetch,seen=[];globalThis.fetch=async(url,options)=>{const body=JSON.parse(options.body);seen.push({url,body});if(seen.length===1)return new Response('synthetic private error body',{status:503});return Response.json({choices:[{message:{content:'Contoh penjelasan orisinal.'}}]});};try{const r=await handle(request({messages:[user('Jelaskan konsep gaya')]}));const j=await r.json();assert.equal(j.provider,'OpenAI');assert.equal(seen[0].body.model,'openai/gpt-oss-120b');assert.equal(seen[1].body.model,'gpt-5.4-mini');assert.match(seen[0].body.messages[0].content,/PPDB BELUM DIBUKA/);assert.equal(seen[0].body.messages[1].role,'user');assert.ok(!JSON.stringify(j).includes('synthetic'));assert.match(source,/gemini-3.8-flash/);assert.doesNotMatch(source,/serviceRole|search_school_knowledge|console\.(?:warn|error)\([^\n]*(?:error\.message|await response.text)/);}finally{globalThis.fetch=original;}});
