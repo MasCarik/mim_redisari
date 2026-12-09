@@ -1,4 +1,5 @@
 import {catalogue,identityFields,gradeGuidance,subjectApplicability,createTemplate,computeTotals,validateTemplate} from './catalog.js';
+import {requestCatalogDraft} from './catalog-start.js';
 export const isCatalog = p => !!p?.template_id;
 const descriptor = p => catalogue.find(d=>d.id===p.template_id && d.version===p.template_version);
 export function moderationRequest(p,subject,context='') {
@@ -47,7 +48,15 @@ export function mountCatalogEditor({root,row,workspace,api,onDirty,onSave,onHist
  function tables(){ $('#catalog-tables').innerHTML=d.tables.map(t=>`<section class="panel"><h3>${esc(t.label)}</h3>${t.printOnly?'<p>Hanya lembar cetak kosong; tidak menerima data individu.</p>':`<div class="table-scroll"><table><thead><tr>${t.columns.map(c=>`<th>${esc(c.label)}</th>`).join('')}<th>Aksi</th></tr></thead><tbody>${p.tables[t.key].map((r,i)=>`<tr>${t.columns.map(c=>`<td>${control(c,r[c.key],`tables.${t.key}.${i}.${c.key}`)}</td>`).join('')}<td><button type="button" data-remove="${t.key}.${i}">Hapus baris ${i+1}</button></td></tr>`).join('')}</tbody></table></div><button type="button" data-add="${t.key}" ${p.tables[t.key].length>=t.maxRows?'disabled':''}>Tambah baris (maks. ${t.maxRows})</button>`}</section>`).join('');}
  root.addEventListener('input',event=>{const path=event.target.dataset.path;if(!path)return;const keys=path.split('.');let dest=p;for(const k of keys.slice(0,-1))dest=dest[k];dest[keys.at(-1)]=event.target.value;if(path==='identity.grade'){p.identity.phase=gradeGuidance.find(g=>g.grade===p.identity.grade).phase;$('[data-path="identity.phase"]').value=p.identity.phase;subjects();}changed();try{p=computeTotals(p);root.querySelectorAll('[data-path^="tables."][readonly]').forEach(el=>{const [,t,i,c]=el.dataset.path.split('.');el.value=p.tables[t][i][c];});}catch{$('#catalog-state').textContent='DRAF · periksa angka, rentang dan total sebelum menyimpan';}},{signal:events.signal});
  root.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.dataset.add){const t=d.tables.find(t=>t.key===b.dataset.add);if(p.tables[t.key].length>=t.maxRows)return;p.tables[t.key].push(Object.fromEntries(t.columns.map(c=>[c.key,''])));changed();tables();}if(b.dataset.remove){const [t,i]=b.dataset.remove.split('.');p.tables[t].splice(Number(i),1);changed();tables();}},{signal:events.signal});
- $('#catalog-assignment').onchange=()=>{assignment=$('#catalog-assignment').value;const a=workspace.assignments.find(a=>a.id===assignment),profile=workspace.profiles.find(pr=>pr.id===a.payload.profile_id);try{p.identity=createTemplate(d.id,a.payload,profile?.payload||{}).identity;changed();fields();}catch(e){changed();onError(e);}};
+ const setup=document.createElement('section');setup.setAttribute('aria-live','polite');$('#catalog-form').after(setup);
+ $('#catalog-assignment').onchange=()=>{
+  const selected=$('#catalog-assignment').value;$('#catalog-assignment').value=assignment;
+  // Keep identity and assignment atomic. Invalid legacy input never rebinds an old identity.
+  invalidate();
+  requestCatalogDraft({root:setup,templateId:d.id,workspace,assignmentId:selected,
+   onReady:(draft,id)=>{p.identity=draft.identity;assignment=id;$('#catalog-assignment').value=id;setup.replaceChildren();changed();fields();},
+   onIdentity:()=>{setup.replaceChildren();onError(Error('Kembali ke pustaka lalu kelola profil & penugasan. Draf dan penugasan sebelumnya tetap dipertahankan.'));},onError});
+ };
  $('#catalog-form').onsubmit=async e=>{e.preventDefault();if(blocked)return;const form=e.currentTarget;try{p=computeTotals(p);invalidate();form.inert=true;await onSave(structuredClone(p),assignment);}catch(e){onError(e);}finally{form.inert=false;}};
  $('#catalog-preview').onclick=()=>{try{const selected={...structuredClone(row),assignment_id:assignment,payload:computeTotals(p)};if(onPreview)onPreview(selected,$('#catalog-paper'));else catalogPreview(selected,$('#catalog-paper'));}catch(e){onError(e);}};
  $('#catalog-back').onclick=onBack;if(row.id)$('#catalog-history').onclick=onHistory;
