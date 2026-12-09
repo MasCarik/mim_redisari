@@ -2,12 +2,13 @@
 export class GuruError extends Error { constructor(kind) { super(kind); this.kind=kind; } }
 export function createAPI(config, fetcher=globalThis.fetch, now=Date.now) {
  let generation=0, session=null, refreshing=null;
+ const active=new Set();
  const valid=()=>/^https:\/\/[a-z0-9]{20}\.supabase\.co\/?$/.test(config.supabaseUrl||'') && /^sb_publishable_[\w-]+$/.test(config.publishableKey||'');
  const check=g=>{if(g!==generation)throw new GuruError('cancelled');};
- const clear=()=>{generation++;session=null;refreshing=null;};
- async function request(path,body,token,g) {
+ const clear=()=>{generation++;session=null;refreshing=null;for(const c of active)c.abort();active.clear();};
+ async function request(path,body,token,g,signal) {
   if(!valid())throw new GuruError('config');
-  let response;try{response=await fetcher(config.supabaseUrl.replace(/\/$/,'')+path,{method:'POST',headers:{apikey:config.publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',referrerPolicy:'no-referrer'});}catch{check(g);throw new GuruError('network');}
+  let response;try{response=await fetcher(config.supabaseUrl.replace(/\/$/,'')+path,{method:'POST',headers:{apikey:config.publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),cache:'no-store',referrerPolicy:'no-referrer',signal});}catch{check(g);throw new GuruError(signal?.aborted?'cancelled':'network');}
   check(g);let data=null;try{data=await response.json();}catch{}check(g);
   if(!response.ok){const code=data?.code;throw new GuruError(response.status===409||code==='PT409'||response.status===504||code==='40001'?'conflict':response.status===401?'auth':response.status===403||code==='42501'?'access':response.status===400?'validation':'network');}
   return data;
@@ -19,6 +20,7 @@ export function createAPI(config, fetcher=globalThis.fetch, now=Date.now) {
   refreshing=flight;try{await flight;}finally{if(refreshing===flight)refreshing=null;}
  }
  return {
+  async moderate(body,{signal}={}){const g=generation;if(!session)throw new GuruError('auth');const controller=new AbortController(),abort=()=>controller.abort();active.add(controller);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();try{if(session.until<=now()+30000)await refresh(g);check(g);if(controller.signal.aborted)throw new GuruError('cancelled');return await request('/functions/v1/guru-moderation',body,session.access_token,g,controller.signal);}finally{active.delete(controller);signal?.removeEventListener('abort',abort);}},
   configured:valid,
   reset:clear,
   async login(email,password){clear();const g=generation;const data=await request('/auth/v1/token?grant_type=password',{email,password},null,g);check(g);if(!data?.access_token||!data?.refresh_token)throw new GuruError('auth');session={...data,until:now()+Number(data.expires_in||3600)*1000};},

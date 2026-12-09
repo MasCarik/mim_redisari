@@ -30,6 +30,11 @@
 !/supabase
 !/supabase/migrations
 !/supabase/migrations/*.sql
+!/supabase/guru-references.json
+!/supabase/functions
+!/supabase/functions/guru-moderation
+!/supabase/functions/guru-moderation/**
+# Source-only test dependencies; build allowlist never copies these into dist.
 !/supabase/profiles
 !/supabase/profiles/*.json
 # Migrasi/profil publik hanya dibaca tes, tidak dieksekusi atau disalin ke dist.
