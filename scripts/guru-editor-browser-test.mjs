@@ -9,8 +9,8 @@ const cache=path.join(process.env.LOCALAPPDATA,'npm-cache','_npx');let modulePat
 for(const dir of await readdir(cache)){const root=path.join(cache,dir,'node_modules','playwright');try{if(JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version==='1.57.0')modulePath=path.join(root,'index.mjs');}catch{}}
 if(!modulePath)throw Error('Playwright 1.57.0 diperlukan');
 const {chromium}=await import(pathToFileURL(modulePath).href),browser=await chromium.launch({headless:true,channel:'chrome'});
-try{for(const width of [390,1440]){
- const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage(),errors=[];
+try{for(const width of [320,390,1440]){
+ const context=await browser.newContext({viewport:{width,height:900},reducedMotion:width===1440?'no-preference':'reduce'}),page=await context.newPage(),errors=[];
  const backend='https://abcdefghijklmnopqrst.supabase.co',profile={id:'p',payload:{name:'Guru privat',school:'Madrasah privat',number:''}},assignment={id:'a',payload:{profile_id:'p',year:'2026',semester:'1',grade:'3',subject:'Matematika',group:'Privat',label:'Kelas 3'}};
  let saves=0,moderations=0,delay=0,rejectSave=false,badSnapshot=false;const versions=[];
  const ws={member:true,profiles:[profile],assignments:[assignment],documents:[],references:{payload:{sources:[]}}};
@@ -34,9 +34,30 @@ try{for(const width of [390,1440]){
  };
  const matrix=await page.evaluate(async()=>{const {catalogue,createTemplate}=await import('/portal/guru/catalog.js');const {structuredDocx,xlsx}=await import('/portal/guru/structured-export.js');let count=0;for(const d of catalogue)for(const grade of ['1','2','3','4','5','6']){const row={payload:createTemplate(d.id,{grade}),version:1,snapshot:{template:{...d,format:'guru-catalog-v1'}}};for(const bytes of [structuredDocx(row),xlsx(row)]){const view=new DataView(bytes.buffer);for(let pos=0;view.getUint32(pos,true)===0x04034b50;){const n=view.getUint16(pos+26,true),size=view.getUint32(pos+18,true),start=pos+30+n,text=new TextDecoder().decode(bytes.slice(start,start+size));if(new DOMParser().parseFromString(text,'application/xml').querySelector('parsererror'))throw Error('Invalid XML');pos=start+size;}count++;}}return count;});assert.equal(matrix,312);
  const library=async()=>page.getByRole('button',{name:'Pustaka dokumen',exact:true}).click();await library();assert.equal(await page.locator('[data-catalog]').count(),26);
+ // Legacy editors deliberately have no AI shortcut or request panel.
+ for(const kind of await page.locator('[data-new]').evaluateAll(bs=>bs.map(b=>b.dataset.new))){await page.locator('[data-new='+kind+']').click();assert.equal(await page.locator('#catalog-ai-shortcut, #moderation, #moderate').count(),0);page.once('dialog',dialog=>dialog.accept());await page.locator('[data-action=back]').click();}
+ assert.match(await page.locator('#content').textContent(),/Mendukung telaah AI/);
+ const shortcut=async()=>{
+  assert.equal(await page.getByRole('button',{name:'Sempurnakan dengan AI',exact:true}).count(),2);
+  assert.equal(await page.locator('#catalog-ai-shortcut').getAttribute('type'),'button');assert.equal(await page.locator('#catalog-ai-shortcut').getAttribute('aria-controls'),'moderation');
+  const before={saves,moderations,payload:await page.locator('#catalog-form').evaluate(f=>[...f.querySelectorAll('input,textarea,select')].map(e=>e.value))};
+  await page.evaluate(()=>{window.__scrollOptions=null;const h=document.querySelector('#moderation-title'),native=h.scrollIntoView;h.scrollIntoView=function(options){window.__scrollOptions=options;native.call(this,options);};});
+  await page.locator('#catalog-ai-shortcut').focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#moderation-title').evaluate(h=>h===document.activeElement),true);
+  await page.waitForFunction(()=>{const r=document.querySelector('#moderation-title').getBoundingClientRect();return r.top>=0&&r.bottom<innerHeight;});
+  assert.equal(await page.evaluate(()=>window.__scrollOptions.behavior),width===1440?'smooth':'instant');
+  await page.keyboard.press('Tab');assert.equal(await page.locator('#moderation-subject').evaluate(e=>e===document.activeElement),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual({saves,moderations,payload:await page.locator('#catalog-form').evaluate(f=>[...f.querySelectorAll('input,textarea,select')].map(e=>e.value))},before);
+  assert.equal(await page.getByRole('region',{name:'Sempurnakan dengan AI · telaah draf',exact:true}).count(),1);
+  assert.doesNotMatch(await page.locator('#content').textContent(),/Moderate AI/);
+ };
  // All descriptors: identity, every field/table, printOnly and totals remain represented.
- for(const d of catalogue){await page.locator('[data-catalog="'+d.id+'"]').click();assert.equal(await page.locator('[data-path^="identity."]').count(),17);assert.equal(await page.locator('[data-path^="values."]').count(),d.fields.length);for(const t of d.tables){if(!t.printOnly){await page.locator('[data-add="'+t.key+'"]').click();assert.equal(await page.locator('[data-path^="tables.'+t.key+'."]').count(),t.columns.length);}}if(d.tables.some(t=>t.printOnly)){await page.locator('#catalog-preview').click();assert.equal(await page.locator('#print-document tbody tr').count(),30);assert.equal(await page.locator('#print-document tbody td').evaluateAll(cells=>cells.every(c=>c.textContent==='')),true);await exports('BELUM DISIMPAN');}page.once('dialog',dialog=>dialog.accept());await page.locator('#catalog-back').click();}
+ for(const d of catalogue){await page.locator('[data-catalog="'+d.id+'"]').click();await shortcut();assert.equal(await page.locator('[data-path^="identity."]').count(),17);assert.equal(await page.locator('[data-path^="values."]').count(),d.fields.length);for(const t of d.tables){if(!t.printOnly){await page.locator('[data-add="'+t.key+'"]').click();assert.equal(await page.locator('[data-path^="tables.'+t.key+'."]').count(),t.columns.length);}}if(d.tables.some(t=>t.printOnly)){await page.locator('#catalog-preview').click();assert.equal(await page.locator('#print-document tbody tr').count(),30);assert.equal(await page.locator('#print-document tbody td').evaluateAll(cells=>cells.every(c=>c.textContent==='')),true);await exports('BELUM DISIMPAN');}page.once('dialog',dialog=>dialog.accept());await page.locator('#catalog-back').click();}
  await page.locator('[data-catalog="modul-ajar"]').click();await page.locator('[data-path="values.objectives"]').fill('Tujuan lama');await page.locator('#moderate').click();assert.equal(moderations,0);await page.selectOption('#moderation-subject','matematika');await page.check('#moderation-consent');await page.locator('#moderate').click();await page.locator('.suggestion').waitFor();assert.equal(saves,0);assert.match(await page.locator('.suggestion').textContent(),/Tujuan lama/);await page.locator('[data-reject]').click();assert.equal(await page.locator('[data-path="values.objectives"]').inputValue(),'Tujuan lama');await page.check('#moderation-consent');await page.locator('#moderate').click();await page.locator('[data-accept]').click();assert.equal(await page.locator('[data-path="values.objectives"]').inputValue(),'Tujuan usulan');assert.equal(saves,0);assert.equal(await page.locator('.suggestion').count(),0);
+ // Consent alone without a subject still cannot send; shortcut preserves consent/context.
+ await page.selectOption('#moderation-subject','');await page.check('#moderation-consent');const countBefore=moderations;await page.locator('#moderate').click();assert.equal(moderations,countBefore);assert.match(await page.locator('#moderation-status').textContent(),/Pilih mapel/);
+ await page.selectOption('#moderation-subject','matematika');await page.locator('#moderation-context').fill('Konteks agregat');await shortcut();assert.equal(await page.locator('#moderation-consent').isChecked(),true);assert.equal(await page.locator('#moderation-context').inputValue(),'Konteks agregat');
  // Late result discarded on edit and assignment change.
  delay=150;await page.check('#moderation-consent');await page.locator('#moderate').click();await page.locator('[data-path="values.objectives"]').fill('Edit lebih baru');await page.waitForTimeout(220);assert.equal(await page.locator('.suggestion').count(),0);assert.equal(await page.locator('[data-path="values.objectives"]').inputValue(),'Edit lebih baru');delay=0;
  await page.locator('#catalog-preview').click();await exports('BELUM DISIMPAN');
