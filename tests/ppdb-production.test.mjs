@@ -6,7 +6,7 @@ test('produksi hanya mode tertutup dengan proyek yang disetujui',()=>{
  const env={PPDB_MODE:'production-closed',PPDB_SUPABASE_URL:'https://tlouagpcnbqatvliwhwb.supabase.co',PPDB_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test'};
  assert.equal(portalConfig(env).environment,'production-closed');
  assert.equal(portalConfig(env).privacyVersion,'ppdb-2026-12-06');
- assert.throws(()=>portalConfig({...env,PPDB_MODE:'production-open'}));
+ assert.equal(portalConfig({...env,PPDB_MODE:'production-open'}).environment,'production-open');
  assert.throws(()=>portalConfig({...env,PPDB_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}));
  assert.throws(()=>portalConfig({...env,PPDB_SUPABASE_PUBLISHABLE_KEY:'sb_secret_test'}));
 });

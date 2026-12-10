@@ -11,7 +11,7 @@ test('antrean dapat memuat halaman berikutnya dengan urutan deterministik',async
 });
 test('petugas mendapat detail aman, formulir wali disembunyikan, koreksi memakai dialog',async () => {
  const js=await readFile('portal/app.js','utf8'); const html=await readFile('portal/ppdb.html','utf8');
- assert.match(js,/application-card'\)\.hidden = closed \|\| !!role \|\| recovery/);
+ assert.match(js,/application-card'\)\.hidden = !registrationOpen \|\| !!role \|\| recovery/);
  for(const field of ['phone','address','birth_date','previous_school']) assert.ok(js.includes('esc(a.'+field));
  assert.doesNotMatch(js,/\bprompt\(/);
  assert.match(html,/id="revision-dialog"/); assert.match(html,/id="load-more"/);

@@ -26,13 +26,15 @@ try{
    overflow:document.documentElement.scrollWidth>innerWidth,
    stored:localStorage.length+sessionStorage.length
   }));
-  const closed=await page.evaluate(()=>window.MIM_PORTAL_CONFIG.environment==='production-closed');
-  if(!(closed ? state.text.includes('Layanan produksi tertutup') && await page.locator('#signup').isHidden() : state.text.includes('Mode pratinjau') && state.authDisabled)||!state.formHidden||!state.adminHidden||state.overflow||state.stored||errors.length)throw Error(name+': smoke gagal '+JSON.stringify({state,errors}));
+  const mode=await page.evaluate(()=>window.MIM_PORTAL_CONFIG.environment);
+  const closed=mode==='production-closed';
+  const ready=mode==='production-open' ? state.text.includes('PPDB terbuka') && await page.locator('#signup').isEnabled() : closed ? state.text.includes('Pendaftaran belum tersedia') && await page.locator('#signup').isHidden() : state.text.includes('Mode pratinjau') && state.authDisabled;
+  if(!ready||!state.formHidden||!state.adminHidden||state.overflow||state.stored||errors.length)throw Error(name+': smoke gagal '+JSON.stringify({state,errors}));
   await page.goto(new URL('panduan.html', page.url()).href,{waitUntil:'networkidle'});
   await page.selectOption('#demo-status','revision');
   if(!(await page.locator('#demo-title').textContent()).includes('perbaikan'))throw Error('Simulasi tidak diperbarui');
   await page.screenshot({path:'.vercel/screenshots/ppdb-'+name+'.png',fullPage:true});
-  console.log('PASS browser '+name+': '+(closed?'produksi tertutup':'preview nonaktif')+' aman, tanpa overflow/error/storage, simulasi interaktif.');
+  console.log('PASS browser '+name+': '+mode+' aman, tanpa overflow/error/storage, simulasi interaktif.');
   await page.close();
  }
 }finally{await browser.close();}

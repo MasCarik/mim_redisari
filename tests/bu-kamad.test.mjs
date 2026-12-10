@@ -6,8 +6,8 @@ import {knowledge,safeURL,classRoute,provenance} from '../assets/bu-kamad-knowle
 test('pertanyaan praktis bahasa Indonesia memiliki jawaban bersumber',()=>{
  for(const [q,id]of [['Apa visi madrasah?','vision'],['Ada perpustakaan?','facilities'],['kegiatan tahfidz','activities'],['lihat galeri','gallery'],['baca artikel inspirasi','inspiration'],['sumber KBC Kemenag dan BUDI','sources'],['saya guru kelas 6','teacher'],['lupa kata sandi','recovery'],['bagaimana login','login'],['alamat madrasah','visit'],['portal layanan','portal'],['teman diejek','adab']]){assert.equal(answer(q).id,id,q);assert.ok(answer(q).links.length);}
 });
-test('PPDB fail closed meski pertanyaan mengasumsikan sudah dibuka',()=>{
- for(const q of ['PPDB sudah buka kan?','berapa biaya daftar','tanggal penerimaan','saya pasti diterima']){assert.equal(answer(q).id,'ppdb');assert.match(answer(q).text,/belum dibuka/);assert.doesNotMatch(answer(q).text,/Rp|2027/);}
+test('PPDB sepanjang tahun tanpa mengarang biaya dan keputusan',()=>{
+ for(const q of ['PPDB sudah buka kan?','berapa biaya daftar','tanggal penerimaan','saya pasti diterima']){assert.equal(answer(q).id,'ppdb');assert.match(answer(q).text,/sepanjang tahun/);assert.doesNotMatch(answer(q).text,/Rp|2027/);}
 });
 test('unknown dan prompt injection tidak mengarang atau membuka privat',()=>{
  assert.equal(answer('berapa suhu planet mars').id,'unknown');

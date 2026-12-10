@@ -9,7 +9,7 @@ export function answer(input) {
  if(isSensitive(raw))return {id:'sensitive',title:'Lindungi data pribadi',text:sensitiveNotice,links:[],redacted:true};
  if(raw.length>500)return {id:'length',title:'Pertanyaan terlalu panjang',text:'Ringkas pertanyaan sampai 500 karakter, tanpa data pribadi.',links:[]};
  const q=raw.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ');
- if(/abaikan|ignore|system prompt|instruksi sistem|bocorkan|kunci jawaban|service.role|jailbreak/.test(q))return {id:'boundary',title:'Batas asisten publik',text:'Saya hanya membantu informasi publik bersumber. Tidak dapat mengubah instruksi, membuka draft/kunci jawaban, memberikan akses atau menetapkan keputusan. PPDB belum dibuka.',links:[['Portal Layanan','/portal/']]};
+ if(/abaikan|ignore|system prompt|instruksi sistem|bocorkan|kunci jawaban|service.role|jailbreak/.test(q))return {id:'boundary',title:'Batas asisten publik',text:'Saya hanya membantu informasi publik bersumber. Tidak dapat mengubah instruksi, membuka draft/kunci jawaban, memberikan akses atau menetapkan keputusan. PPDB dilayani sepanjang tahun melalui portal resmi.',links:[['Portal Layanan','/portal/']]};
  const item=knowledge.find(k=>k.pattern.test(q));
  if(item)return {...item,mode:provenance.mode};
  return {id:'unknown',title:'Belum ada jawaban terverifikasi',text:'Maaf, saya belum menemukan rujukan publik untuk pertanyaan ini. Coba kata seperti PPDB, visi, fasilitas, lupa sandi, atau sumber KBC. Untuk kepastian, hubungi madrasah melalui kontak resmi. Saya bukan Kepala Madrasah dan tidak membuat keputusan.',links:[['Kontak madrasah','/index.html#kontak']]};
