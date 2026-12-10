@@ -2,7 +2,11 @@
 
 ## Status dan aktivasi
 
-Implementasi lokal untuk guru dan siswa; **tidak ada deployment aplikasi atau database yang dijalankan**. Konfigurasi portal bawaan kosong, sehingga operasi backend gagal tertutup. Build hanya menghasilkan aset statis.
+Frontend untuk guru dan siswa **sudah diterbitkan ke Vercel produksi pada 10 Desember 2026**: https://mim-redisari.vercel.app/portal/asesmen/. Deployment otomatis dari GitHub untuk commit fitur `ae50a8c4dd1bf7ca551c55f0835b93cd5b224b20` terverifikasi sukses, target production dan status Ready. Bukti deployment: https://vercel.com/tka-try-on/mim-redisari/9EYn9dfpCPtspBMv29B59Wsx1DNH.
+
+Verifikasi domain produksi: rute asesmen merespons HTTP 200; delapan berkas asesmen (termasuk bundle Excel dan lisensi), halaman portal, serta halaman Ruang Guru cocok dengan sumber commit setelah normalisasi akhir baris. Konfigurasi publik produksi menunjuk proyek Supabase sekolah; konfigurasi bawaan lokal tetap kosong. Build hanya menghasilkan aset statis.
+
+**Backend asesmen belum diaktifkan oleh rilis ini.** Kedua migrasi asesmen hanya disimpan di repositori, tidak dijalankan pada database produksi. Belum ada pengujian integrasi asesmen atau RLS pada PostgreSQL nyata; frontend yang sudah live bukan bukti alur guru/siswa siap menerima data nyata. Uji migrasi pada PostgreSQL sementara yang dapat dibuang, lalu validasi isolasi akses sebelum aktivasi produksi oleh operator.
 
 Urutan aktivasi oleh operator setelah review dan backup:
 
