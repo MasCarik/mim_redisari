@@ -1,23 +1,16 @@
-/* Tipografi bersama: aset WOFF2 Latin lokal, tanpa permintaan Google Fonts.
-   Sumber: @fontsource-variable/plus-jakarta-sans 5.2.8 dan space-grotesk 5.2.10.
-   Lisensi SIL Open Font License tersedia di folder fonts. */
+/* Tipografi bersama: Inter variable Latin lokal, tanpa layanan font eksternal.
+   Sumber: @fontsource-variable/inter 5.2.8; SIL Open Font License
+   tersedia di fonts/inter-LICENSE.txt. Karakter non-Latin memakai fallback sistem. */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
-  src: url('fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Inter';
+  src: url('fonts/inter-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  --font-body: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-heading: var(--font-body);
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Prioritas diperlukan untuk menyatukan gaya inline dan widget lama. */
@@ -25,6 +18,8 @@ body, button, input, select, textarea, #mimResetOverlay, .bk-widget {
   font-family: var(--font-body) !important;
 }
 body { font-size: 15px; line-height: 1.7; }
+/* Header lama mendeklarasikan shorthand font sendiri; ikuti token bersama. */
+.site-header, .site-topline { font-family: var(--font-body) !important; }
 h1, h2, h3, h4, h5, h6, .brand-name strong, .brand strong, .brand b,
 .auth-brand strong, .orbit-core {
   font-family: var(--font-heading) !important;
